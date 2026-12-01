@@ -93,15 +93,24 @@ jobs:
           category: gtta-memo-verification-benchmark
 
   agenda-latest-integration:
+    name: Agenda ${{ matrix.agenda-version }} integration
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        agenda-version: ['1.26.0', '1.27.0']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install GTTA with Agenda 1.26.0
-        run: pip install -e ".[test,verification]" "agenda-intelligence-md==1.26.0"
+      - name: Install GTTA and the pinned Agenda release
+        env:
+          AGENDA_VERSION: ${{ matrix.agenda-version }}
+        run: pip install -e ".[test,verification]" "agenda-intelligence-md==$AGENDA_VERSION"
       - name: Exercise the supported composition interface
         run: pytest -q tests/test_verification_integration.py
+      - name: Run golden and negative-control benchmark
+        run: python scripts/run_verification_benchmark.py
       - name: Build two-case review portfolio
         run: python examples/cookbooks/flagship-portfolio/run.py
