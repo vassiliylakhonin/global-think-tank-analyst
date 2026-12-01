@@ -98,7 +98,7 @@ tools.
 ## Agenda compatibility
 
 The optional verification dependency is constrained to
-`>=1.9.0,<1.27,!=1.25.*`. CI runs the canonical integration checks and
-portfolio cookbook with pinned Agenda versions 1.9.0 and 1.26.0.
+`>=1.9.0,<1.28,!=1.25.*`. CI runs the canonical integration checks, negative
+controls, and the portfolio cookbook with Agenda 1.9.0, 1.26.0, and 1.27.0.
 The known 1.25.0 regression failed the golden and negative-control checks on
 the earlier GTTA tree. The 1.25 series is excluded from dependency resolution.
