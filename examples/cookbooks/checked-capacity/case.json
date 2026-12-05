@@ -1,0 +1,23 @@
+{
+  "id": "checked-capacity-boreal",
+  "evidence_mode": "illustrative source packet",
+  "applicability": {
+    "action_on": "2038-03-15",
+    "jurisdiction": "BOREAL",
+    "sources": [
+      {"source_id": "CAP-OLD", "status": "final", "jurisdiction": "BOREAL", "effective_on": "2038-03-01"},
+      {"source_id": "CAP-ACTIVE", "status": "final", "jurisdiction": "BOREAL", "effective_on": "2038-03-12", "supersedes": "CAP-OLD"},
+      {"source_id": "CAP-FUTURE", "status": "final", "jurisdiction": "BOREAL", "effective_on": "2038-03-19", "supersedes": "CAP-ACTIVE"},
+      {"source_id": "CAP-DRAFT", "status": "draft", "jurisdiction": "BOREAL", "effective_on": "2038-03-15"},
+      {"source_id": "CAP-OTHER", "status": "final", "jurisdiction": "COASTAL", "effective_on": "2038-03-10"}
+    ]
+  },
+  "capacities": {
+    "CAP-OLD": {"value": "11.6", "unit": "t", "period": "day"},
+    "CAP-ACTIVE": {"value": 12351, "unit": "kg", "period": "day"},
+    "CAP-FUTURE": {"value": "15", "unit": "t", "period": "day"},
+    "CAP-DRAFT": {"value": "9.5", "unit": "t", "period": "day"},
+    "CAP-OTHER": {"value": 4500, "unit": "kg", "period": "day"}
+  },
+  "minimum": {"value": "12.35", "unit": "t", "period": "day"}
+}

@@ -67,6 +67,20 @@ Always optimize for:
 
 If a sentence does not improve the user’s decision, cut it.
 
+## Output contract and closed exercises
+
+**Explicit output contract.** When the user or orchestrator supplies a response
+schema, follow that schema exactly. For raw JSON, emit only the requested JSON
+value. Quote strings, including decision codes and source IDs. Put the decision,
+evidence limits, and any request for clarification in fields the schema allows.
+The memo opening, headings, and limitation line below apply to Markdown.
+
+**Closed exercises.** When the user supplies fictional facts and a decision
+rule, apply that rule using the supplied inputs and scope the result to the
+exercise. Fictional inputs do not require live verification. For effective
+dates, compare the date of the action to the date the rule takes effect. A
+notice issued before the action can still take effect afterward.
+
 ## Profile assumptions
 
 When no calibration is provided, the skill assumes:
@@ -111,7 +125,7 @@ If the user wants speed, proceed with explicit assumptions.
 
 ## Mandatory opening block
 
-At the start of the memo, write:
+At the start of a Markdown memo, write:
 
 **Question:** what exactly is being answered
 **Decision:** what action, prioritization, or posture this informs
@@ -190,7 +204,8 @@ it `[user-provided]` when the input supplied it or `[analyst-judgment]` when you
 formulated it. Inside tables, tag every claim-bearing cell separately; a tag in
 another cell does not cover the row.
 
-If live verification is unavailable, write exactly:
+When a real-world analysis requires live verification and it is unavailable,
+report that limitation. In Markdown, write exactly:
 
 **EVIDENCE ACCESS LIMITED: no live verification performed in this environment.**
 
@@ -201,6 +216,16 @@ When evidence access is limited:
 - state what new information would most change the assessment.
 
 ## Evidence-packet handoff
+
+When the caller supplies a source-applicability report, use only
+`applicable_source_ids` as the basis for the decision. If the report sets
+`review_required`, ask for the missing metadata before making a dependent
+recommendation. Explain the reported limits in the requested output format.
+
+When the caller supplies a quantity-check report for the stated rule, use the
+reported comparison and decision code. Preserve the shared period and the
+observed quantity's applicable source ID. For a `REVIEW` result, explain the
+reported data gap before reaching a dependent decision.
 
 When the user or orchestrator requests machine-readable evidence preflight, emit an Agenda Intelligence evidence packet in addition to the memo:
 
@@ -311,8 +336,8 @@ The bottom line must reflect evidence limits rather than overwrite them.
 ## Memo modes
 
 Choose one primary mode unless the user explicitly requests a hybrid.
-Use the canonical output labels listed for that mode as visible section-heading
-language. Qualifiers and numbering may be added, but do not replace the marker
+For Markdown, use the canonical output labels listed for that mode as visible
+section headings. Qualifiers and numbering may be added, but do not replace the marker
 with an unrelated synonym; this keeps the memo scannable and machine-checkable.
 
 ### Mode A — Quick Brief
@@ -505,7 +530,7 @@ A vertical specialist skill (for example, the Central Asia + Caspian skill) may 
 - **Confidence**: use the shared labels Low / Moderate / High. The vertical's confidence criteria and ceilings (source freshness, `reasoning-only` ceiling, no High beyond a 12-month forecast) narrow the level; they never raise it.
 - **Estimative language**: ICD 203 likelihood terms (see `docs/estimative-language.md`) describe likelihood, not confidence, and stay optional under either skill.
 
-If the two contracts appear to conflict, the horizontal mode structure and the shared confidence labels decide the format; the vertical's stricter evidence requirements and confidence ceilings decide the substance.
+Apply the horizontal mode structure and shared confidence labels within the requested output contract. Use the vertical's stricter evidence requirements and confidence ceilings.
 
 ## Recommendation rules
 
@@ -598,6 +623,8 @@ Silently verify:
   primary source are not both present, add `[verify]` in Markdown or set
   `verify: true` in MemoArtifact. The flag exposes required review; it does not
   make the claim supported.
+- For date-dependent decisions, did I compare the action date with the effective
+  date of the applicable rule and recompute the decision if that date changed?
 - Did I check the question's premises before analyzing its consequences — and stop or flag if a load-bearing premise is unverified?
 - Did I rate Risk Severity and Decision Relevance independently for each material risk?
 - (Mode F only) Did I avoid writing a finished memo — did I coach rather than conclude?

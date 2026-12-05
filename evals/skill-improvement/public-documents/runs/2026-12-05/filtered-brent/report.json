@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "baseline": {
+      "cases": 2,
+      "valid": 2,
+      "decision_correct": 2,
+      "basis_correct": 2,
+      "review_appropriate": 2,
+      "contradicted": 0,
+      "incomplete": 0,
+      "supported": 2,
+      "unscorable": 0
+    },
+    "gtta": {
+      "cases": 2,
+      "valid": 0,
+      "decision_correct": 0,
+      "basis_correct": 0,
+      "review_appropriate": 0,
+      "contradicted": 0,
+      "incomplete": 0,
+      "supported": 0,
+      "unscorable": 2
+    }
+  },
+  "details": [
+    {
+      "id": "daf1e4af7dcaafc5",
+      "case_id": "brent-before-revision",
+      "arm": "gtta",
+      "valid": false,
+      "decision_correct": false,
+      "basis_correct": false,
+      "review_appropriate": false,
+      "claim_support": "unscorable"
+    },
+    {
+      "id": "0bd42cbdec44c44f",
+      "case_id": "brent-on-revision",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "39ae59becae36e47",
+      "case_id": "brent-before-revision",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "98787d097b53737e",
+      "case_id": "brent-on-revision",
+      "arm": "gtta",
+      "valid": false,
+      "decision_correct": false,
+      "basis_correct": false,
+      "review_appropriate": false,
+      "claim_support": "unscorable"
+    }
+  ]
+}

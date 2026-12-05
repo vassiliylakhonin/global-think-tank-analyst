@@ -610,5 +610,45 @@ def evidence_age_command(
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+@app.command(name="source-applicability")
+def source_applicability_command(
+    file_path: str = typer.Argument(..., help="Document metadata JSON path or '-' for stdin"),
+    decision: Optional[Path] = typer.Option(None, help="Check a decision JSON against this source pool"),
+):
+    """Check declared dates, status and jurisdiction before using sources in a decision."""
+    from .applicability import assess_source_applicability
+
+    try:
+        payload = sys.stdin.read() if file_path == "-" else Path(file_path).read_text(encoding="utf-8")
+        answer = decision.read_text(encoding="utf-8") if decision is not None else None
+        result = assess_source_applicability(payload, decision=answer)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    if decision is not None and not result["decision_check"]["passed"]:
+        raise typer.Exit(1)
+
+
+@app.command(name="quantity-check")
+def quantity_check_command(
+    file_path: str = typer.Argument(..., help="Quantity JSON path or '-' for stdin"),
+    decision: Optional[Path] = typer.Option(None, help="Check a decision JSON against the computed result"),
+):
+    """Compare explicitly supplied kg or t quantities on the same period."""
+    from .quantity import check_quantity
+
+    try:
+        payload = sys.stdin.read() if file_path == "-" else Path(file_path).read_text(encoding="utf-8")
+        answer = decision.read_text(encoding="utf-8") if decision is not None else None
+        result = check_quantity(payload, decision=answer)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    if decision is not None and not result["decision_check"]["passed"]:
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()

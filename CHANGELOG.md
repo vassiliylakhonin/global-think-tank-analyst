@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add `gtta source-applicability` for caller-declared effective dates, document status,
+  jurisdiction, and explicit replacements. The optional decision check validates the declared source IDs.
+- Add `gtta quantity-check` for exact kg/metric-tonne comparison against an inclusive minimum on a shared period.
+  The checked-capacity cookbook combines both commands with a structured memo and decision checks.
+
 - Forecast scoring now reports the log score next to the Brier score (with
   base-rate comparisons for both) and a decile-bin hit table next to the
   coarser bands, and the ledger accepts an optional `scoring_rule` column
