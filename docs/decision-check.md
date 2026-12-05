@@ -1,0 +1,73 @@
+# Decision check
+
+`gtta decision-check packet.json` combines a caller-declared source register with a single inclusive-minimum rule. It selects the applicable observation for the operation date, normalizes comparable values, and produces a decision and its exact source basis. The receipt includes the calculation and a short memo rendered from that calculation.
+
+## Illustrative input
+
+This example uses a fictional source. The caller supplies the minimum of 8 samples.
+
+```json
+{
+  "schema_version": "gtta.decision-check@1.0",
+  "applicability": {
+    "action_on": "2038-04-11",
+    "jurisdiction": "LAKE",
+    "sources": [
+      {"source_id": "FIELD-A", "status": "final", "jurisdiction": "LAKE", "effective_on": "2038-04-01"}
+    ]
+  },
+  "measure": "scalar",
+  "observations": [
+    {"source_id": "FIELD-A", "value": 7, "unit": "samples", "period": "day"}
+  ],
+  "minimum": {"value": 8, "unit": "samples", "period": "day"}
+}
+```
+
+The example yields `HOLD` with `FIELD-A` as its exact basis. Use `scalar` for quantities with matching unit and period labels, including signed decimal values. Use `mass` for non-negative `kg` and metric `t` on a matching period. Use a JSON integer or a decimal string with a dot. Each source can declare one observation. The minimum may have its own `source_id` when it comes from the same register.
+
+`PROCEED` means the selected observation meets the minimum, including equality. `HOLD` means it falls below it. `REVIEW` means the comparison has an input gap or ambiguity. Examples include unresolved applicability, zero or multiple applicable observations, a missing value, a mismatch of units or periods, or an inapplicable source for the minimum. When an applicable observation records a missing value, its ID remains the basis for `REVIEW`.
+
+The observation-packet result covers the supplied rule and caller-declared records. Source authenticity, extraction, and any additional conditions belong in the surrounding analysis workflow. [Source applicability](source-applicability.md) · [Exact mass comparison](quantity-check.md).
+
+## Read a BLS release
+
+Use `gtta.bls-decision-check@1.0` to read official, dated BLS archive URLs. This source-backed example applies an illustrative minimum to the national CPI-U all-items figure in the June 2024 release. [BLS Table A](https://www.bls.gov/news.release/archives/cpi_07112024.htm#cpi_pressa).
+
+```json
+{
+  "schema_version": "gtta.bls-decision-check@1.0",
+  "as_of": "2024-07-11",
+  "releases": ["https://www.bls.gov/news.release/archives/cpi_07112024.htm"],
+  "series": "All items",
+  "period": "2024-06",
+  "comparison": "monthly-sa",
+  "minimum": "0"
+}
+```
+
+The example returns `HOLD`. The command selects the newest supplied URL dated on or before `as_of`, checks the date in the release, and reads one cell. List the candidate releases that belong to the question. For revised Productivity releases, supply the preliminary and revised URLs when the as-of date may fall on either side of the revision. The command uses calendar dates and does not discover other editions.
+
+| Table | Request fields |
+| --- | --- |
+| CPI Table A, U.S. city average | `series` is the row label. `period` uses `YYYY-MM`. `comparison` is `monthly-sa` or `12-month-nsa`. |
+| Productivity Table A1 | `series` is the sector label. `period` uses `YYYY-Qn`. `comparison` is `previous-quarter-annualized` or `year-over-year`. `metric` is the column label, such as `Labor productivity` or `Unit labor costs`. |
+
+`minimum` is a percent as an integer or plain decimal string. The receipt includes the release URL and date, HTML SHA-256, table, row, column and printed text when identifiable. CPI supplies a row link and column ID. Productivity supplies a link to the Table A1 heading with sector, comparison window and metric in the receipt. Missing cells, scope conflicts, ambiguous layouts and fetch failures return `REVIEW` with the reason. Stale values from an older supplied release cannot fill a gap in the selected release.
+
+```sh
+gtta decision-check bls-packet.json
+gtta decision-check bls-packet.json --bls-html-dir snapshots
+```
+
+The first command retrieves the selected canonical `www.bls.gov` archive URL via HTTPS. The second reads a saved `<archive filename>.htm` from the given directory and records `saved_html` as the input mode. Both routes parse the release bytes in the same way. Use trusted downloaded copies for an offline replay and record their hashes. [Four archived releases and 12-case trial](../evals/skill-improvement/public-documents/runs/2026-12-05/bls-archive/README.md).
+
+## Generate and check a memo
+
+```sh
+gtta decision-check packet.json
+gtta decision-check packet.json --decision model-decision.json
+gtta decision-check packet.json --memo draft-explanation.json
+```
+
+For a prose draft, give the model the computed `decision`, `basis_source_ids`, `comparison` and `review_reasons`. Request a JSON object with a single `memo` string. `--memo` stores that string as `model_explanation` with `review_required` set, while `decision_memo` carries the calculated explanation. For a complete existing answer, `--decision` checks `decision` and the exact set of `basis_source_ids`. Its scope is the declared fields. A disagreement returns exit code 1 and a JSON receipt. Malformed inputs return 2. Pass `-` in place of `packet.json` to read standard input.

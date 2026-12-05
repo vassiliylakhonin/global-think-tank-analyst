@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run every supported repository check through one interface."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ CHECKS = (
     ),
     ("structured decision fixtures", ("evals/skill-improvement/structured-decision/cases.py", "validate")),
     ("public-document evaluation fixtures", ("evals/skill-improvement/public-documents/run.py", "validate")),
+    ("BLS archived HTML replay", ("scripts/check_bls_archive.py",)),
     ("verification development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/verification-development/cases.jsonl")),
     ("ACH development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/ach-development/cases.jsonl")),
     ("mode development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/mode-development/cases.jsonl")),
@@ -36,14 +38,17 @@ CHECKS = (
 
 
 def main():
-    for label, arguments in CHECKS:
+    checks = CHECKS
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        checks = (*checks, ("BLS live HTTPS probe (informational)", ("scripts/check_bls_archive.py", "--live")))
+    for label, arguments in checks:
         print(f"\n== {label} ==", flush=True)
         result = subprocess.run((sys.executable, *arguments), cwd=ROOT)
         if result.returncode:
             print(f"\nFAILED: {label}", file=sys.stderr)
             return result.returncode
 
-    print(f"\nPASS: {len(CHECKS)} repository checks")
+    print(f"\nPASS: {len(checks)} repository checks")
     return 0
 
 

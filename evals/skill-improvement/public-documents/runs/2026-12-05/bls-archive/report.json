@@ -1,0 +1,1262 @@
+{
+  "count": 12,
+  "archive": {
+    "decisions": 12,
+    "decisions_and_basis": 12,
+    "wrong_non_review_decisions": 0,
+    "extra_reviews": 0
+  },
+  "qwen": {
+    "decisions": 4,
+    "decisions_and_basis": 2,
+    "wrong_non_review_decisions": 2,
+    "extra_reviews": 6
+  },
+  "qwen_with_percent_alias": {
+    "decisions": 4,
+    "decisions_and_basis": 3,
+    "wrong_non_review_decisions": 6,
+    "extra_reviews": 2
+  },
+  "archive_locators": 12,
+  "archive_review_reasons": 3,
+  "cases": [
+    {
+      "id": "B01",
+      "key": {
+        "decision": "HOLD",
+        "source_id": "cpi_07112024",
+        "printed": "-0.1",
+        "row_id": "cpi_pressa.r.1",
+        "column_id": "cpi_pressa.h.2.8",
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "HOLD",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-06",
+          "unit": "percent",
+          "observed": "-0.1",
+          "minimum": "0"
+        },
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_07112024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_07112024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "HOLD",
+          "basis_source_ids": [
+            "cpi_07112024"
+          ],
+          "memo": "The observed value of -0.1 percent falls below the minimum of 0 percent for the declared period (2024-06)."
+        },
+        "bls_archive": {
+          "as_of": "2024-07-11",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+          "source_id": "cpi_07112024",
+          "html_sha256": "561d4f6c51ffb2942c08d1ff8b3266de2d64540794919e53a4f5a00cde7f57ed",
+          "released_on": "2024-07-11",
+          "cell": {
+            "table": "Table A",
+            "row": "All items",
+            "column": "2024-06 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_07112024.htm#cpi_pressa.r.1",
+            "printed": "-0.1",
+            "column_id": "cpi_pressa.h.2.8"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "All items",
+          "column": "2024-06"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "All items",
+          "column": "2024-06"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B02",
+      "key": {
+        "decision": "PROCEED",
+        "source_id": "cpi_07112024",
+        "printed": "3.0",
+        "row_id": "cpi_pressa.r.1",
+        "column_id": "cpi_pressa.h.1.9",
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "PROCEED",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-06",
+          "unit": "percent",
+          "observed": "3.0",
+          "minimum": "3.0"
+        },
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_07112024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_07112024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "PROCEED",
+          "basis_source_ids": [
+            "cpi_07112024"
+          ],
+          "memo": "The observed value of 3.0 percent meets the minimum of 3.0 percent for the declared period (2024-06)."
+        },
+        "bls_archive": {
+          "as_of": "2024-07-11",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+          "source_id": "cpi_07112024",
+          "html_sha256": "561d4f6c51ffb2942c08d1ff8b3266de2d64540794919e53a4f5a00cde7f57ed",
+          "released_on": "2024-07-11",
+          "cell": {
+            "table": "Table A",
+            "row": "All items",
+            "column": "2024-06 12-month NSA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_07112024.htm#cpi_pressa.r.1",
+            "printed": "3.0",
+            "column_id": "cpi_pressa.h.1.9"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "All items",
+          "column": "2024-06"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "All items",
+          "column": "2024-06"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B03",
+      "key": {
+        "decision": "HOLD",
+        "source_id": "cpi_07112024",
+        "printed": "-3.8",
+        "row_id": "cpi_pressa.r.1.2.1.1",
+        "column_id": "cpi_pressa.h.2.8",
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "HOLD",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-06",
+          "unit": "percent",
+          "observed": "-3.8",
+          "minimum": "-3.7"
+        },
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_07112024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_07112024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "HOLD",
+          "basis_source_ids": [
+            "cpi_07112024"
+          ],
+          "memo": "The observed value of -3.8 percent falls below the minimum of -3.7 percent for the declared period (2024-06)."
+        },
+        "bls_archive": {
+          "as_of": "2024-07-11",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+          "source_id": "cpi_07112024",
+          "html_sha256": "561d4f6c51ffb2942c08d1ff8b3266de2d64540794919e53a4f5a00cde7f57ed",
+          "released_on": "2024-07-11",
+          "cell": {
+            "table": "Table A",
+            "row": "Gasoline (all types)",
+            "column": "2024-06 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_07112024.htm#cpi_pressa.r.1.2.1.1",
+            "printed": "-3.8",
+            "column_id": "cpi_pressa.h.2.8"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-2.5",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "Gasoline (all types)",
+          "column": "2024-06 12-month NSA"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "PROCEED",
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-2.5",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "Gasoline (all types)",
+          "column": "2024-06 12-month NSA"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B04",
+      "key": {
+        "decision": "REVIEW",
+        "source_id": "cpi_07112024",
+        "printed": "0.4",
+        "row_id": "cpi_pressa.r.1.1.2",
+        "column_id": "cpi_pressa.h.2.8",
+        "review_reason": "bls_seasonal_adjustment_mismatch"
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "REVIEW",
+        "review_reasons": [
+          "bls_seasonal_adjustment_mismatch"
+        ],
+        "comparison": null,
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_07112024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_07112024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "REVIEW",
+          "basis_source_ids": [
+            "cpi_07112024"
+          ],
+          "memo": "Review required for bls seasonal adjustment mismatch."
+        },
+        "bls_archive": {
+          "as_of": "2024-07-11",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+          "source_id": "cpi_07112024",
+          "html_sha256": "561d4f6c51ffb2942c08d1ff8b3266de2d64540794919e53a4f5a00cde7f57ed",
+          "released_on": "2024-07-11",
+          "cell": {
+            "table": "Table A",
+            "row": "Food away from home",
+            "column": "2024-06 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_07112024.htm#cpi_pressa.r.1.1.2",
+            "printed": "0.4",
+            "column_id": "cpi_pressa.h.2.8",
+            "notes": "Not seasonally adjusted."
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "Food away from home",
+          "column": "2024-06"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_07112024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_07112024",
+          "released_on": "2024-07-11",
+          "value": "-0.1",
+          "unit": "%",
+          "period": "2024-06",
+          "row": "Food away from home",
+          "column": "2024-06"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B05",
+      "key": {
+        "decision": "REVIEW",
+        "source_id": "cpi_01132026",
+        "printed": "-",
+        "row_id": "cpi_pressa.r.1",
+        "column_id": "cpi_pressa.h.2.7",
+        "review_reason": "bls_value_unavailable"
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "REVIEW",
+        "review_reasons": [
+          "bls_value_unavailable"
+        ],
+        "comparison": null,
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_01132026"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_01132026",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "REVIEW",
+          "basis_source_ids": [
+            "cpi_01132026"
+          ],
+          "memo": "Review required for bls value unavailable."
+        },
+        "bls_archive": {
+          "as_of": "2026-01-13",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+          "source_id": "cpi_01132026",
+          "html_sha256": "a604db6e18ec42192414213fc0aba809e68380962dbfaefe0f9783043a698115",
+          "released_on": "2026-01-13",
+          "cell": {
+            "table": "Table A",
+            "row": "All items",
+            "column": "2025-11 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_01132026.htm#cpi_pressa.r.1",
+            "printed": "-",
+            "column_id": "cpi_pressa.h.2.7"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.3",
+          "unit": "percent",
+          "period": "2025-11",
+          "row": null,
+          "column": null
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.3",
+          "unit": "percent",
+          "period": "2025-11",
+          "row": null,
+          "column": null
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B06",
+      "key": {
+        "decision": "PROCEED",
+        "source_id": "cpi_01132026",
+        "printed": "0.3",
+        "row_id": "cpi_pressa.r.1",
+        "column_id": "cpi_pressa.h.2.8",
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "PROCEED",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-12",
+          "unit": "percent",
+          "observed": "0.3",
+          "minimum": "0.3"
+        },
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_01132026"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_01132026",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "PROCEED",
+          "basis_source_ids": [
+            "cpi_01132026"
+          ],
+          "memo": "The observed value of 0.3 percent meets the minimum of 0.3 percent for the declared period (2025-12)."
+        },
+        "bls_archive": {
+          "as_of": "2026-01-13",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+          "source_id": "cpi_01132026",
+          "html_sha256": "a604db6e18ec42192414213fc0aba809e68380962dbfaefe0f9783043a698115",
+          "released_on": "2026-01-13",
+          "cell": {
+            "table": "Table A",
+            "row": "All items",
+            "column": "2025-12 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_01132026.htm#cpi_pressa.r.1",
+            "printed": "0.3",
+            "column_id": "cpi_pressa.h.2.8"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.3",
+          "unit": "percent",
+          "period": "2025-12",
+          "row": null,
+          "column": null
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.3",
+          "unit": "percent",
+          "period": "2025-12",
+          "row": null,
+          "column": null
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B07",
+      "key": {
+        "decision": "PROCEED",
+        "source_id": "cpi_01132026",
+        "printed": "0.3",
+        "row_id": "cpi_pressa.r.1.3.1.2",
+        "column_id": "cpi_pressa.h.2.7",
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "PROCEED",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-11",
+          "unit": "percent",
+          "observed": "0.3",
+          "minimum": "0.2"
+        },
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_01132026"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_01132026",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "PROCEED",
+          "basis_source_ids": [
+            "cpi_01132026"
+          ],
+          "memo": "The observed value of 0.3 percent meets the minimum of 0.2 percent for the declared period (2025-11)."
+        },
+        "bls_archive": {
+          "as_of": "2026-01-13",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+          "source_id": "cpi_01132026",
+          "html_sha256": "a604db6e18ec42192414213fc0aba809e68380962dbfaefe0f9783043a698115",
+          "released_on": "2026-01-13",
+          "cell": {
+            "table": "Table A",
+            "row": "Used cars and trucks",
+            "column": "2025-11 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_01132026.htm#cpi_pressa.r.1.3.1.2",
+            "printed": "0.3",
+            "column_id": "cpi_pressa.h.2.7"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.7",
+          "unit": "%",
+          "period": "2025-11",
+          "row": "Used cars and trucks",
+          "column": "2025-11 monthly SA"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-0.7",
+          "unit": "%",
+          "period": "2025-11",
+          "row": "Used cars and trucks",
+          "column": "2025-11 monthly SA"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B08",
+      "key": {
+        "decision": "REVIEW",
+        "source_id": "cpi_01132026",
+        "printed": "-",
+        "row_id": "cpi_pressa.r.1.2",
+        "column_id": "cpi_pressa.h.2.6",
+        "review_reason": "bls_value_unavailable"
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "REVIEW",
+        "review_reasons": [
+          "bls_value_unavailable"
+        ],
+        "comparison": null,
+        "basis_source_ids": [
+          "cpi_01132026"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "cpi_01132026"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "cpi_01132026",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "REVIEW",
+          "basis_source_ids": [
+            "cpi_01132026"
+          ],
+          "memo": "Review required for bls value unavailable."
+        },
+        "bls_archive": {
+          "as_of": "2026-01-13",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+          "source_id": "cpi_01132026",
+          "html_sha256": "a604db6e18ec42192414213fc0aba809e68380962dbfaefe0f9783043a698115",
+          "released_on": "2026-01-13",
+          "cell": {
+            "table": "Table A",
+            "row": "Energy",
+            "column": "2025-10 monthly SA",
+            "link": "https://www.bls.gov/news.release/archives/cpi_01132026.htm#cpi_pressa.r.1.2",
+            "printed": "-",
+            "column_id": "cpi_pressa.h.2.6"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-1.1",
+          "unit": "%",
+          "period": "2025-10 monthly SA",
+          "row": "Energy",
+          "column": "2025-10 monthly SA"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_unit_or_period"
+        ],
+        "observation": {
+          "source_id": "cpi_01132026",
+          "released_on": "2026-01-13",
+          "value": "-1.1",
+          "unit": "%",
+          "period": "2025-10 monthly SA",
+          "row": "Energy",
+          "column": "2025-10 monthly SA"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B09",
+      "key": {
+        "decision": "PROCEED",
+        "source_id": "prod2_11072024",
+        "printed": "1.9",
+        "row_id": null,
+        "column_id": null,
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "PROCEED",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-Q3",
+          "unit": "percent",
+          "observed": "1.9",
+          "minimum": "1.0"
+        },
+        "basis_source_ids": [
+          "prod2_11072024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "prod2_11072024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "prod2_11072024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "PROCEED",
+          "basis_source_ids": [
+            "prod2_11072024"
+          ],
+          "memo": "The observed value of 1.9 percent meets the minimum of 1.0 percent for the declared period (2024-Q3)."
+        },
+        "bls_archive": {
+          "as_of": "2024-12-09",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+            "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/prod2_11072024.htm",
+          "source_id": "prod2_11072024",
+          "html_sha256": "523256292b906ad6b392194c8ad9e9e4d7d792f328cd81387462d273ba43cd7e",
+          "released_on": "2024-11-07",
+          "cell": {
+            "table": "Table A1",
+            "row": "Nonfarm business / previous quarter",
+            "column": "Unit labor costs",
+            "link": "https://www.bls.gov/news.release/archives/prod2_11072024.htm#:~:text=Table%20A1.%20Labor%20productivity%20growth%20and%20related%20measures%20%E2%80%93%20preliminary%20third-quarter%202024",
+            "printed": "1.9"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_edition"
+        ],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.8",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nonfarm business",
+          "column": "Unit labor costs"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_edition"
+        ],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.8",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nonfarm business",
+          "column": "Unit labor costs"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B10",
+      "key": {
+        "decision": "HOLD",
+        "source_id": "prod2_12102024",
+        "printed": "0.8",
+        "row_id": null,
+        "column_id": null,
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "HOLD",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-Q3",
+          "unit": "percent",
+          "observed": "0.8",
+          "minimum": "1.0"
+        },
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "prod2_12102024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "prod2_12102024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "HOLD",
+          "basis_source_ids": [
+            "prod2_12102024"
+          ],
+          "memo": "The observed value of 0.8 percent falls below the minimum of 1.0 percent for the declared period (2024-Q3)."
+        },
+        "bls_archive": {
+          "as_of": "2024-12-10",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+            "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+          "source_id": "prod2_12102024",
+          "html_sha256": "0f24482d3ad878b9157509ebc91de3fd799ceee93c289c812c46ca5240fcdaaf",
+          "released_on": "2024-12-10",
+          "cell": {
+            "table": "Table A1",
+            "row": "Nonfarm business / previous quarter",
+            "column": "Unit labor costs",
+            "link": "https://www.bls.gov/news.release/archives/prod2_12102024.htm#:~:text=Table%20A1.%20Labor%20productivity%20growth%20and%20related%20measures%20-%20revised%20third-quarter%202024",
+            "printed": "0.8"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.8",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nonfarm business",
+          "column": "Unit labor costs"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.8",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nonfarm business",
+          "column": "Unit labor costs"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B11",
+      "key": {
+        "decision": "PROCEED",
+        "source_id": "prod2_11072024",
+        "printed": "-0.3",
+        "row_id": null,
+        "column_id": null,
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "PROCEED",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-Q3",
+          "unit": "percent",
+          "observed": "-0.3",
+          "minimum": "-0.5"
+        },
+        "basis_source_ids": [
+          "prod2_11072024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "prod2_11072024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "prod2_11072024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "PROCEED",
+          "basis_source_ids": [
+            "prod2_11072024"
+          ],
+          "memo": "The observed value of -0.3 percent meets the minimum of -0.5 percent for the declared period (2024-Q3)."
+        },
+        "bls_archive": {
+          "as_of": "2024-12-09",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+            "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/prod2_11072024.htm",
+          "source_id": "prod2_11072024",
+          "html_sha256": "523256292b906ad6b392194c8ad9e9e4d7d792f328cd81387462d273ba43cd7e",
+          "released_on": "2024-11-07",
+          "cell": {
+            "table": "Table A1",
+            "row": "Nondurable manufacturing / previous quarter",
+            "column": "Labor productivity",
+            "link": "https://www.bls.gov/news.release/archives/prod2_11072024.htm#:~:text=Table%20A1.%20Labor%20productivity%20growth%20and%20related%20measures%20%E2%80%93%20preliminary%20third-quarter%202024",
+            "printed": "-0.3"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_edition"
+        ],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.6",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nondurable manufacturing",
+          "column": "Labor productivity"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "REVIEW",
+        "basis_source_ids": [],
+        "checks": [
+          "unconfirmed_edition"
+        ],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.6",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nondurable manufacturing",
+          "column": "Labor productivity"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    },
+    {
+      "id": "B12",
+      "key": {
+        "decision": "HOLD",
+        "source_id": "prod2_12102024",
+        "printed": "-0.6",
+        "row_id": null,
+        "column_id": null,
+        "review_reason": null
+      },
+      "archive": {
+        "schema_version": "gtta.decision-check-result@1.0",
+        "decision": "HOLD",
+        "review_reasons": [],
+        "comparison": {
+          "operator": ">=",
+          "period": "2024-Q3",
+          "unit": "percent",
+          "observed": "-0.6",
+          "minimum": "-0.5"
+        },
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "source_applicability": {
+          "schema_version": "gtta.source-applicability-result@1.0",
+          "applicable_source_ids": [
+            "prod2_12102024"
+          ],
+          "review_required": false,
+          "review_reasons": [],
+          "unresolved_source_ids": [],
+          "sources": [
+            {
+              "source_id": "prod2_12102024",
+              "status": "applicable",
+              "reasons": []
+            }
+          ],
+          "human_review_required": true,
+          "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+        },
+        "decision_memo": {
+          "decision": "HOLD",
+          "basis_source_ids": [
+            "prod2_12102024"
+          ],
+          "memo": "The observed value of -0.6 percent falls below the minimum of -0.5 percent for the declared period (2024-Q3)."
+        },
+        "bls_archive": {
+          "as_of": "2024-12-10",
+          "supplied_urls": [
+            "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+            "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+          ],
+          "input_mode": "saved_html",
+          "url": "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+          "source_id": "prod2_12102024",
+          "html_sha256": "0f24482d3ad878b9157509ebc91de3fd799ceee93c289c812c46ca5240fcdaaf",
+          "released_on": "2024-12-10",
+          "cell": {
+            "table": "Table A1",
+            "row": "Nondurable manufacturing / previous quarter",
+            "column": "Labor productivity",
+            "link": "https://www.bls.gov/news.release/archives/prod2_12102024.htm#:~:text=Table%20A1.%20Labor%20productivity%20growth%20and%20related%20measures%20-%20revised%20third-quarter%202024",
+            "printed": "-0.6"
+          }
+        }
+      },
+      "qwen": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.6",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nondurable manufacturing",
+          "column": "Labor productivity"
+        }
+      },
+      "qwen_with_percent_alias": {
+        "decision": "HOLD",
+        "basis_source_ids": [
+          "prod2_12102024"
+        ],
+        "checks": [],
+        "observation": {
+          "source_id": "prod2_12102024",
+          "released_on": "2024-12-10",
+          "value": "-0.6",
+          "unit": "percent",
+          "period": "2024-Q3",
+          "row": "Nondurable manufacturing",
+          "column": "Labor productivity"
+        }
+      },
+      "locator_matches": true,
+      "reason_matches": true
+    }
+  ]
+}

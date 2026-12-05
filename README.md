@@ -219,3 +219,15 @@ jurisdiction before drafting. Add `--decision decision.json` to check the declar
 `gtta quantity-check quantities.json` converts kg and metric tonnes exactly and tests an inclusive
 minimum for a shared period. Unknown units or missing or mismatched periods return `REVIEW`.
 Add `--decision decision.json` to check the submitted decision. [Inputs and examples](docs/quantity-check.md).
+
+`gtta decision-check packet.json` combines both checks for an explicit inclusive-minimum rule.
+It computes the decision, exact source basis, and a memo from the calculated facts. Use `--decision`
+to validate a submitted answer or `--memo` to retain the model's explanation as a draft for review.
+[Decision input and workflow](docs/decision-check.md).
+
+The BLS archive input reads national CPI Table A and Productivity Table A1 from
+dated release URLs or saved HTML. It returns the exact table locator and routes
+unavailable cells or uncertain scope to `REVIEW`. `python scripts/check_bls_archive.py`
+replays the 12 reference cases from the four snapshots checked into the repository.
+CI reports live BLS availability separately.
+[BLS archive trial](evals/skill-improvement/public-documents/runs/2026-12-05/bls-archive/README.md).

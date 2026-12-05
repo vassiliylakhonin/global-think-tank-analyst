@@ -1,0 +1,178 @@
+[
+  {
+    "id": "B01",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-07-11",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "series": "All items",
+      "period": "2024-06",
+      "comparison": "monthly-sa",
+      "minimum": "0"
+    }
+  },
+  {
+    "id": "B02",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-07-11",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "series": "All items",
+      "period": "2024-06",
+      "comparison": "12-month-nsa",
+      "minimum": "3.0"
+    }
+  },
+  {
+    "id": "B03",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-07-11",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "series": "Gasoline (all types)",
+      "period": "2024-06",
+      "comparison": "monthly-sa",
+      "minimum": "-3.7"
+    }
+  },
+  {
+    "id": "B04",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-07-11",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "series": "Food away from home",
+      "period": "2024-06",
+      "comparison": "monthly-sa",
+      "minimum": "0.4"
+    }
+  },
+  {
+    "id": "B05",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2026-01-13",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+      ],
+      "series": "All items",
+      "period": "2025-11",
+      "comparison": "monthly-sa",
+      "minimum": "0"
+    }
+  },
+  {
+    "id": "B06",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2026-01-13",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+      ],
+      "series": "All items",
+      "period": "2025-12",
+      "comparison": "monthly-sa",
+      "minimum": "0.3"
+    }
+  },
+  {
+    "id": "B07",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2026-01-13",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+      ],
+      "series": "Used cars and trucks",
+      "period": "2025-11",
+      "comparison": "monthly-sa",
+      "minimum": "0.2"
+    }
+  },
+  {
+    "id": "B08",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2026-01-13",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/cpi_01132026.htm"
+      ],
+      "series": "Energy",
+      "period": "2025-10",
+      "comparison": "monthly-sa",
+      "minimum": "0"
+    }
+  },
+  {
+    "id": "B09",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-12-09",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+        "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+      ],
+      "series": "Nonfarm business",
+      "period": "2024-Q3",
+      "comparison": "previous-quarter-annualized",
+      "minimum": "1.0",
+      "metric": "Unit labor costs"
+    }
+  },
+  {
+    "id": "B10",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-12-10",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+        "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+      ],
+      "series": "Nonfarm business",
+      "period": "2024-Q3",
+      "comparison": "previous-quarter-annualized",
+      "minimum": "1.0",
+      "metric": "Unit labor costs"
+    }
+  },
+  {
+    "id": "B11",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-12-09",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+        "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+      ],
+      "series": "Nondurable manufacturing",
+      "period": "2024-Q3",
+      "comparison": "previous-quarter-annualized",
+      "minimum": "-0.5",
+      "metric": "Labor productivity"
+    }
+  },
+  {
+    "id": "B12",
+    "packet": {
+      "schema_version": "gtta.bls-decision-check@1.0",
+      "as_of": "2024-12-10",
+      "releases": [
+        "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+        "https://www.bls.gov/news.release/archives/prod2_11072024.htm"
+      ],
+      "series": "Nondurable manufacturing",
+      "period": "2024-Q3",
+      "comparison": "previous-quarter-annualized",
+      "minimum": "-0.5",
+      "metric": "Labor productivity"
+    }
+  }
+]

@@ -20,6 +20,7 @@ nav:
   - Review Bundle: review-bundle.md
   - Source Applicability: source-applicability.md
   - Quantity Check: quantity-check.md
+  - Decision Check: decision-check.md
   - Contract Release Criteria: contract-release-criteria.md
   - Definition of Done: definition-of-done.md
   - Maturity Framework: maturity-framework.md
