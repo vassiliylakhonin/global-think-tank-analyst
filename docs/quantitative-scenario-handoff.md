@@ -4,6 +4,9 @@ Use this guidance when a memo relies on an external model's numerical outputs.
 GTTA owns the decision framing and memo; the external model owns the arithmetic.
 Loading a reasoning skill does not execute a calculation or verify its inputs.
 
+For a caller-supplied minimum mass on a shared period, use the local
+[quantity check](quantity-check.md) and retain its comparison in the handoff.
+
 ## Minimum inspectable handoff
 
 Preserve the model name, code revision, exact command or actual tool receipt,

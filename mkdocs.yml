@@ -18,6 +18,8 @@ nav:
   - Method Contract Checker: contract-checker.md
   - MemoArtifact: memo-artifact.md
   - Review Bundle: review-bundle.md
+  - Source Applicability: source-applicability.md
+  - Quantity Check: quantity-check.md
   - Contract Release Criteria: contract-release-criteria.md
   - Definition of Done: definition-of-done.md
   - Maturity Framework: maturity-framework.md

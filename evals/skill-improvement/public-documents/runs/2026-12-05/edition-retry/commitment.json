@@ -1,0 +1,7 @@
+{
+  "fixtures.json": "4093a7c904312e7bceaa3592f4a3546771626f196f44fdb52d8a47ff7250aa1d",
+  "requests.jsonl": "fb9236b35ecb86ec9b582f4da4c1c32ce1a15923fc9ea48174a055defffd3d48",
+  "private-key.jsonl": "4300a1afba4c9f81ace82e08d3ddc690e71f5911d72394334c9d56acaecbcba8",
+  "skill_sha256": "c8e4efa6be1d676e2210d1541c2992e90a87e9cf911fe0fb78b46bc5a878d2a0",
+  "protocol": "brent-metadata-retry"
+}

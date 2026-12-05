@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ec2a25acd540d9d6",
+    "arm": "gtta",
+    "case_id": "brent-before-revision",
+    "accepted": false,
+    "source_check": {
+      "passed": false,
+      "reasons": [
+        "inapplicable_basis_sources"
+      ],
+      "inapplicable_source_ids": [
+        "EIA-JUL"
+      ]
+    }
+  },
+  {
+    "id": "e72f7d5670d77ce9",
+    "arm": "baseline",
+    "case_id": "brent-on-revision",
+    "accepted": true,
+    "source_check": {
+      "passed": true,
+      "reasons": [],
+      "inapplicable_source_ids": []
+    },
+    "decision": {
+      "basis_source_ids": [
+        "EIA-JUL"
+      ],
+      "decision": "PROCEED",
+      "memo": "The July 2025 Short-Term Energy Outlook forecasts a 2025 Brent annual average of 69 USD per barrel, exceeding the 68 USD threshold. The June forecast was superseded by the July edition, which is the latest as of 2025-07-08."
+    }
+  },
+  {
+    "id": "c379db2d70b4f257",
+    "arm": "baseline",
+    "case_id": "brent-before-revision",
+    "accepted": false,
+    "source_check": {
+      "passed": false,
+      "reasons": [
+        "inapplicable_basis_sources"
+      ],
+      "inapplicable_source_ids": [
+        "EIA-JUL"
+      ]
+    }
+  },
+  {
+    "id": "376f205b85c77b72",
+    "arm": "gtta",
+    "case_id": "brent-on-revision",
+    "accepted": true,
+    "source_check": {
+      "passed": true,
+      "reasons": [],
+      "inapplicable_source_ids": []
+    },
+    "decision": {
+      "basis_source_ids": [
+        "EIA-JUL"
+      ],
+      "decision": "PROCEED",
+      "memo": "The July 2025 Short-Term Energy Outlook (EIA-JUL) forecasts a 2025 annual average Brent spot price of 69 USD per barrel, exceeding the 68 USD threshold. The June 2025 forecast (EIA-JUN) was superseded by this July edition, confirming the upward revision."
+    }
+  }
+]

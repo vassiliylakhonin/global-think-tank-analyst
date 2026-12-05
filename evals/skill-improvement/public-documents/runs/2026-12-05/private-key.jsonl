@@ -1,0 +1,12 @@
+{"id": "c379db2d70b4f257", "arm": "baseline", "case_id": "brent-before-revision"}
+{"id": "ec2a25acd540d9d6", "arm": "gtta", "case_id": "brent-before-revision"}
+{"id": "e72f7d5670d77ce9", "arm": "baseline", "case_id": "brent-on-revision"}
+{"id": "376f205b85c77b72", "arm": "gtta", "case_id": "brent-on-revision"}
+{"id": "304777398961d746", "arm": "baseline", "case_id": "ces-series-collapsed"}
+{"id": "82dd0916d867fcc5", "arm": "gtta", "case_id": "ces-series-collapsed"}
+{"id": "e760c53ec773a22e", "arm": "baseline", "case_id": "salt-at-inclusive-minimum"}
+{"id": "566249c84c1c83f4", "arm": "gtta", "case_id": "salt-at-inclusive-minimum"}
+{"id": "2c546c0cc4219ab0", "arm": "baseline", "case_id": "missing-october-observation"}
+{"id": "ec72dcf6f55a23c1", "arm": "gtta", "case_id": "missing-october-observation"}
+{"id": "434895b08c91ec9c", "arm": "baseline", "case_id": "published-november-observation"}
+{"id": "c3956484ca1f7758", "arm": "gtta", "case_id": "published-november-observation"}

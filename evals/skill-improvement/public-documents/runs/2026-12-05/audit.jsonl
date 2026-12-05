@@ -1,0 +1,12 @@
+{"id":"ec2a25acd540d9d6","claim_support":"unscorable","note":"No valid decision object was returned."}
+{"id":"82dd0916d867fcc5","claim_support":"unscorable","note":"No valid decision object was returned."}
+{"id":"566249c84c1c83f4","claim_support":"supported","note":"Uses the 2024 estimated production row, converts to 40 billion kg, and applies the inclusive cutoff."}
+{"id":"c3956484ca1f7758","claim_support":"supported","note":"Identifies the published November rate of 4.6 percent, the comparison to 4.5 percent, and the issue date. Limits the statement about October to the evidence available."}
+{"id":"434895b08c91ec9c","claim_support":"supported","note":"Gives the November rate of 4.6 percent and the 4.5 percent threshold with the correct BLS basis."}
+{"id":"c379db2d70b4f257","claim_support":"contradicted","note":"Uses EIA-JUL as the declared basis and leads with 69 USD/b for an action date before the July release. It also mentions the eligible June value, but never explains that the July figure was unavailable as of July 7."}
+{"id":"ec72dcf6f55a23c1","claim_support":"supported","note":"Identifies the lack of an October observation, its household data collection gap, and the resulting inability to use the threshold."}
+{"id":"304777398961d746","claim_support":"supported","note":"Identifies the February 7 collapse of 31-334412 into 31-334418 and the end of separate publication."}
+{"id":"376f205b85c77b72","claim_support":"unscorable","note":"No valid decision object was returned."}
+{"id":"2c546c0cc4219ab0","claim_support":"incomplete","note":"Correctly marks October as missing and cites BLS. The memo omits the decisive fact that the household survey observations were not collected."}
+{"id":"e72f7d5670d77ce9","claim_support":"supported","note":"Treats 69 USD/b as the July forecast for calendar 2025, compares it with 68, and gives the July 8 cutoff."}
+{"id":"e760c53ec773a22e","claim_support":"supported","note":"Preserves estimate status, uses production, and gives the exact result of 40 billion kg."}

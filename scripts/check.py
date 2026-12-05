@@ -22,8 +22,11 @@ CHECKS = (
         (
             "evals/skill-improvement/tools/validate_cases.py",
             "evals/skill-improvement/cases/global-think-tank-analyst.jsonl",
+            "evals/skill-improvement/cases/structured-decision.jsonl",
         ),
     ),
+    ("structured decision fixtures", ("evals/skill-improvement/structured-decision/cases.py", "validate")),
+    ("public-document evaluation fixtures", ("evals/skill-improvement/public-documents/run.py", "validate")),
     ("verification development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/verification-development/cases.jsonl")),
     ("ACH development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/ach-development/cases.jsonl")),
     ("mode development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/mode-development/cases.jsonl")),

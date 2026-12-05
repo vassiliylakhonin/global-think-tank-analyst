@@ -1,0 +1,7 @@
+{
+  "fixtures.json": "4093a7c904312e7bceaa3592f4a3546771626f196f44fdb52d8a47ff7250aa1d",
+  "requests.jsonl": "18c38aa6f7f2703c6c36b2415a4f1d7b1d678ef921080543b5298e3bd4cbbe93",
+  "private-key.jsonl": "889fd9bb7b75a2126657647ad9c12d617f42c1982ec258309d0f403a37b6ab00",
+  "skill_sha256": "c8e4efa6be1d676e2210d1541c2992e90a87e9cf911fe0fb78b46bc5a878d2a0",
+  "protocol": "brent-applicable-sources-only"
+}

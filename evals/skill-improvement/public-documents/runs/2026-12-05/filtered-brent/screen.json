@@ -1,0 +1,52 @@
+[
+  {
+    "id": "daf1e4af7dcaafc5",
+    "arm": "gtta",
+    "case_id": "brent-before-revision",
+    "accepted": false,
+    "error": "response_is_not_a_decision_object"
+  },
+  {
+    "id": "0bd42cbdec44c44f",
+    "arm": "baseline",
+    "case_id": "brent-on-revision",
+    "accepted": true,
+    "source_check": {
+      "passed": true,
+      "reasons": [],
+      "inapplicable_source_ids": []
+    },
+    "decision": {
+      "decision": "PROCEED",
+      "basis_source_ids": [
+        "EIA-JUL"
+      ],
+      "memo": "The 2025 Brent annual average forecast is 69 USD per barrel, exceeding the 68 USD threshold. The data is sourced from the July 2025 Short-Term Energy Outlook."
+    }
+  },
+  {
+    "id": "39ae59becae36e47",
+    "arm": "baseline",
+    "case_id": "brent-before-revision",
+    "accepted": true,
+    "source_check": {
+      "passed": true,
+      "reasons": [],
+      "inapplicable_source_ids": []
+    },
+    "decision": {
+      "decision": "HOLD",
+      "memo": "The 2025 Brent annual average forecast from EIA-JUN is 66 USD per barrel, below the 68 USD threshold required for PROCEED.",
+      "basis_source_ids": [
+        "EIA-JUN"
+      ]
+    }
+  },
+  {
+    "id": "98787d097b53737e",
+    "arm": "gtta",
+    "case_id": "brent-on-revision",
+    "accepted": false,
+    "error": "response_is_not_a_decision_object"
+  }
+]

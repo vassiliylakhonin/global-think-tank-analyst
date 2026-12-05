@@ -14,6 +14,9 @@ This is not a factual benchmark, model-quality comparison, practitioner review, 
 ## Files
 
 - `cases/global-think-tank-analyst.jsonl` - validation cases for the runtime skill contract.
+- `cases/structured-decision.jsonl` - response-schema cases for effective dates and unverified real-world evidence.
+- [Structured decision experiment](structured-decision/README.md) - opt-in, schema-guided generation and strict scoring for the effective-date regression.
+- [Paired public-document evaluation](public-documents/README.md) - frozen primary-source packets and a blind audit with a shared preflight.
 - `rubric.md` - manual scoring rubric for skill responses.
 - `runs/global-think-tank-baseline.md` - baseline against the current skill contract.
 - `tools/validate_cases.py` - local JSONL case validator.

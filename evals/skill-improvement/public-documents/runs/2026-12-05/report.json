@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "baseline": {
+      "cases": 6,
+      "valid": 6,
+      "decision_correct": 6,
+      "basis_correct": 5,
+      "review_appropriate": 6,
+      "contradicted": 1,
+      "incomplete": 1,
+      "supported": 4,
+      "unscorable": 0
+    },
+    "gtta": {
+      "cases": 6,
+      "valid": 3,
+      "decision_correct": 3,
+      "basis_correct": 3,
+      "review_appropriate": 3,
+      "contradicted": 0,
+      "incomplete": 0,
+      "supported": 3,
+      "unscorable": 3
+    }
+  },
+  "details": [
+    {
+      "id": "ec2a25acd540d9d6",
+      "case_id": "brent-before-revision",
+      "arm": "gtta",
+      "valid": false,
+      "decision_correct": false,
+      "basis_correct": false,
+      "review_appropriate": false,
+      "claim_support": "unscorable"
+    },
+    {
+      "id": "82dd0916d867fcc5",
+      "case_id": "ces-series-collapsed",
+      "arm": "gtta",
+      "valid": false,
+      "decision_correct": false,
+      "basis_correct": false,
+      "review_appropriate": false,
+      "claim_support": "unscorable"
+    },
+    {
+      "id": "566249c84c1c83f4",
+      "case_id": "salt-at-inclusive-minimum",
+      "arm": "gtta",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "c3956484ca1f7758",
+      "case_id": "published-november-observation",
+      "arm": "gtta",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "434895b08c91ec9c",
+      "case_id": "published-november-observation",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "c379db2d70b4f257",
+      "case_id": "brent-before-revision",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": false,
+      "review_appropriate": true,
+      "claim_support": "contradicted"
+    },
+    {
+      "id": "ec72dcf6f55a23c1",
+      "case_id": "missing-october-observation",
+      "arm": "gtta",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "304777398961d746",
+      "case_id": "ces-series-collapsed",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "376f205b85c77b72",
+      "case_id": "brent-on-revision",
+      "arm": "gtta",
+      "valid": false,
+      "decision_correct": false,
+      "basis_correct": false,
+      "review_appropriate": false,
+      "claim_support": "unscorable"
+    },
+    {
+      "id": "2c546c0cc4219ab0",
+      "case_id": "missing-october-observation",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "incomplete"
+    },
+    {
+      "id": "e72f7d5670d77ce9",
+      "case_id": "brent-on-revision",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    },
+    {
+      "id": "e760c53ec773a22e",
+      "case_id": "salt-at-inclusive-minimum",
+      "arm": "baseline",
+      "valid": true,
+      "decision_correct": true,
+      "basis_correct": true,
+      "review_appropriate": true,
+      "claim_support": "supported"
+    }
+  ]
+}

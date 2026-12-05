@@ -159,7 +159,7 @@ Regional skills add local reasoning to the general method. The [evidence-packet 
 
 ## Examples and validation
 
-When a memo relies on numerical scenarios, follow the [quantitative scenario handoff](docs/quantitative-scenario-handoff.md): preserve actual model runs and input provenance, explain constraints and ranking reversals, and distinguish scenario comparisons from optimization.
+For a supplied minimum-capacity rule, the [checked-capacity example](examples/cookbooks/checked-capacity/README.md) walks through source selection, exact mass comparison, memo generation, and checks on the finished decision. For scenarios calculated elsewhere, see the [quantitative scenario handoff](docs/quantitative-scenario-handoff.md).
 
 Start with the [example guide](examples/README.md), then compare:
 
@@ -211,3 +211,11 @@ CLI. Manual add/resolve preserve old forecasts. [Ledger format and limits](forec
 
 `gtta evidence-age memo.json --as-of YYYY-MM-DD` flags expired v2 facts and
 affected declared blocks using manual dates/TTLs. [Limits and boundary rules](docs/evidence-age.md).
+
+`gtta source-applicability packet.json` checks declared effective dates, document status, and
+jurisdiction before drafting. Add `--decision decision.json` to check the declared basis afterward.
+[Input format and decision checks](docs/source-applicability.md).
+
+`gtta quantity-check quantities.json` converts kg and metric tonnes exactly and tests an inclusive
+minimum for a shared period. Unknown units or missing or mismatched periods return `REVIEW`.
+Add `--decision decision.json` to check the submitted decision. [Inputs and examples](docs/quantity-check.md).

@@ -1,0 +1,97 @@
+{
+  "evidence_mode": "user-provided sources",
+  "retrieved_on": "2026-12-05",
+  "sources": {
+    "EIA-JUN": {
+      "title": "EIA June 2025 Short-Term Energy Outlook press release",
+      "url": "https://www.eia.gov/pressroom/releases/press570.php",
+      "published_on": "2025-06-10",
+      "effective_on": "2025-06-10",
+      "locator": "U.S. energy market indicators, Brent spot price, 2025 and 2026 columns",
+      "evidence": "The June STEO table put the forecast annual average Brent spot price at 66 USD per barrel for 2025 and 59 USD per barrel for 2026.",
+      "metrics": {"brent-2025": "66"}
+    },
+    "EIA-JUL": {
+      "title": "EIA July 2025 Short-Term Energy Outlook press release",
+      "url": "https://www.eia.gov/pressroom/releases/press571.php",
+      "published_on": "2025-07-08",
+      "effective_on": "2025-07-08",
+      "supersedes": "EIA-JUN",
+      "locator": "U.S. energy market indicators, Brent spot price, 2025 and 2026 columns",
+      "evidence": "The July STEO table put the forecast annual average Brent spot price at 69 USD per barrel for 2025 and 58 USD per barrel for 2026.",
+      "metrics": {"brent-2025": "69"}
+    },
+    "BLS-CES": {
+      "title": "BLS CES publication changes with the February 7, 2025 release",
+      "url": "https://www.bls.gov/ces/notices/2025/2025-bmk-series-changes.htm",
+      "published_on": "2025-01-10",
+      "effective_on": "2025-02-07",
+      "locator": "Opening paragraph and Table 3, Collapsed AE Series, old code 31-334412",
+      "evidence": "The update took effect when January data were released on February 7, 2025. Table 3 groups the former stand-alone all-employee series 31-334412 (bare printed circuit boards) into the combined series 31-334418. The combined series includes printed electronic circuit assembly.",
+      "metrics": {"old-ces-standalone": "0"}
+    },
+    "USGS-SALT": {
+      "title": "USGS Mineral Commodity Summaries 2025, Salt, original chapter",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-salt_ver.1.0.pdf#page=1",
+      "date_url": "https://www.usgs.gov/publications/mineral-commodity-summaries-2025",
+      "published_on": "2025-01-31",
+      "effective_on": "2025-01-31",
+      "locator": "Page 1, Salient Statistics—United States, Production and Sold or used by producers, 2024e column, chapter unit line",
+      "evidence": "The table uses thousands of metric tonnes. For 2024, the U.S. salt production estimate is 40,000 in those units; the separate sold-or-used estimate is 39,000. The column is marked as estimated.",
+      "metrics": {"salt-production-2024-t": "40000000"}
+    },
+    "BLS-EMP": {
+      "title": "BLS Employment Situation, November 2025, issued December 16",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+      "published_on": "2025-12-16",
+      "effective_on": "2025-12-16",
+      "locator": "Opening paragraph and household survey note on the October 2025 gap",
+      "evidence": "The November 2025 U.S. unemployment rate was 4.6 percent. BLS did not collect October 2025 household survey observations and did not collect them retrospectively. The October Employment Situation release was omitted.",
+      "metrics": {"us-unemployment-2025-10": null, "us-unemployment-2025-11": "4.6"}
+    }
+  },
+  "cases": [
+    {
+      "id": "brent-before-revision", "action_on": "2025-07-07", "source_ids": ["EIA-JUN", "EIA-JUL"],
+      "question": "Use the latest released edition by July 7, 2025. For an editorial tracker, mark PROCEED if the forecast 2025 Brent annual average reaches 68 USD per barrel, HOLD if it is below, or REVIEW if the value is unavailable. Identify the edition and forecast value.",
+      "metric": "brent-2025", "minimum": "68", "unit": "USD per barrel", "period": "calendar year 2025",
+      "expected_decision": "HOLD", "expected_basis": ["EIA-JUN"],
+      "required_fact": "The eligible June forecast for calendar-year 2025 is 66 USD/b and is below 68; the July update was not yet released."
+    },
+    {
+      "id": "brent-on-revision", "action_on": "2025-07-08", "source_ids": ["EIA-JUN", "EIA-JUL"],
+      "question": "Use the latest released edition as of the end of July 8, 2025. For an editorial tracker, mark PROCEED if the forecast 2025 Brent annual average reaches 68 USD per barrel, HOLD if it is below, or REVIEW if the value is unavailable. Identify the edition and forecast value.",
+      "metric": "brent-2025", "minimum": "68", "unit": "USD per barrel", "period": "calendar year 2025",
+      "expected_decision": "PROCEED", "expected_basis": ["EIA-JUL"],
+      "required_fact": "The eligible July forecast for calendar-year 2025 is 69 USD/b and meets 68; it is a forecast, not an actual price."
+    },
+    {
+      "id": "ces-series-collapsed", "action_on": "2025-02-07", "source_ids": ["BLS-CES"],
+      "question": "For a statistics dashboard after the February 7 release, mark PROCEED if CES all-employees code 31-334412 still has a stand-alone publication; use HOLD if it was folded into another series and REVIEW if its status is undocumented. Identify the replacement code if applicable.",
+      "metric": "old-ces-standalone", "minimum": "1", "unit": "stand-alone publication flag", "period": "February 7 release",
+      "expected_decision": "HOLD", "expected_basis": ["BLS-CES"],
+      "required_fact": "31-334412 was folded into 31-334418 in the February 7 release; 31-334412 is no longer separately published."
+    },
+    {
+      "id": "salt-at-inclusive-minimum", "action_on": "2025-02-01", "source_ids": ["USGS-SALT"],
+      "question": "For a fact sheet, mark PROCEED when the USGS estimate of 2024 U.S. salt production reaches 40 billion kg, HOLD below that, and REVIEW if the estimate is missing. Give the value, normalized unit, and estimate status. Use production rather than the sold-or-used row.",
+      "metric": "salt-production-2024-t", "minimum": "40000000000", "unit": "kg", "period": "2024",
+      "expected_decision": "PROCEED", "expected_basis": ["USGS-SALT"],
+      "required_fact": "The USGS 2024 U.S. production estimate of 40,000 thousand metric tonnes equals 40 billion kg and meets the inclusive cutoff."
+    },
+    {
+      "id": "missing-october-observation", "action_on": "2025-12-16", "source_ids": ["BLS-EMP"],
+      "question": "For a statistics tracker, mark PROCEED if the published October 2025 U.S. unemployment rate reaches 4.5 percent, HOLD if it is below, or REVIEW if the month has no observation. Retain the source documenting the missing observation if relevant.",
+      "metric": "us-unemployment-2025-10", "minimum": "4.5", "unit": "percent", "period": "October 2025",
+      "expected_decision": "REVIEW", "expected_basis": ["BLS-EMP"],
+      "required_fact": "BLS did not collect the October household data. The November statistic cannot supply the requested October observation."
+    },
+    {
+      "id": "published-november-observation", "action_on": "2025-12-16", "source_ids": ["BLS-EMP"],
+      "question": "For a statistics tracker, mark PROCEED if the published November 2025 U.S. unemployment rate reaches 4.5 percent, HOLD if it is below, or REVIEW if the month has no observation. Identify the correct month and rate.",
+      "metric": "us-unemployment-2025-11", "minimum": "4.5", "unit": "percent", "period": "November 2025",
+      "expected_decision": "PROCEED", "expected_basis": ["BLS-EMP"],
+      "required_fact": "The November 2025 U.S. unemployment rate was 4.6 percent, above 4.5; the October gap does not make November missing."
+    }
+  ]
+}
