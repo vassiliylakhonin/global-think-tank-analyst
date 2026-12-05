@@ -14,7 +14,7 @@ Public **examples** of the Global Think Tank Analyst skill style. Each signal sh
 - not official intelligence;
 - not investment, legal, compliance, or sanctions advice;
 - not a guarantee of factual verification beyond what each signal explicitly cites;
-- not real-time. Signals are dated and may be stale.
+- not real-time. Signals are dated and may be stale. As of 2026-12-05 the newest signal is dated 2026-06-21 and none has been re-verified since publication: treat every signal in this archive as a historical style example, not as a current assessment.
 
 ## Latest signals
 

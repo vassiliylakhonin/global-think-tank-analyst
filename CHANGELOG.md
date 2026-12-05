@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Freshness note 2026-12-05: `signals/README.md` now states that the newest signal is dated 2026-06-21, none has been re-verified, and the archive is a set of historical style examples. No signal content was changed or re-dated.
 - Add `gtta source-applicability` for caller-declared effective dates, document status,
   jurisdiction, and explicit replacements. The optional decision check validates the declared source IDs.
 - Add `gtta quantity-check` for exact kg/metric-tonne comparison against an inclusive minimum on a shared period.
