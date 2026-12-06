@@ -1,0 +1,13 @@
+{
+  "gtta_main_commit": "2d7f1e916212e10285af73744f123e166c01fd87",
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "llama_cpp": "Docker model runner version 1 (ac4cdde)",
+  "temperature": 0,
+  "context_tokens": 8192,
+  "max_response_tokens": 400,
+  "python": "3.12.13",
+  "pydantic": "2.14.4",
+  "development_responses_sha256": "d3e15fd43e13dbeb9ecb23c4f4b868bc2da8be63938d9eb825dbf3ddb2763965",
+  "holdout_responses_sha256": "ac8f68214fa4db6f147fb3b1adf10c772af86573b59d46f9bffbd126dbb49024"
+}

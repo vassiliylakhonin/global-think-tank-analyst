@@ -1,0 +1,294 @@
+{
+  "sources": {
+    "2025-03-18": {
+      "url": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm",
+      "relative_snapshot": "raw/20250318.htm",
+      "bytes": 156812,
+      "sha256": "bff5e8ccc16abd8ceb9d24c835bd69c84084b279fb6cc4166210f8d9ecb7e1c2"
+    },
+    "2025-04-16": {
+      "url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+      "relative_snapshot": "raw/20250416.htm",
+      "bytes": 156769,
+      "sha256": "5731772695c1a56175bd1d4bfec4d986bc50bd9726daefc532248f7b880e1825"
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "question": "As of April 15, 2025, should we post the February 2025 alert for overall U.S. industrial production? Proceed if output rose by at least 0.75 percent from the previous month.",
+      "cutoff": "2025-04-15",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.75",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-03-18",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm",
+        "html_row_id": "hdr28",
+        "html_column_id": "hdr25",
+        "printed_value": ".7"
+      }
+    },
+    {
+      "id": "S02",
+      "question": "On April 16, 2025, update the February 2025 alert for overall U.S. industrial production. Proceed if the month-to-month rise was at least 0.75 percent.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.75",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.8",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr29",
+        "html_column_id": "hdr25",
+        "printed_value": ".8"
+      }
+    },
+    {
+      "id": "S03",
+      "question": "With the information available on April 16, 2025, should we flag March 2025 factory output? Proceed if manufacturing as a whole grew by at least 0.3 percent from the previous month.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.3",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Manufacturing",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.3",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr72",
+        "html_column_id": "hdr26",
+        "printed_value": ".3"
+      }
+    },
+    {
+      "id": "S04",
+      "question": "For the April 16, 2025 update, did mining output in February 2025 meet our monthly growth minimum of 2 percent? Proceed if it did.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "2.0",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Mining",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "1.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr104",
+        "html_column_id": "hdr25",
+        "printed_value": "1.7"
+      }
+    },
+    {
+      "id": "S05",
+      "question": "At the April 16, 2025 briefing, review March 2025 output for the market group combining appliances with furniture and carpeting. Proceed if output rose by at least 0.5 percent from the previous month.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.5",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Appliances, furniture, carpeting",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr38",
+        "html_column_id": "hdr26",
+        "printed_value": ".7"
+      }
+    },
+    {
+      "id": "S06",
+      "question": "As of April 16, 2025, should the watchlist alert for home electronics in March 2025 go ahead? Proceed if the month-to-month change was at least -1 percent.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "-1.0",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Home electronics",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "-2.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr37",
+        "html_column_id": "hdr26",
+        "printed_value": "-2.0"
+      }
+    },
+    {
+      "id": "S07",
+      "question": "At the April 16, 2025 check-in, should we keep the automotive-products market-group item active? Proceed if March 2025 output was down no more than 7 percent from the same month a year earlier.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "-7.0",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Automotive products",
+        "period": "2025-03",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": "-7.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr36",
+        "html_column_id": "hdr5",
+        "printed_value": "-7.0"
+      }
+    },
+    {
+      "id": "S08",
+      "question": "For the March 18, 2025 brief, proceed if total consumer-goods production in February 2025 was at least 1 percent above the same month a year earlier.",
+      "cutoff": "2025-03-18",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "1.0",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Consumer goods",
+        "period": "2025-02",
+        "window": "year-over-year",
+        "release_date": "2025-03-18",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm",
+        "html_row_id": "hdr33",
+        "html_column_id": "hdr5",
+        "printed_value": ".7"
+      }
+    },
+    {
+      "id": "S09",
+      "question": "With the data available on April 16, 2025, did mining output in March 2025 rise enough to flag? Proceed if the year-over-year gain was at least 0.5 percent.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.5",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Mining",
+        "period": "2025-03",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": "1.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr104",
+        "html_column_id": "hdr5",
+        "printed_value": "1.0"
+      }
+    },
+    {
+      "id": "S10",
+      "question": "It's April 16, 2025. The note only says to check 'durables' for March 2025 without naming the parent category. Proceed if month-to-month output was flat or higher.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Durable",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": null,
+        "reason": "ambiguous_row",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      }
+    },
+    {
+      "id": "S11",
+      "question": "Use the latest edition available on April 16, 2025 to assess February 2025 overall U.S. industrial production. Proceed if it was at least 1 percent higher than the same month a year earlier.",
+      "cutoff": "2025-04-16",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "1.0",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": null,
+        "reason": "period_not_in_table",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      }
+    },
+    {
+      "id": "S12",
+      "question": "Use only the candidate releases available on March 17, 2025. For February 2025 overall U.S. industrial production, proceed if output rose by at least 0.5 percent from the previous month.",
+      "cutoff": "2025-03-17",
+      "candidate_release_dates": [
+        "2025-03-18",
+        "2025-04-16"
+      ],
+      "minimum": "0.5",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": null,
+        "value": null,
+        "reason": "no_release_by_cutoff",
+        "source_url": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      }
+    }
+  ]
+}

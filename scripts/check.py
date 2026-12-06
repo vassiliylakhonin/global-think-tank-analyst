@@ -30,6 +30,7 @@ CHECKS = (
     ("public-document evaluation fixtures", ("evals/skill-improvement/public-documents/run.py", "validate")),
     ("BLS archived HTML replay", ("scripts/check_bls_archive.py",)),
     ("Federal Reserve G.17 study replay", ("evals/skill-improvement/fed-g17-transfer/verify.py",)),
+    ("Federal Reserve G.17 cell selection replay", ("evals/skill-improvement/fed-g17-selection/verify.py",)),
     ("verification development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/verification-development/cases.jsonl")),
     ("ACH development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/ach-development/cases.jsonl")),
     ("mode development cases", ("scripts/agent_eval.py", "validate", "--cases", "evals/skill-improvement/mode-development/cases.jsonl")),
