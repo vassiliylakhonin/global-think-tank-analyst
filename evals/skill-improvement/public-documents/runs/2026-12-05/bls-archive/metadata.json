@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "protocol": "BLS archives to cells and decision receipts",
+  "source_mode": "Internet Archive identity replay of four BLS HTML bodies",
+  "live_cli": "REVIEW with bls_retrieval_failed",
+  "cases": 12,
+  "qwen": {
+    "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "llama.cpp bundled with Docker Desktop, version 1 (ac4cdde)",
+    "context_tokens": 8192,
+    "maximum_response_tokens": 400,
+    "temperature": 0
+  }
+}

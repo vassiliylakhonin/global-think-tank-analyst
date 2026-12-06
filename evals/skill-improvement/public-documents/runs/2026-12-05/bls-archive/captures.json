@@ -1,0 +1,38 @@
+{
+  "cpi_07112024.htm": {
+    "official_url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+    "release_date": "2024-07-11",
+    "capture_url": "https://web.archive.org/web/20240717032155id_/https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+    "encoding": "ascii",
+    "size_bytes": 1361249,
+    "sha256": "561d4f6c51ffb2942c08d1ff8b3266de2d64540794919e53a4f5a00cde7f57ed",
+    "table_locator": "#cpi_pressa"
+  },
+  "cpi_01132026.htm": {
+    "official_url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+    "release_date": "2026-01-13",
+    "capture_url": "https://web.archive.org/web/20260121162207id_/https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+    "encoding": "ascii",
+    "size_bytes": 1378657,
+    "sha256": "a604db6e18ec42192414213fc0aba809e68380962dbfaefe0f9783043a698115",
+    "table_locator": "#cpi_pressa"
+  },
+  "prod2_11072024.htm": {
+    "official_url": "https://www.bls.gov/news.release/archives/prod2_11072024.htm",
+    "release_date": "2024-11-07",
+    "capture_url": "https://web.archive.org/web/20241130133629id_/https://www.bls.gov/news.release/archives/prod2_11072024.htm",
+    "encoding": "cp1252",
+    "size_bytes": 105720,
+    "sha256": "523256292b906ad6b392194c8ad9e9e4d7d792f328cd81387462d273ba43cd7e",
+    "table_locator": "Table A1 in the PRE under #bodytext"
+  },
+  "prod2_12102024.htm": {
+    "official_url": "https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+    "release_date": "2024-12-10",
+    "capture_url": "https://web.archive.org/web/20241210185001id_/https://www.bls.gov/news.release/archives/prod2_12102024.htm",
+    "encoding": "cp1252",
+    "size_bytes": 103242,
+    "sha256": "0f24482d3ad878b9157509ebc91de3fd799ceee93c289c812c46ca5240fcdaaf",
+    "table_locator": "Table A1 in the PRE under #bodytext"
+  }
+}

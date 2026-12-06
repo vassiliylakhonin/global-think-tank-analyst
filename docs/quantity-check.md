@@ -28,3 +28,5 @@ gtta quantity-check quantities.json --decision decision.json
 Choose observed values from applicable sources and include the computed comparison in the memo context. A `REVIEW` result identifies data to confirm before a dependent conclusion. When a decision file is supplied, the command checks its `decision` field against the computed code. Exit code 1 indicates disagreement, 2 indicates malformed input, and 0 indicates a completed comparison or a matching submitted decision. Use `-` as the quantity input path to read standard input.
 
 The [checked-capacity cookbook](../examples/cookbooks/checked-capacity/README.md) combines the source check, arithmetic, and structured memo in one fictional example.
+
+Use [decision check](decision-check.md) when one packet supplies dated source observations and an inclusive minimum. Its receipt binds the calculated decision to the exact source basis.

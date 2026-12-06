@@ -1,0 +1,35 @@
+{
+  "schema_version": "gtta.decision-check-result@1.0",
+  "decision": "REVIEW",
+  "basis_source_ids": [],
+  "comparison": null,
+  "review_reasons": [
+    "bls_retrieval_failed"
+  ],
+  "source_applicability": {
+    "schema_version": "gtta.source-applicability-result@1.0",
+    "applicable_source_ids": [],
+    "review_required": true,
+    "review_reasons": [
+      "no_applicable_sources"
+    ],
+    "unresolved_source_ids": [],
+    "sources": [],
+    "human_review_required": true,
+    "limitations": "Uses caller-declared metadata and explicit full replacements within one jurisdiction. No interpretation, source verification, or legal clearance was performed."
+  },
+  "decision_memo": {
+    "decision": "REVIEW",
+    "basis_source_ids": [],
+    "memo": "Review required for bls retrieval failed."
+  },
+  "bls_archive": {
+    "as_of": "2024-07-11",
+    "supplied_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "input_mode": "https",
+    "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+    "source_id": "cpi_07112024"
+  }
+}

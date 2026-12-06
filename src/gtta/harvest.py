@@ -104,7 +104,7 @@ def _public_address(url: str) -> tuple[str, str, str]:
     )
 
 
-def fetch_https(url: str) -> tuple[bytes, str, str]:
+def fetch_https(url: str, *, follow_redirects: bool = True) -> tuple[bytes, str, str]:
     """Pin a validated public IP per hop, preserving TLS hostname verification."""
     deadline = time.monotonic() + 45
     for _ in range(4):
@@ -128,6 +128,8 @@ def fetch_https(url: str) -> tuple[bytes, str, str]:
             )
             response = connection.getresponse()
             if response.status in {301, 302, 303, 307, 308}:
+                if not follow_redirects:
+                    raise ValueError("this capture does not accept redirects")
                 location = response.getheader("Location")
                 if not location:
                     raise ValueError("redirect is missing Location")

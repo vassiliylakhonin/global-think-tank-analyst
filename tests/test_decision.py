@@ -1,0 +1,140 @@
+"""Computed decisions retain their source basis independently of generated prose."""
+
+import json
+
+import pytest
+from typer.testing import CliRunner
+
+from gtta.cli import app
+from gtta.decision import check_decision
+
+
+def packet():
+    original = {"source_id": "A", "status": "final", "jurisdiction": "ALPHA", "effective_on": "2037-04-01"}
+    revision = {**original, "source_id": "B", "effective_on": "2037-04-03", "supersedes": "A"}
+    return {
+        "applicability": {"action_on": "2037-04-02", "jurisdiction": "ALPHA", "sources": [original, revision]},
+        "measure": "scalar",
+        "observations": [
+            {"source_id": "A", "unit": "points", "period": "month", "value": 4},
+            {"source_id": "B", "unit": "points", "period": "month", "value": 6},
+        ],
+        "minimum": {"unit": "points", "period": "month", "value": 5},
+    }
+
+
+@pytest.mark.parametrize("date,expected,basis", [("2037-04-02", "HOLD", "A"), ("2037-04-03", "PROCEED", "B")])
+def test_decision_and_basis_change_on_the_effective_date(date, expected, basis):
+    payload = packet()
+    payload["applicability"]["action_on"] = date
+    result = check_decision(payload)
+    assert result["decision"] == expected
+    assert result["basis_source_ids"] == [basis]
+    assert result["comparison"]["minimum"] == "5"
+
+
+@pytest.mark.parametrize("decision,basis,reason", [
+    ("PROCEED", ["A"], "decision_mismatch"),
+    ("HOLD", ["B"], "basis_mismatch"),
+    ("HOLD", ["A", "A"], "basis_mismatch"),
+])
+def test_correct_source_is_insufficient_when_the_code_is_wrong(decision, basis, reason):
+    check = check_decision(packet(), decision={"decision": decision, "basis_source_ids": basis})["decision_check"]
+    assert not check["passed"]
+    assert check["reasons"] == [reason]
+
+
+def test_missing_observation_retains_its_source_and_accepts_review():
+    payload = packet()
+    payload["observations"][0]["value"] = None
+    result = check_decision(payload, decision={"decision": "REVIEW", "basis_source_ids": ["A"]})
+    assert result["decision"] == "REVIEW"
+    assert result["review_reasons"] == ["observed_missing_value"]
+    assert result["basis_source_ids"] == ["A"]
+    assert result["decision_check"]["passed"]
+
+
+@pytest.mark.parametrize("change,expected", [
+    ("uncertain register", "unresolved_source_metadata"),
+    ("no eligible observation", "no_applicable_observation"),
+    ("multiple eligible observations", "multiple_applicable_observations"),
+    ("future minimum", "inapplicable_minimum_source"),
+    ("different units", "unit_mismatch"),
+    ("different periods", "period_mismatch"),
+])
+def test_missing_or_incompatible_inputs_require_review(change, expected):
+    payload = packet()
+    if change == "uncertain register":
+        payload["applicability"]["sources"][0]["status"] = None
+    elif change == "no eligible observation":
+        payload["observations"].pop(0)
+    elif change == "multiple eligible observations":
+        revision = payload["applicability"]["sources"][1]
+        revision.pop("supersedes")
+        revision["effective_on"] = "2037-04-01"
+    elif change == "future minimum":
+        payload["minimum"]["source_id"] = "B"
+    elif change == "different units":
+        payload["minimum"]["unit"] = "percent"
+    else:
+        payload["minimum"]["period"] = "year"
+    result = check_decision(payload)
+    assert result["decision"] == "REVIEW"
+    assert expected in result["review_reasons"]
+    assert result["comparison"] is None
+
+
+def test_valid_distinct_minimum_source_is_part_of_the_exact_basis():
+    payload = packet()
+    payload["applicability"]["sources"].append({**payload["applicability"]["sources"][0], "source_id": "LIMIT"})
+    payload["minimum"]["source_id"] = "LIMIT"
+    result = check_decision(payload, decision={"decision": "HOLD", "basis_source_ids": ["LIMIT", "A"]})
+    assert result["basis_source_ids"] == ["A", "LIMIT"]
+    assert result["decision_check"]["passed"]
+
+
+def test_unknown_measurement_source_is_malformed():
+    payload = packet()
+    payload["observations"][0]["source_id"] = "BOGUS"
+    with pytest.raises(ValueError, match="source in the register"):
+        check_decision(payload)
+
+
+def test_negative_scalar_comparison_and_negative_mass_rejection():
+    payload = packet()
+    payload["observations"][0]["value"] = "-4.1"
+    payload["minimum"]["value"] = "-4.2"
+    assert check_decision(payload)["decision"] == "PROCEED"
+    payload["measure"] = "mass"
+    with pytest.raises(ValueError, match="mass must be non-negative"):
+        check_decision(payload)
+
+
+def test_memo_only_response_cannot_override_the_result_or_basis():
+    payload = packet()
+    inaccurate = "The observed 4 points meet the 5-point minimum."
+    result = check_decision(payload, memo={"memo": inaccurate})
+    assert result["decision_memo"] == {
+        "decision": "HOLD", "basis_source_ids": ["A"],
+        "memo": "The observed value of 4 points falls below the minimum of 5 points for the declared period (month).",
+    }
+    assert result["model_explanation"] == {"text": inaccurate, "review_required": True}
+    for field, value in (("decision", "PROCEED"), ("basis_source_ids", ["B"])):
+        with pytest.raises(ValueError, match="Extra inputs"):
+            check_decision(payload, memo={"memo": "Example", field: value})
+
+
+def test_cli_exposes_receipt_blocks_wrong_decision_and_attaches_memo(tmp_path):
+    runner = CliRunner()
+    request = json.dumps(packet())
+    response = tmp_path / "response.json"
+    response.write_text('{"decision":"PROCEED","basis_source_ids":["A"]}', encoding="utf-8")
+    rejected = runner.invoke(app, ["decision-check", "-", "--decision", str(response)], input=request)
+    assert rejected.exit_code == 1
+    assert json.loads(rejected.stdout)["decision_check"]["reasons"] == ["decision_mismatch"]
+    response.write_text('{"memo":"The reported count is below the minimum."}', encoding="utf-8")
+    attached = runner.invoke(app, ["decision-check", "-", "--memo", str(response)], input=request)
+    assert attached.exit_code == 0
+    assert json.loads(attached.stdout)["decision_memo"]["decision"] == "HOLD"
+    conflict = runner.invoke(app, ["decision-check", "-", "--memo", str(response), "--decision", str(response)], input=request)
+    assert conflict.exit_code == 2

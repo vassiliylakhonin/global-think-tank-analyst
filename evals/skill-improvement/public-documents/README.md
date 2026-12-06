@@ -46,3 +46,5 @@ Use `prepare DIRECTORY --edition-retry` to replay only the two Brent cases with 
 Use `prepare DIRECTORY --applicable-only` for the same two Brent cases with source filtering. Both arms receive the applicable extract, cutoff and comparison. Excluded extracts and references to their IDs remain in the audit inputs. After generation, `screen DIRECTORY RESPONSES` validates the declared source basis against the original register. It returns a screened decision only when that basis passes. Its exit code is 1 if any reply is invalid or has an unacceptable basis. The memo audit still assesses the explanation against the appropriate edition.
 
 The [December 5, 2026 run](runs/2026-12-05/README.md) includes the original comparison, the Brent metadata retry and source-filtered follow-up, raw replies, and the sealed audits.
+
+The [BLS archive trial](runs/2026-12-05/bls-archive/README.md) uses four complete archived HTML releases across 12 additional cases. The offline CI replay checks the reference decisions, sources and table locators.

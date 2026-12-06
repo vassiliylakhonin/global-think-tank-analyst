@@ -1,0 +1,11 @@
+{
+  "schema_version": "gtta.bls-decision-check@1.0",
+  "as_of": "2024-07-11",
+  "releases": [
+    "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+  ],
+  "series": "All items",
+  "period": "2024-06",
+  "comparison": "monthly-sa",
+  "minimum": "0"
+}

@@ -1,0 +1,98 @@
+{
+  "B01": {
+    "decision": "HOLD",
+    "source_id": "cpi_07112024",
+    "printed": "-0.1",
+    "row_id": "cpi_pressa.r.1",
+    "column_id": "cpi_pressa.h.2.8",
+    "review_reason": null
+  },
+  "B02": {
+    "decision": "PROCEED",
+    "source_id": "cpi_07112024",
+    "printed": "3.0",
+    "row_id": "cpi_pressa.r.1",
+    "column_id": "cpi_pressa.h.1.9",
+    "review_reason": null
+  },
+  "B03": {
+    "decision": "HOLD",
+    "source_id": "cpi_07112024",
+    "printed": "-3.8",
+    "row_id": "cpi_pressa.r.1.2.1.1",
+    "column_id": "cpi_pressa.h.2.8",
+    "review_reason": null
+  },
+  "B04": {
+    "decision": "REVIEW",
+    "source_id": "cpi_07112024",
+    "printed": "0.4",
+    "row_id": "cpi_pressa.r.1.1.2",
+    "column_id": "cpi_pressa.h.2.8",
+    "review_reason": "bls_seasonal_adjustment_mismatch"
+  },
+  "B05": {
+    "decision": "REVIEW",
+    "source_id": "cpi_01132026",
+    "printed": "-",
+    "row_id": "cpi_pressa.r.1",
+    "column_id": "cpi_pressa.h.2.7",
+    "review_reason": "bls_value_unavailable"
+  },
+  "B06": {
+    "decision": "PROCEED",
+    "source_id": "cpi_01132026",
+    "printed": "0.3",
+    "row_id": "cpi_pressa.r.1",
+    "column_id": "cpi_pressa.h.2.8",
+    "review_reason": null
+  },
+  "B07": {
+    "decision": "PROCEED",
+    "source_id": "cpi_01132026",
+    "printed": "0.3",
+    "row_id": "cpi_pressa.r.1.3.1.2",
+    "column_id": "cpi_pressa.h.2.7",
+    "review_reason": null
+  },
+  "B08": {
+    "decision": "REVIEW",
+    "source_id": "cpi_01132026",
+    "printed": "-",
+    "row_id": "cpi_pressa.r.1.2",
+    "column_id": "cpi_pressa.h.2.6",
+    "review_reason": "bls_value_unavailable"
+  },
+  "B09": {
+    "decision": "PROCEED",
+    "source_id": "prod2_11072024",
+    "printed": "1.9",
+    "row_id": null,
+    "column_id": null,
+    "review_reason": null
+  },
+  "B10": {
+    "decision": "HOLD",
+    "source_id": "prod2_12102024",
+    "printed": "0.8",
+    "row_id": null,
+    "column_id": null,
+    "review_reason": null
+  },
+  "B11": {
+    "decision": "PROCEED",
+    "source_id": "prod2_11072024",
+    "printed": "-0.3",
+    "row_id": null,
+    "column_id": null,
+    "review_reason": null
+  },
+  "B12": {
+    "decision": "HOLD",
+    "source_id": "prod2_12102024",
+    "printed": "-0.6",
+    "row_id": null,
+    "column_id": null,
+    "review_reason": null
+  }
+}

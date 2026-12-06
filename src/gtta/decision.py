@@ -1,0 +1,120 @@
+"""Compute a decision for a declared minimum and verify its memo fields."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, model_validator
+
+from .applicability import SourceApplicabilityInput, SourceDecision, assess_source_applicability
+from .quantity import Label, ScalarInput, compare_minimum
+
+
+class DecisionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["gtta.decision-check@1.0"] = "gtta.decision-check@1.0"
+    applicability: SourceApplicabilityInput
+    measure: Literal["mass", "scalar"]
+    observations: list[ScalarInput]
+    minimum: ScalarInput
+
+    @model_validator(mode="after")
+    def validate_measurement_sources(self):
+        sources = {source.source_id for source in self.applicability.sources}
+        observation_ids = [observation.source_id for observation in self.observations]
+        if any(source_id not in sources for source_id in observation_ids):
+            raise ValueError("each observation must identify a source in the register")
+        if len(set(observation_ids)) != len(observation_ids):
+            raise ValueError("each source can supply at most one observation")
+        if self.minimum.source_id is not None and self.minimum.source_id not in sources:
+            raise ValueError("the minimum must identify a source in the register or be caller-supplied")
+        if self.measure == "mass" and any(
+            operand.value is not None and operand.value < 0 for operand in [*self.observations, self.minimum]
+        ):
+            raise ValueError("mass must be non-negative")
+        return self
+
+
+class MemoExplanation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    memo: Label
+
+
+def _compute(packet: DecisionInput, applicability: dict) -> dict:
+    result = {"decision": "REVIEW", "basis_source_ids": [], "comparison": None, "review_reasons": []}
+    if applicability["review_required"]:
+        return {**result, "review_reasons": applicability["review_reasons"]}
+
+    available_ids = set(applicability["applicable_source_ids"])
+    candidates = [observation for observation in packet.observations if observation.source_id in available_ids]
+    if not candidates:
+        return {**result, "review_reasons": ["no_applicable_observation"]}
+    if len(candidates) > 1:
+        return {**result, "review_reasons": ["multiple_applicable_observations"]}
+
+    observed = candidates[0]
+    basis = [observed.source_id]
+    if packet.minimum.source_id is not None and packet.minimum.source_id not in available_ids:
+        return {**result, "basis_source_ids": basis, "review_reasons": ["inapplicable_minimum_source"]}
+    if packet.minimum.source_id is not None and packet.minimum.source_id != observed.source_id:
+        basis.append(packet.minimum.source_id)
+
+    compared = compare_minimum(observed, packet.minimum, mass=packet.measure == "mass")
+    return {**compared, "basis_source_ids": basis}
+
+
+def _check_submitted(answer: SourceDecision, computed: dict) -> dict:
+    basis = computed["basis_source_ids"]
+    reasons = []
+    if answer.decision != computed["decision"]:
+        reasons.append("decision_mismatch")
+    if sorted(answer.basis_source_ids) != sorted(basis):
+        reasons.append("basis_mismatch")
+    return {
+        "passed": not reasons,
+        "reasons": reasons,
+        "submitted_decision": answer.decision,
+        "submitted_basis_source_ids": answer.basis_source_ids,
+    }
+
+
+def _render_decision_memo(computed: dict) -> dict:
+    comparison = computed["comparison"]
+    if comparison is None:
+        reasons = ", ".join(reason.replace("_", " ") for reason in computed["review_reasons"])
+        summary = f"Review required for {reasons}."
+    else:
+        if "observed_kg" in comparison:
+            observed, minimum, unit = comparison["observed_kg"], comparison["minimum_kg"], "kg"
+        else:
+            observed, minimum, unit = comparison["observed"], comparison["minimum"], comparison["unit"]
+        relationship = "meets" if computed["decision"] == "PROCEED" else "falls below"
+        summary = (
+            f"The observed value of {observed} {unit} {relationship} the minimum of {minimum} {unit} "
+            f"for the declared period ({comparison['period']})."
+        )
+    return {"decision": computed["decision"], "basis_source_ids": computed["basis_source_ids"], "memo": summary}
+
+
+def check_decision(payload: str | dict, *, decision: str | dict | None = None, memo: str | dict | None = None) -> dict:
+    """Compute the decision, check a combined reply or retain a separate draft."""
+    if decision is not None and memo is not None:
+        raise ValueError("use either a submitted decision or a memo-only response")
+    packet = DecisionInput.model_validate_json(payload) if isinstance(payload, str) else DecisionInput.model_validate(payload)
+    applicability = assess_source_applicability(packet.applicability.model_dump(mode="json"))
+    computed = _compute(packet, applicability)
+    report = {
+        "schema_version": "gtta.decision-check-result@1.0",
+        **computed,
+        "source_applicability": applicability,
+        "decision_memo": _render_decision_memo(computed),
+    }
+    if decision is not None:
+        answer = SourceDecision.model_validate_json(decision) if isinstance(decision, str) else SourceDecision.model_validate(decision)
+        report["decision_check"] = _check_submitted(answer, computed)
+    if memo is not None:
+        explanation = MemoExplanation.model_validate_json(memo) if isinstance(memo, str) else MemoExplanation.model_validate(memo)
+        report["model_explanation"] = {"text": explanation.memo, "review_required": True}
+    return report

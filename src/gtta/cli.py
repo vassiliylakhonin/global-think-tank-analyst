@@ -650,5 +650,35 @@ def quantity_check_command(
         raise typer.Exit(1)
 
 
+@app.command(name="decision-check")
+def decision_check_command(
+    file_path: str = typer.Argument(..., help="Decision input JSON path or '-' for stdin"),
+    decision: Optional[Path] = typer.Option(None, help="Check the submitted decision and exact source basis"),
+    memo: Optional[Path] = typer.Option(None, help="Keep a draft explanation JSON containing only a memo field"),
+    bls_html_dir: Optional[Path] = typer.Option(None, help="Read saved BLS release HTML files from this directory"),
+):
+    """Compute an inclusive minimum decision from observations or a BLS release."""
+    from .bls_archive import SCHEMA as BLS_SCHEMA, check_bls_decision
+    from .decision import check_decision
+
+    try:
+        payload = sys.stdin.read() if file_path == "-" else Path(file_path).read_text(encoding="utf-8")
+        answer = decision.read_text(encoding="utf-8") if decision is not None else None
+        explanation = memo.read_text(encoding="utf-8") if memo is not None else None
+        packet = json.loads(payload)
+        if isinstance(packet, dict) and packet.get("schema_version") == BLS_SCHEMA:
+            result = check_bls_decision(packet, archive_dir=bls_html_dir, decision=answer, memo=explanation)
+        else:
+            if bls_html_dir is not None:
+                raise ValueError("--bls-html-dir requires a BLS archive decision packet")
+            result = check_decision(packet, decision=answer, memo=explanation)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    if decision is not None and not result["decision_check"]["passed"]:
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()
