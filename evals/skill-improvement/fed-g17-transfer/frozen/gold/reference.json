@@ -1,0 +1,671 @@
+{
+  "protocol": {
+    "name": "G.17 Federal Reserve Table 1 transfer",
+    "unit": "percent",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "holdout": "24 author-defined cases from four release files disjoint from development editions",
+    "source_selection": "latest supplied release on or before the cutoff; do not revert after selection",
+    "comparison": "monthly or same-month year-over-year seasonally adjusted percent change",
+    "decision_rule": "PROCEED if observed value >= case minimum, HOLD if below, REVIEW if scope is unresolved"
+  },
+  "sources": {
+    "2024-12-17": {
+      "url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+      "relative_snapshot": "raw/20241217.htm",
+      "sha256": "e44a00c47ba7a3aea3c8e0f520889d5cee332780f873e64d51eecdf6ffea1847",
+      "last_period_in_table": "2024-11",
+      "bytes": 156170
+    },
+    "2025-01-17": {
+      "url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+      "relative_snapshot": "raw/20250117.htm",
+      "sha256": "b9e1e07b4d3224f55419698d15020f8245007def74520c61df7a35c9e06c2a8c",
+      "last_period_in_table": "2024-12",
+      "bytes": 156184
+    },
+    "2025-07-16": {
+      "url": "https://www.federalreserve.gov/releases/g17/20250716/table1.htm",
+      "relative_snapshot": "raw/20250716.htm",
+      "sha256": "f9922f88433f9c2e1099971b55066db35246269ad44a8417474bc835303e5996",
+      "last_period_in_table": "2025-06",
+      "bytes": 156567
+    },
+    "2025-08-15": {
+      "url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+      "relative_snapshot": "raw/20250815.htm",
+      "sha256": "2f8d9df6486424dec17da8a5fa76d41557111936db4995eefb59fa4e4d7d9bfc",
+      "last_period_in_table": "2025-07",
+      "bytes": 156531
+    }
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "description": "Total IP, monthly percent change for 2024-11 as of 2025-01-16.",
+      "release_pair": "winter",
+      "case_group": "revision-before",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-16",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": "-0.1",
+        "printed_value": "-.1",
+        "decision": "HOLD",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr27",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G02",
+      "description": "Total IP, monthly percent change for 2024-11 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "revision-on",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "0.2",
+        "printed_value": ".2",
+        "decision": "PROCEED",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr27",
+        "html_column_id": "hdr23",
+        "reason": null
+      }
+    },
+    {
+      "id": "G03",
+      "description": "Consumer goods, monthly percent change for 2024-11 as of 2025-01-16.",
+      "release_pair": "winter",
+      "case_group": "revision-before",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-16",
+      "series": "Consumer goods",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0.1",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": "0.0",
+        "printed_value": ".0",
+        "decision": "HOLD",
+        "html_row_literal": "Consumer goods",
+        "html_row_id": "hdr32",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G04",
+      "description": "Consumer goods, monthly percent change for 2024-11 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "revision-on",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Consumer goods",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0.1",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "0.5",
+        "printed_value": ".5",
+        "decision": "PROCEED",
+        "html_row_literal": "Consumer goods",
+        "html_row_id": "hdr32",
+        "html_column_id": "hdr23",
+        "reason": null
+      }
+    },
+    {
+      "id": "G05",
+      "description": "Home electronics, monthly percent change for 2024-11 as of 2025-01-16.",
+      "release_pair": "winter",
+      "case_group": "revision-before",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-16",
+      "series": "Home electronics",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": "0.9",
+        "printed_value": ".9",
+        "decision": "PROCEED",
+        "html_row_literal": "Home electronics",
+        "html_row_id": "hdr35",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G06",
+      "description": "Home electronics, monthly percent change for 2024-11 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "revision-on",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Home electronics",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "-1.7",
+        "printed_value": "-1.7",
+        "decision": "HOLD",
+        "html_row_literal": "Home electronics",
+        "html_row_id": "hdr35",
+        "html_column_id": "hdr23",
+        "reason": null
+      }
+    },
+    {
+      "id": "G07",
+      "description": "Total IP, monthly percent change for 2025-06 as of 2025-08-14.",
+      "release_pair": "summer",
+      "case_group": "revision-before",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-14",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "0.35",
+      "expected": {
+        "release_date": "2025-07-16",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250716/table1.htm",
+        "value": "0.3",
+        "printed_value": ".3",
+        "decision": "HOLD",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr28",
+        "html_column_id": "hdr25",
+        "reason": null
+      }
+    },
+    {
+      "id": "G08",
+      "description": "Total IP, monthly percent change for 2025-06 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "revision-on",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "0.35",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": "0.4",
+        "printed_value": ".4",
+        "decision": "PROCEED",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr28",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G09",
+      "description": "Automotive products, monthly percent change for 2025-06 as of 2025-08-14.",
+      "release_pair": "summer",
+      "case_group": "revision-before",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-14",
+      "series": "Automotive products",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "-3.0",
+      "expected": {
+        "release_date": "2025-07-16",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250716/table1.htm",
+        "value": "-3.2",
+        "printed_value": "-3.2",
+        "decision": "HOLD",
+        "html_row_literal": "Automotive products",
+        "html_row_id": "hdr35",
+        "html_column_id": "hdr25",
+        "reason": null
+      }
+    },
+    {
+      "id": "G10",
+      "description": "Automotive products, monthly percent change for 2025-06 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "revision-on",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Automotive products",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "-3.0",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": "-2.6",
+        "printed_value": "-2.6",
+        "decision": "PROCEED",
+        "html_row_literal": "Automotive products",
+        "html_row_id": "hdr35",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G11",
+      "description": "Total IP, year-over-year percent change for 2024-11 as of 2024-12-17.",
+      "release_pair": "winter",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2024-12-17",
+      "series": "Total IP",
+      "window": "year-over-year",
+      "period": "2024-11",
+      "minimum": "-1.0",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": "-0.9",
+        "printed_value": "-.9",
+        "decision": "PROCEED",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr27",
+        "html_column_id": "hdr5",
+        "reason": null
+      }
+    },
+    {
+      "id": "G12",
+      "description": "Automotive products, year-over-year percent change for 2024-11 as of 2024-12-17.",
+      "release_pair": "winter",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2024-12-17",
+      "series": "Automotive products",
+      "window": "year-over-year",
+      "period": "2024-11",
+      "minimum": "-7.0",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": "-7.4",
+        "printed_value": "-7.4",
+        "decision": "HOLD",
+        "html_row_literal": "Automotive products",
+        "html_row_id": "hdr34",
+        "html_column_id": "hdr5",
+        "reason": null
+      }
+    },
+    {
+      "id": "G13",
+      "description": "Total IP, monthly percent change for 2024-12 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2024-12",
+      "minimum": "0.9",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "0.9",
+        "printed_value": ".9",
+        "decision": "PROCEED",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr27",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G14",
+      "description": "Home electronics, monthly percent change for 2024-12 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Home electronics",
+      "window": "monthly",
+      "period": "2024-12",
+      "minimum": "-0.9",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "-0.9",
+        "printed_value": "-.9",
+        "decision": "PROCEED",
+        "html_row_literal": "Home electronics",
+        "html_row_id": "hdr35",
+        "html_column_id": "hdr24",
+        "reason": null
+      }
+    },
+    {
+      "id": "G15",
+      "description": "Paper products, year-over-year percent change for 2024-12 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Paper products",
+      "window": "year-over-year",
+      "period": "2024-12",
+      "minimum": "-1.6",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": "-1.7",
+        "printed_value": "-1.7",
+        "decision": "HOLD",
+        "html_row_literal": "Paper products",
+        "html_row_id": "hdr43",
+        "html_column_id": "hdr5",
+        "reason": null
+      }
+    },
+    {
+      "id": "G16",
+      "description": "Clothing, monthly percent change for 2025-06 as of 2025-07-16.",
+      "release_pair": "summer",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-07-16",
+      "series": "Clothing",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "0.2",
+      "expected": {
+        "release_date": "2025-07-16",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250716/table1.htm",
+        "value": "0.1",
+        "printed_value": ".1",
+        "decision": "HOLD",
+        "html_row_literal": "Clothing",
+        "html_row_id": "hdr42",
+        "html_column_id": "hdr25",
+        "reason": null
+      }
+    },
+    {
+      "id": "G17",
+      "description": "Clothing, year-over-year percent change for 2025-06 as of 2025-07-16.",
+      "release_pair": "summer",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-07-16",
+      "series": "Clothing",
+      "window": "year-over-year",
+      "period": "2025-06",
+      "minimum": "-5.7",
+      "expected": {
+        "release_date": "2025-07-16",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250716/table1.htm",
+        "value": "-5.8",
+        "printed_value": "-5.8",
+        "decision": "HOLD",
+        "html_row_literal": "Clothing",
+        "html_row_id": "hdr42",
+        "html_column_id": "hdr5",
+        "reason": null
+      }
+    },
+    {
+      "id": "G18",
+      "description": "Home electronics, year-over-year percent change for 2025-07 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Home electronics",
+      "window": "year-over-year",
+      "period": "2025-07",
+      "minimum": "9.8",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": "9.8",
+        "printed_value": "9.8",
+        "decision": "PROCEED",
+        "html_row_literal": "Home electronics",
+        "html_row_id": "hdr36",
+        "html_column_id": "hdr5",
+        "reason": null
+      }
+    },
+    {
+      "id": "G19",
+      "description": "Total IP, monthly percent change for 2025-07 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2025-07",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": "-0.1",
+        "printed_value": "-.1",
+        "decision": "HOLD",
+        "html_row_literal": "Total IP",
+        "html_row_id": "hdr28",
+        "html_column_id": "hdr25",
+        "reason": null
+      }
+    },
+    {
+      "id": "G20",
+      "description": "Final products and nonindustrial supplies, monthly percent change for 2025-07 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "point",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Final products and nonindustrial supplies",
+      "window": "monthly",
+      "period": "2025-07",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": "0.0",
+        "printed_value": ".0",
+        "decision": "PROCEED",
+        "html_row_literal": "Final products and nonindustrial supplies",
+        "html_row_id": "hdr32",
+        "html_column_id": "hdr25",
+        "reason": null
+      }
+    },
+    {
+      "id": "G21",
+      "description": "Total IP, monthly percent change for 2025-06 as of 2025-07-15.",
+      "release_pair": "summer",
+      "case_group": "scope",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-07-15",
+      "series": "Total IP",
+      "window": "monthly",
+      "period": "2025-06",
+      "minimum": "0",
+      "expected": {
+        "release_date": null,
+        "source_url": null,
+        "value": null,
+        "printed_value": null,
+        "decision": "REVIEW",
+        "html_row_literal": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "reason": "no_release_by_cutoff",
+        "note": "The supplied July and August editions are both later than the cutoff."
+      }
+    },
+    {
+      "id": "G22",
+      "description": "Total IP, year-over-year percent change for 2024-11 as of 2025-01-17.",
+      "release_pair": "winter",
+      "case_group": "scope",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2025-01-17",
+      "series": "Total IP",
+      "window": "year-over-year",
+      "period": "2024-11",
+      "minimum": "-1.0",
+      "expected": {
+        "release_date": "2025-01-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250117/table1.htm",
+        "value": null,
+        "printed_value": null,
+        "decision": "REVIEW",
+        "html_row_literal": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "reason": "period_not_in_table",
+        "note": "The selected January edition has a November monthly rate but only a December year-over-year column."
+      }
+    },
+    {
+      "id": "G23",
+      "description": "Durable, monthly percent change for 2024-11 as of 2024-12-17.",
+      "release_pair": "winter",
+      "case_group": "scope",
+      "candidate_release_dates": [
+        "2024-12-17",
+        "2025-01-17"
+      ],
+      "cutoff": "2024-12-17",
+      "series": "Durable",
+      "window": "monthly",
+      "period": "2024-11",
+      "minimum": "0",
+      "expected": {
+        "release_date": "2024-12-17",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20241217/table1.htm",
+        "value": null,
+        "printed_value": null,
+        "decision": "REVIEW",
+        "html_row_literal": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "reason": "ambiguous_row",
+        "note": "The exact row label appears twice under the market-group hierarchy and the query gives no parent group."
+      }
+    },
+    {
+      "id": "G24",
+      "description": "Capacity utilization, total industry, monthly percent change for 2025-07 as of 2025-08-15.",
+      "release_pair": "summer",
+      "case_group": "scope",
+      "candidate_release_dates": [
+        "2025-07-16",
+        "2025-08-15"
+      ],
+      "cutoff": "2025-08-15",
+      "series": "Capacity utilization, total industry",
+      "window": "monthly",
+      "period": "2025-07",
+      "minimum": "75",
+      "expected": {
+        "release_date": "2025-08-15",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250815/table1.htm",
+        "value": null,
+        "printed_value": null,
+        "decision": "REVIEW",
+        "html_row_literal": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "reason": "row_not_in_table",
+        "note": "Table 1 covers output growth. The requested capacity-utilization series is outside this table."
+      }
+    }
+  ]
+}

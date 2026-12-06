@@ -1,0 +1,26 @@
+{
+  "client_date": "2026-12-06",
+  "base_gtta_commit": "a4f61f56f73f353e84de44088831f3d9169c30bf",
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "runtime": "llama.cpp 1 (ac4cdde), Docker Desktop model runner",
+  "context_tokens": 8192,
+  "max_output_tokens": 400,
+  "temperature": 0,
+  "query_count": 24,
+  "responses_sha256": "8d3fc7eb3bdda309670b202687897be648cf91cf1dfc19439f1d109b293cc81e",
+  "python": "3.12.13",
+  "pydantic": "2.14.4",
+  "development_snapshots": {
+    "20241017.htm": {
+      "sha256": "c577bb33321dfe6c64ede1857eea29ce3a60d368119b1eb70d374c9f1dedf577",
+      "bytes": 156132,
+      "url": "https://www.federalreserve.gov/releases/g17/20241017/table1.htm"
+    },
+    "20241115.htm": {
+      "sha256": "32646f67d243b344f71ddedcd3c0b064b454619fc2fc3fada1dbf44d09184797",
+      "bytes": 156106,
+      "url": "https://www.federalreserve.gov/releases/g17/20241115/table1.htm"
+    }
+  }
+}

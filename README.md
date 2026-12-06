@@ -231,3 +231,8 @@ unavailable cells or uncertain scope to `REVIEW`. `python scripts/check_bls_arch
 replays the 12 reference cases from the four snapshots checked into the repository.
 CI reports live BLS availability separately.
 [BLS archive trial](evals/skill-improvement/public-documents/runs/2026-12-05/bls-archive/README.md).
+
+The G.17 research evaluation compares direct HTML lookup, model extraction, and
+cell verification on 24 cases from a second publisher. The report records errors
+and unnecessary reviews separately.
+[Federal Reserve archive transfer](evals/skill-improvement/fed-g17-transfer/README.md).
