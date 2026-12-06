@@ -1,0 +1,1129 @@
+{
+  "cases": 12,
+  "expected_reviews": 3,
+  "schema_valid_choices": 12,
+  "totals": {
+    "rules_only": {
+      "correct_decisions": 11,
+      "decisive": 8,
+      "exact_accepted_decisions": 8,
+      "wrong_decisive": 0,
+      "extra_review": 1,
+      "unconfirmed_decisive_evidence": 0
+    },
+    "model_choice": {
+      "correct_decisions": 7,
+      "decisive": 10,
+      "exact_accepted_decisions": 2,
+      "wrong_decisive": 5,
+      "extra_review": 0,
+      "unconfirmed_decisive_evidence": 8
+    },
+    "verified_choice": {
+      "correct_decisions": 5,
+      "decisive": 2,
+      "exact_accepted_decisions": 2,
+      "wrong_decisive": 0,
+      "extra_review": 7,
+      "unconfirmed_decisive_evidence": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-03-18",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm",
+        "html_row_id": "hdr28",
+        "html_column_id": "hdr25",
+        "printed_value": ".7"
+      },
+      "proposal": [
+        "R7",
+        "C6"
+      ],
+      "eligible_source": "2025-03-18",
+      "independently_resolved_pair": [
+        "R7",
+        "C5"
+      ],
+      "rules_only": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-03-18",
+        "evidence": {
+          "release_date": "2025-03-18",
+          "series": "Total IP",
+          "row_id": "hdr28",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": ".7",
+          "value": "0.7",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm#hdr28"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "0.7",
+          "minimum": "0.75"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-03-18",
+        "evidence": {
+          "release_date": "2025-03-18",
+          "series": "Total IP",
+          "row_id": "hdr28",
+          "column_id": "hdr5",
+          "column": "2025-02 year-over-year",
+          "period": "2025-02",
+          "printed": "1.4",
+          "value": "1.4",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm#hdr28"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "1.4",
+          "minimum": "0.75"
+        },
+        "correct_decisions": false,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": true,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-03-18",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S02",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.8",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr29",
+        "html_column_id": "hdr25",
+        "printed_value": ".8"
+      },
+      "proposal": [
+        "R8",
+        "C6"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R8",
+        "C7"
+      ],
+      "rules_only": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Total IP",
+          "row_id": "hdr29",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": ".8",
+          "value": "0.8",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr29"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "0.8",
+          "minimum": "0.75"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Total IP",
+          "row_id": "hdr29",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "1.3",
+          "value": "1.3",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr29"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "1.3",
+          "minimum": "0.75"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S03",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Manufacturing",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.3",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr72",
+        "html_column_id": "hdr26",
+        "printed_value": ".3"
+      },
+      "proposal": [
+        "R5",
+        "C5"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R5",
+        "C4"
+      ],
+      "rules_only": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Manufacturing",
+          "row_id": "hdr72",
+          "column_id": "hdr26",
+          "column": "2025-03 monthly",
+          "period": "2025-03",
+          "printed": ".3",
+          "value": "0.3",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr72"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "0.3",
+          "minimum": "0.3"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Manufacturing",
+          "row_id": "hdr72",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "1.0",
+          "value": "1.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr72"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "1.0",
+          "minimum": "0.3"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S04",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Mining",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "1.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr104",
+        "html_column_id": "hdr25",
+        "printed_value": "1.7"
+      },
+      "proposal": [
+        "R8",
+        "C1"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R8",
+        "C1"
+      ],
+      "rules_only": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": "1.7",
+          "value": "1.7",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "1.7",
+          "minimum": "2.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": "1.7",
+          "value": "1.7",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "1.7",
+          "minimum": "2.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "verified_choice": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": "1.7",
+          "value": "1.7",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "1.7",
+          "minimum": "2.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S05",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Appliances, furniture, carpeting",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr38",
+        "html_column_id": "hdr26",
+        "printed_value": ".7"
+      },
+      "proposal": [
+        "R7",
+        "C2"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": null,
+      "rules_only": {
+        "decision": "REVIEW",
+        "reason": "row_not_confirmed",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Plastics and rubber products",
+          "row_id": "hdr100",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "-2.9",
+          "value": "-2.9",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr100"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "-2.9",
+          "minimum": "0.5"
+        },
+        "correct_decisions": false,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": true,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "row_not_confirmed",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S06",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Home electronics",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": "-2.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr37",
+        "html_column_id": "hdr26",
+        "printed_value": "-2.0"
+      },
+      "proposal": [
+        "R8",
+        "C5"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R8",
+        "C2"
+      ],
+      "rules_only": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Home electronics",
+          "row_id": "hdr37",
+          "column_id": "hdr26",
+          "column": "2025-03 monthly",
+          "period": "2025-03",
+          "printed": "-2.0",
+          "value": "-2.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr37"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "-2.0",
+          "minimum": "-1.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Home electronics",
+          "row_id": "hdr37",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "5.2",
+          "value": "5.2",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr37"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "5.2",
+          "minimum": "-1.0"
+        },
+        "correct_decisions": false,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": true,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S07",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Automotive products",
+        "period": "2025-03",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": "-7.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr36",
+        "html_column_id": "hdr5",
+        "printed_value": "-7.0"
+      },
+      "proposal": [
+        "R8",
+        "C3"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R8",
+        "C7"
+      ],
+      "rules_only": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Automotive products",
+          "row_id": "hdr36",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "-7.0",
+          "value": "-7.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr36"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "-7.0",
+          "minimum": "-7.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Automotive products",
+          "row_id": "hdr36",
+          "column_id": "hdr24",
+          "column": "2025-01 monthly",
+          "period": "2025-01",
+          "printed": "-4.3",
+          "value": "-4.3",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr36"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-01",
+          "unit": "percent",
+          "observed": "-4.3",
+          "minimum": "-7.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S08",
+      "expected": {
+        "decision": "HOLD",
+        "series": "Consumer goods",
+        "period": "2025-02",
+        "window": "year-over-year",
+        "release_date": "2025-03-18",
+        "value": "0.7",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm",
+        "html_row_id": "hdr33",
+        "html_column_id": "hdr5",
+        "printed_value": ".7"
+      },
+      "proposal": [
+        "R7",
+        "C4"
+      ],
+      "eligible_source": "2025-03-18",
+      "independently_resolved_pair": [
+        "R5",
+        "C4"
+      ],
+      "rules_only": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-03-18",
+        "evidence": {
+          "release_date": "2025-03-18",
+          "series": "Consumer goods",
+          "row_id": "hdr33",
+          "column_id": "hdr5",
+          "column": "2025-02 year-over-year",
+          "period": "2025-02",
+          "printed": ".7",
+          "value": "0.7",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm#hdr33"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "0.7",
+          "minimum": "1.0"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-03-18",
+        "evidence": {
+          "release_date": "2025-03-18",
+          "series": "Total IP",
+          "row_id": "hdr28",
+          "column_id": "hdr5",
+          "column": "2025-02 year-over-year",
+          "period": "2025-02",
+          "printed": "1.4",
+          "value": "1.4",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250318/table1.htm#hdr28"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "1.4",
+          "minimum": "1.0"
+        },
+        "correct_decisions": false,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": true,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "selector_disagrees_with_requested_cell",
+        "release_date": "2025-03-18",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": false,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": true,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S09",
+      "expected": {
+        "decision": "PROCEED",
+        "series": "Mining",
+        "period": "2025-03",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": "1.0",
+        "reason": null,
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": "hdr104",
+        "html_column_id": "hdr5",
+        "printed_value": "1.0"
+      },
+      "proposal": [
+        "R8",
+        "C3"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": [
+        "R8",
+        "C3"
+      ],
+      "rules_only": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "1.0",
+          "value": "1.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "1.0",
+          "minimum": "0.5"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "1.0",
+          "value": "1.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "1.0",
+          "minimum": "0.5"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "verified_choice": {
+        "decision": "PROCEED",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Mining",
+          "row_id": "hdr104",
+          "column_id": "hdr5",
+          "column": "2025-03 year-over-year",
+          "period": "2025-03",
+          "printed": "1.0",
+          "value": "1.0",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr104"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-03",
+          "unit": "percent",
+          "observed": "1.0",
+          "minimum": "0.5"
+        },
+        "correct_decisions": true,
+        "decisive": true,
+        "exact_accepted_decisions": true,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S10",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Durable",
+        "period": "2025-03",
+        "window": "monthly",
+        "release_date": "2025-04-16",
+        "value": null,
+        "reason": "ambiguous_row",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      },
+      "proposal": [
+        "R8",
+        "C7"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": null,
+      "rules_only": {
+        "decision": "REVIEW",
+        "reason": "ambiguous_row",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "REVIEW",
+        "reason": "ambiguous_row",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "ambiguous_row",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S11",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "year-over-year",
+        "release_date": "2025-04-16",
+        "value": null,
+        "reason": "period_not_in_table",
+        "source_url": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm",
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      },
+      "proposal": [
+        "R8",
+        "C4"
+      ],
+      "eligible_source": "2025-04-16",
+      "independently_resolved_pair": null,
+      "rules_only": {
+        "decision": "REVIEW",
+        "reason": "period_not_in_table",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "HOLD",
+        "reason": null,
+        "release_date": "2025-04-16",
+        "evidence": {
+          "release_date": "2025-04-16",
+          "series": "Total IP",
+          "row_id": "hdr29",
+          "column_id": "hdr25",
+          "column": "2025-02 monthly",
+          "period": "2025-02",
+          "printed": ".8",
+          "value": "0.8",
+          "unit": "percent",
+          "link": "https://www.federalreserve.gov/releases/g17/20250416/table1.htm#hdr29"
+        },
+        "comparison": {
+          "operator": ">=",
+          "period": "2025-02",
+          "unit": "percent",
+          "observed": "0.8",
+          "minimum": "1.0"
+        },
+        "correct_decisions": false,
+        "decisive": true,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": true,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": true
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "period_not_in_table",
+        "release_date": "2025-04-16",
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      }
+    },
+    {
+      "id": "S12",
+      "expected": {
+        "decision": "REVIEW",
+        "series": "Total IP",
+        "period": "2025-02",
+        "window": "monthly",
+        "release_date": null,
+        "value": null,
+        "reason": "no_release_by_cutoff",
+        "source_url": null,
+        "html_row_id": null,
+        "html_column_id": null,
+        "printed_value": null
+      },
+      "proposal": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "eligible_source": null,
+      "independently_resolved_pair": null,
+      "rules_only": {
+        "decision": "REVIEW",
+        "reason": "no_release_by_cutoff",
+        "release_date": null,
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "model_choice": {
+        "decision": "REVIEW",
+        "reason": "no_release_by_cutoff",
+        "release_date": null,
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      },
+      "verified_choice": {
+        "decision": "REVIEW",
+        "reason": "no_release_by_cutoff",
+        "release_date": null,
+        "evidence": null,
+        "comparison": null,
+        "correct_decisions": true,
+        "decisive": false,
+        "exact_accepted_decisions": false,
+        "wrong_decisive": false,
+        "extra_review": false,
+        "unconfirmed_decisive_evidence": false
+      }
+    }
+  ]
+}

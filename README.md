@@ -236,3 +236,5 @@ The G.17 research evaluation compares direct HTML lookup, model extraction, and
 cell verification on 24 cases from a second publisher. The report records errors
 and unnecessary reviews separately.
 [Federal Reserve archive transfer](evals/skill-improvement/fed-g17-transfer/README.md).
+A follow-up tests selection of the source row and column from natural-language
+questions. [G.17 cell selection trial](evals/skill-improvement/fed-g17-selection/README.md).
