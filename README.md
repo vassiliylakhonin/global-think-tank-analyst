@@ -1,16 +1,18 @@
 # Global Think Tank Analyst
 
-**Turn policy and geopolitical questions into decision memos that separate facts, assumptions, and unknowns.**
+**Draft decision memos for policy and geopolitical risk. Make the evidence, alternatives, and uncertainty easy to review.**
+
+[**Try the skill**](#start-with-the-skill) · [**Read a source-backed memo**](examples/live-source-backed-memo.md) · [**Run a reproducible example**](examples/cookbooks/checked-capacity/README.md)
+
+Give the agent a decision, an audience, and a time horizon. The skill asks it to compare options, separate evidence from assumptions, and say what would change its recommendation. The Python CLI and MCP toolkit help check the resulting memo; they do not verify its factual claims.
+
+> **Fictional example:** A terminal must handle at least **12.35 tonnes per day**. The applicable notice lists **12,351 kg per day**, so it clears the example’s threshold by **1 kg per day**. The [local walkthrough](examples/cookbooks/checked-capacity/README.md) shows which notice applies and checks the calculation and decision code without an AI model. This is a test case, not an operational recommendation.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-A strategic-risk analysis skill for AI agents, with Python, CLI, and MCP support. Structure decisions around evidence, competing options, actor incentives, uncertainty, and the conditions that would change your recommendation.
-
-[Try the skill](#start-with-the-skill) · [Python / CLI](#use-the-toolkit) · [Worked examples](examples/README.md) · [Evaluation record](STATUS.md) · [Русский](SKILL_RU.md)
-
-Use it when a general AI answer is too difficult to audit: a market-entry decision, regulatory exposure, disrupted trade corridor, or competing policy scenarios. The method forces the model to separate facts, assumptions, scenarios, and uncertainty before making a recommendation.
+[Python / CLI](#use-the-toolkit) · [Worked examples](examples/README.md) · [Evaluation record](STATUS.md) · [Русский](SKILL_RU.md)
 
 ## See what the memo looks like
 
@@ -25,7 +27,7 @@ Evidence mode: reasoning-only.
 The [worked example](examples/sanctions-exposure-memo.md) returns a memo that keeps these apart:
 
 - **Assumption:** Current sanctions architecture stays broadly stable for 12 months.
-- **Fact:** US secondary-sanctions risk attaches to non-US persons supporting designated entities.
+- **Unverified premise:** The example assumes a secondary-sanctions exposure channel for non-US firms. Check the applicable rules before relying on it.
 - **Assessment:** Banking partners, not the firm directly, are the main transmission channel for that risk.
 - **Unknown:** Enforcement posture. The memo names it as the dominant uncertainty and says what would change the judgment.
 
