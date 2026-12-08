@@ -1104,6 +1104,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#build-the-documentation-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the documentation site
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1215,17 +1226,17 @@
 
 <h1 id="contributing">Contributing</h1>
 <p>Thanks for contributing.</p>
-<p>Read <a href="AGENTS.md"><code>AGENTS.md</code></a> first — it sets the project's identity, honesty rules, evidence rules, and naming hierarchy. Contributions that conflict with those rules will be asked to revise.</p>
+<p>Read <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/AGENTS.md"><code>AGENTS.md</code></a> first — it sets the project's identity, honesty rules, evidence rules, and naming hierarchy. Contributions that conflict with those rules will be asked to revise.</p>
 <h2 id="first-15-minutes">First 15 minutes</h2>
 <p>If you've just landed in this repo and want to understand it before editing, do these in order. Each step is real-time-boxed at ~5 minutes.</p>
 <p><strong>1. Read these three files, in order:</strong></p>
 <ol>
-<li><a href="README.md"><code>README.md</code></a> — what this is (a horizontal strategic-risk reasoning skill with a small developer toolkit), the four-repo stack, and which runtime surfaces are explicitly experimental.</li>
-<li><a href="AGENTS.md"><code>AGENTS.md</code></a> — canonical project rules: identity, honesty rules, evidence rules, retrieved-content trust, naming hierarchy. It points to <a href="docs/analysis-contract.md"><code>docs/analysis-contract.md</code></a> (provenance tags, calibration, response modes), <a href="docs/repo-conventions.md"><code>docs/repo-conventions.md</code></a> (README, examples, eval docs, signals), and <a href="docs/maturity-framework.md"><code>docs/maturity-framework.md</code></a>.</li>
+<li><a href="../"><code>README.md</code></a> — what this is (a horizontal strategic-risk reasoning skill with a small developer toolkit), the four-repo stack, and which runtime surfaces are explicitly experimental.</li>
+<li><a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — canonical project rules: identity, honesty rules, evidence rules, retrieved-content trust, naming hierarchy. It points to <a href="../analysis-contract/"><code>docs/analysis-contract.md</code></a> (provenance tags, calibration, response modes), <a href="../repo-conventions/"><code>docs/repo-conventions.md</code></a> (README, examples, eval docs, signals), and <a href="../maturity-framework/"><code>docs/maturity-framework.md</code></a>.</li>
 <li><a href="../STATUS/"><code>STATUS.md</code></a> — the current evidence behind the independent
    release (<code>R</code>), method (<code>M</code>), and usefulness (<code>U</code>) coordinates. The level
-   definitions and claim gates live in <a href="docs/maturity-framework.md"><code>docs/maturity-framework.md</code></a>
-   and <a href="docs/definition-of-done.md"><code>docs/definition-of-done.md</code></a>.</li>
+   definitions and claim gates live in <a href="../maturity-framework/"><code>docs/maturity-framework.md</code></a>
+   and <a href="../definition-of-done/"><code>docs/definition-of-done.md</code></a>.</li>
 </ol>
 <p><strong>2. Get the validators running locally:</strong></p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vassiliylakhonin/global-think-tank-analyst
@@ -1239,11 +1250,11 @@ them import the installed <code>gtta</code> package (which needs Pydantic), so
 repository checks and then smoke-tests a built wheel.</p>
 <p><strong>3. Read one concrete artifact end-to-end:</strong></p>
 <ul>
-<li><a href="examples/live-source-backed-memo.md"><code>examples/live-source-backed-memo.md</code></a> — the flagship live-source-backed memo (OFAC "Operation Economic Fury" Iran shadow-banking action, 2026-05-01). Paired with <a href="examples/agenda-projections/live-source-backed-memo.brief.json"><code>examples/agenda-projections/live-source-backed-memo.brief.json</code></a> and <code>.evidence.json</code>, this is the smallest complete loop showing how a memo composes with the Agenda Intelligence MD validators.</li>
-<li>For signals: skim <a href="signals/latest.md"><code>signals/latest.md</code></a> and the <a href="signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>. The 4-file consistency rule across <code>signals/</code> is the most common reason a partial signal-add fails CI.</li>
+<li><a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/live-source-backed-memo.md"><code>examples/live-source-backed-memo.md</code></a> — the flagship live-source-backed memo (OFAC "Operation Economic Fury" Iran shadow-banking action, 2026-05-01). Paired with <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/agenda-projections/live-source-backed-memo.brief.json"><code>examples/agenda-projections/live-source-backed-memo.brief.json</code></a> and <code>.evidence.json</code>, this is the smallest complete loop showing how a memo composes with the Agenda Intelligence MD validators.</li>
+<li>For signals: skim <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/signals/latest.md"><code>signals/latest.md</code></a> and the <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>. The 4-file consistency rule across <code>signals/</code> is the most common reason a partial signal-add fails CI.</li>
 </ul>
-<p><strong>Unfamiliar with a term in <code>AGENTS.md</code>?</strong> See the <a href="https://github.com/vassiliylakhonin/agenda-intelligence-md/blob/main/docs/glossary.md">portfolio glossary</a> for shared evidence terminology. Maturity scores are repository-native: GTTA uses the <code>R/M/U</code> axes in <a href="docs/maturity-framework.md"><code>docs/maturity-framework.md</code></a>, and sibling scores must not be transplanted.</p>
-<p><strong>When something is unclear</strong>, the lookup order is: this repo's <a href="AGENTS.md"><code>AGENTS.md</code></a> → portfolio canon (<a href="https://github.com/vassiliylakhonin/agenda-intelligence-md/blob/main/docs/glossary.md">Agenda Intelligence glossary</a>, vertical-skill AGENTS.md files) → open an issue using the template under <a href=".github/ISSUE_TEMPLATE/"><code>.github/ISSUE_TEMPLATE/</code></a>.</p>
+<p><strong>Unfamiliar with a term in <code>AGENTS.md</code>?</strong> See the <a href="https://github.com/vassiliylakhonin/agenda-intelligence-md/blob/main/docs/glossary.md">portfolio glossary</a> for shared evidence terminology. Maturity scores are repository-native: GTTA uses the <code>R/M/U</code> axes in <a href="../maturity-framework/"><code>docs/maturity-framework.md</code></a>, and sibling scores must not be transplanted.</p>
+<p><strong>When something is unclear</strong>, the lookup order is: this repo's <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/AGENTS.md"><code>AGENTS.md</code></a> → portfolio canon (<a href="https://github.com/vassiliylakhonin/agenda-intelligence-md/blob/main/docs/glossary.md">Agenda Intelligence glossary</a>, vertical-skill AGENTS.md files) → open an issue using the template under <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/tree/main/.github/ISSUE_TEMPLATE"><code>.github/ISSUE_TEMPLATE/</code></a>.</p>
 <hr />
 <h2 id="ground-rules">Ground rules</h2>
 <ul>
@@ -1261,7 +1272,7 @@ which requires Pydantic.</p>
 <p>Run validators from the repo root:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scripts/check.py
 </code></pre></div>
-<p>The runner stops on the first failure. See <a href="scripts/README.md"><code>scripts/README.md</code></a> for what each script checks.</p>
+<p>The runner stops on the first failure. See <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/scripts/README.md"><code>scripts/README.md</code></a> for what each script checks.</p>
 <h2 id="development-workflow">Development workflow</h2>
 <ol>
 <li>Create a branch from <code>main</code>.</li>
@@ -1274,28 +1285,28 @@ which requires Pydantic.</p>
 <li>Open a PR with before/after where positioning or behavior changed.</li>
 </ol>
 <p>Release publication uses PyPI Trusted Publishing. Follow
-<a href="docs/publishing.md"><code>docs/publishing.md</code></a>; do not add a PyPI token to the
+<a href="../publishing/"><code>docs/publishing.md</code></a>; do not add a PyPI token to the
 repository.</p>
 <h2 id="where-things-live">Where things live</h2>
 <ul>
-<li><a href="AGENTS.md"><code>AGENTS.md</code></a> — project identity, honesty, evidence, naming rules. The contract, kept short.</li>
-<li><a href="docs/analysis-contract.md"><code>docs/analysis-contract.md</code></a> — provenance tags, calibration, response modes, input-claim accounting.</li>
-<li><a href="docs/memo-artifact.md"><code>docs/memo-artifact.md</code></a> — canonical structured memo and claim-ledger interface.</li>
-<li><a href="docs/repo-conventions.md"><code>docs/repo-conventions.md</code></a> — README structure, example requirements, eval-doc labelling, signals.</li>
-<li><a href="docs/maturity-framework.md"><code>docs/maturity-framework.md</code></a> — release, method-evidence, and usefulness axes.</li>
-<li><a href="docs/definition-of-done.md"><code>docs/definition-of-done.md</code></a> — minimum evidence for each public claim.</li>
+<li><a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — project identity, honesty, evidence, naming rules. The contract, kept short.</li>
+<li><a href="../analysis-contract/"><code>docs/analysis-contract.md</code></a> — provenance tags, calibration, response modes, input-claim accounting.</li>
+<li><a href="../memo-artifact/"><code>docs/memo-artifact.md</code></a> — canonical structured memo and claim-ledger interface.</li>
+<li><a href="../repo-conventions/"><code>docs/repo-conventions.md</code></a> — README structure, example requirements, eval-doc labelling, signals.</li>
+<li><a href="../maturity-framework/"><code>docs/maturity-framework.md</code></a> — release, method-evidence, and usefulness axes.</li>
+<li><a href="../definition-of-done/"><code>docs/definition-of-done.md</code></a> — minimum evidence for each public claim.</li>
 </ul>
 <p><strong>Where a new rule goes.</strong> <code>AGENTS.md</code> stays short; task-specific detail lives in the owning file above and is reached from it by a pointer — see AGENTS.md "Where a new rule goes". A rule belongs inline only if it is needed before any output. Adding a section to <code>AGENTS.md</code> when one of the <code>docs/</code> files owns it is the drift this layout exists to prevent.
-- <a href="../SKILL/"><code>SKILL.md</code></a> and <a href="codex/SKILL.md"><code>codex/SKILL.md</code></a> — runtime agent behavior.
-- <a href="examples/"><code>examples/</code></a> — illustrative memos. Always state evidence mode.
-- <a href="evals/"><code>evals/</code></a> — human review checklist, failure modes, starter rubric.
-- <a href="signals/"><code>signals/</code></a> — public examples; contribute via <a href="signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>.
-- <a href="scripts/"><code>scripts/</code></a> — validators and signal generation helper; see <a href="scripts/README.md"><code>scripts/README.md</code></a>.</p>
+- <a href="../SKILL/"><code>SKILL.md</code></a> and <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/codex/SKILL.md"><code>codex/SKILL.md</code></a> — runtime agent behavior.
+- <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/tree/main/examples"><code>examples/</code></a> — illustrative memos. Always state evidence mode.
+- <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/tree/main/evals"><code>evals/</code></a> — human review checklist, failure modes, starter rubric.
+- <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/tree/main/signals"><code>signals/</code></a> — public examples; contribute via <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>.
+- <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/tree/main/scripts"><code>scripts/</code></a> — validators and signal generation helper; see <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/scripts/README.md"><code>scripts/README.md</code></a>.</p>
 <h2 id="adding-a-signal">Adding a signal</h2>
 <p>Indexing is not automated: nothing in CI rebuilds the signal indexes after a
 manual add, so rebuild them yourself before committing.</p>
 <ol>
-<li>Create <code>signals/YYYY/YYYY-MM-DD.md</code> from <a href="signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>.</li>
+<li>Create <code>signals/YYYY/YYYY-MM-DD.md</code> from <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/signals/TEMPLATE.md"><code>signals/TEMPLATE.md</code></a>.</li>
 <li>Rebuild the indexes: <code>python3 scripts/build_signals.py</code>. This updates
    <code>signals/index.json</code>, <code>signals/feed.json</code>, <code>signals/latest.md</code>, and the
    archive list in <code>signals/README.md</code>.</li>
@@ -1325,6 +1336,8 @@ manual add, so rebuild them yourself before committing.</p>
 <li>[ ] If an example was added or renamed, update the master table in <code>examples/README.md</code> (the root README table will be synced automatically).</li>
 <li>[ ] Note: Manual syncing of <code>codex/SKILL.md</code> is no longer required; it will be generated automatically by the build pipeline.</li>
 </ul>
+<h2 id="build-the-documentation-site">Build the documentation site</h2>
+<p>Run <code>python -m pip install -e ".[docs]"</code> followed by <code>python scripts/build_docs.py</code>. The script stages repository pages without changing their GitHub links in source. Links between published pages remain local to the site; links to examples and other non-published source files go to GitHub. CI runs a strict build before deployment.</p>
 
 
 

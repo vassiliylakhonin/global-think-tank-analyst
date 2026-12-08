@@ -1165,7 +1165,7 @@ gtta<span class="w"> </span>source-applicability<span class="w"> </span>packet.j
 gtta<span class="w"> </span>quantity-check<span class="w"> </span>quantities.json<span class="w"> </span>--decision<span class="w"> </span>decision.json
 </code></pre></div>
 <p>Choose observed values from applicable sources and include the computed comparison in the memo context. A <code>REVIEW</code> result identifies data to confirm before a dependent conclusion. When a decision file is supplied, the command checks its <code>decision</code> field against the computed code. Exit code 1 indicates disagreement, 2 indicates malformed input, and 0 indicates a completed comparison or a matching submitted decision. Use <code>-</code> as the quantity input path to read standard input.</p>
-<p>The <a href="../examples/cookbooks/checked-capacity/README.md">checked-capacity cookbook</a> combines the source check, arithmetic, and structured memo in one fictional example.</p>
+<p>The <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/cookbooks/checked-capacity/README.md">checked-capacity cookbook</a> combines the source check, arithmetic, and structured memo in one fictional example.</p>
 <p>Use <a href="../decision-check/">decision check</a> when one packet supplies dated source observations and an inclusive minimum. Its receipt binds the calculated decision to the exact source basis.</p>
 
 
