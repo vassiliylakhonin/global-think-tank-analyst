@@ -130,3 +130,7 @@ manual add, so rebuild them yourself before committing.
 - [ ] Package changes pass `python -m build --wheel && python scripts/test_wheel_install.py` in an environment with `.[test,mcp]`
 - [ ] If an example was added or renamed, update the master table in `examples/README.md` (the root README table will be synced automatically).
 - [ ] Note: Manual syncing of `codex/SKILL.md` is no longer required; it will be generated automatically by the build pipeline.
+
+## Build the documentation site
+
+Run `python -m pip install -e ".[docs]"` followed by `python scripts/build_docs.py`. The script stages repository pages without changing their GitHub links in source. Links between published pages remain local to the site; links to examples and other non-published source files go to GitHub. CI runs a strict build before deployment.

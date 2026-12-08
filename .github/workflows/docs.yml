@@ -1,42 +1,35 @@
 name: Deploy Docs
 
 on:
+  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  validate-docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-          
-      - name: Install dependencies
-        run: |
-          pip install mkdocs-material
-          
-      - name: Prepare Docs Directory
-        run: |
-          # Mkdocs expects docs in docs_dir (default: docs/)
-          # Our MD files are in root, so we copy them to docs/ for deployment
-          cp SKILL.md docs/SKILL.md
-          cp SKILL_RU.md docs/SKILL_RU.md
-          cp PORTFOLIO.md docs/PORTFOLIO.md
-          cp CONTRIBUTING.md docs/CONTRIBUTING.md
-          cp VALIDATION_PLAN.md docs/VALIDATION_PLAN.md
-          cp STATUS.md docs/STATUS.md
-          cp CHANGELOG.md docs/CHANGELOG.md
-          # Create index.md from README.md
-          cp README.md docs/index.md
-          
-      - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy --force
+      - run: pip install -e ".[docs]"
+      - run: python scripts/build_docs.py
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate-docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install -e ".[docs]"
+      - run: python scripts/build_docs.py --deploy
