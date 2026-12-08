@@ -1074,7 +1074,7 @@
 
 <h1 id="live-demo-composing-this-skill-with-agenda-intelligence-md">Live demo: composing this skill with Agenda Intelligence MD</h1>
 <p>This doc walks through an actual end-to-end run with real CLI output. It uses the <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/live-source-backed-memo.md"><code>live-source-backed-memo</code></a> example and its <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/agenda-projections/live-source-backed-memo.brief.json">JSON projection</a> and <a href="https://github.com/vassiliylakhonin/global-think-tank-analyst/blob/main/examples/agenda-projections/live-source-backed-memo.evidence.json">evidence pack</a>.</p>
-<p>The numbers below are real outputs from <code>agenda-intelligence</code> (PyPI package version installed on 2026-05-08). They are not sample placeholders.</p>
+<p>The numbers below are real outputs from <code>agenda-intelligence</code> (PyPI package version installed on 2026-05-08). They are historical outputs on the original, superseded inputs, not results for the corrected files linked above. The examples below show commands you can run on the corrected inputs, but the resulting scores may differ. A source audit found that the original packet conflated Treasury releases SB-0477 and SB-0159. That source-attribution mistake passed the structural score.</p>
 <h2 id="setup">Setup</h2>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 pip<span class="w"> </span>install<span class="w"> </span>agenda-intelligence-md
@@ -1119,9 +1119,9 @@ completeness: 20/20 - all required fields present; optional fields present: 5/5
 actionability: 14/15 - watch-next indicators and scenarios are decision-useful
 clarity: 15/15 - concise and readable
 </code></pre></div>
-<p><strong>This is the integration working as intended, not a regression.</strong></p>
-<p>The score drops from 95 to 83 because the evidence pack is <strong>honest</strong> about what is and is not source-backed. Three claims (the OFAC action itself, named jurisdictions, prior January 15 action) are supported. Two claims (regulator response timing, correspondent-partner behavior) are explicitly marked <strong>unsupported</strong> — they are <em>assessments</em> in the memo, not facts. The pack also lists three <code>required_but_missing_sources</code> (live SDN lookup, prior press release, EU/UK consolidated lists).</p>
-<p>A composition that hides the unsupported assessments would score higher and would <strong>violate this skill's evidence rules</strong>. The lower-but-honest score is the desired outcome.</p>
+<p><strong>The score responded to declared gaps, but did not identify the source-attribution error.</strong></p>
+<p>The score drops from 95 to 83 because the original evidence pack declared unsupported assessments and missing sources. The original output counted three claims as supported. The source audit found that one of those three had the wrong release attribution. Two claims (regulator response timing, correspondent-partner behavior) are explicitly marked <strong>unsupported</strong> — they are <em>assessments</em> in the memo, not facts. The pack also lists three <code>required_but_missing_sources</code> (live SDN lookup, prior press release, EU/UK consolidated lists).</p>
+<p>A composition that hides the unsupported assessments would score higher and would <strong>violate this skill's evidence rules</strong>. A lower score on declared gaps is useful, but not a substitute for checking the underlying sources.</p>
 <h2 id="step-5-mcp-transport-optional">Step 5 — MCP transport (optional)</h2>
 <p>For an MCP-aware agent (Claude Code, Cursor, Codex with MCP, etc.), get the stdio config:</p>
 <div class="highlight"><pre><span></span><code>agenda-intelligence<span class="w"> </span>mcp-config
