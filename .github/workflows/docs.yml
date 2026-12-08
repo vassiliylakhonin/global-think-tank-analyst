@@ -23,6 +23,9 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate-docs
+    concurrency:
+      group: docs-gh-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -32,4 +35,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -e ".[docs]"
+      - name: Fetch existing GitHub Pages history
+        run: |
+          pages_ref=$(git ls-remote origin refs/heads/gh-pages)
+          if [ -n "$pages_ref" ]; then
+            git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          fi
       - run: python scripts/build_docs.py --deploy
