@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.9.0
+
+- Correct the public worked example and its projections to distinguish the April 28, 2026 OFAC action from the June 6, 2025 Treasury disclosure. Historical scores are not recalculated; add a regression check for attribution.
+- Require setuptools 77.0.3 or later for the package's SPDX license metadata.
+- Expose deterministic source applicability, exact mass comparisons and declared decision checks. These checks do not establish factual or legal validity.
+
+
 - Freshness note 2026-12-05: `signals/README.md` now states that the newest signal is dated 2026-06-21, none has been re-verified, and the archive is a set of historical style examples. No signal content was changed or re-dated.
 - Add `gtta decision-check` for inclusive-minimum rules using supplied observations or BLS archive cells.
   Add an offline BLS replay gate and a separate live HTTPS probe in CI.
@@ -34,8 +41,6 @@
 - Bound optional Agenda compatibility below 1.25 after reproducing golden-case
   failures on unchanged main; 1.9 and 1.24 integration tests pass.
 - No new factuality, calibration or analytical-quality claim. No daemon.
-
-## Unreleased
 
 - Log the first six real forecasts in `forecasts/log.csv`, bootstrapped from
   existing live-source-backed memos (this repo and central-asia-caspian
