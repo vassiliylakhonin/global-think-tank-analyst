@@ -1,12 +1,12 @@
 # Secondary-sanctions exposure memo (live-source-backed)
 
-> **Live-source-backed example.** Evidence mode: `live-source-backed`. Sources retrieved on **2026-05-08** from the public URLs cited under "Sources." Sources may have changed since retrieval; verify before any operational use. This memo is illustrative for the Global Think Tank Analyst skill style; it is not legal, sanctions, compliance, or investment advice.
+> **Live-source-backed example.** Evidence mode: `live-source-backed`. Historical example originally dated 2026-05-08. Primary sources retrieved on **2026-12-08** for the attribution correction only; subsequent legal or operational developments were not assessed. This memo is illustrative for the Global Think Tank Analyst skill style; it is not legal, sanctions, compliance, or investment advice.
 
-**User question:** What does the May 2026 OFAC "Operation Economic Fury" Iran shadow-banking action change for an EU-headquartered correspondent bank with regional clients in the UAE, Hong Kong, and Türkiye?
+**User question:** What does the April 28, 2026 OFAC "Operation Economic Fury" Iran shadow-banking action change for an EU-headquartered correspondent bank with regional clients in the UAE, Hong Kong, and Türkiye?
 
 ```text
-Question: Secondary-sanctions exposure shift after the May 2026 OFAC Iran shadow-banking designations.
-Decision: Whether to escalate enhanced due diligence (EDD) on UAE/HK/TR-routed correspondent activity over the next 90 days.
+Question: What the April 28, 2026 OFAC notice establishes, and what needs separate evidence.
+Decision: What evidence a reviewer would need to assess possible changes to historical enhanced due diligence (EDD) planning.
 Audience: Head of Financial Crime Compliance, EU correspondent bank.
 Time horizon: 90 days.
 Evidence mode: live-source-backed.
@@ -15,48 +15,39 @@ Confidence: Moderate.
 
 ## Executive takeaway
 
-**Key judgment (Moderate confidence):** The May 2026 designations do not change the *legal* risk surface materially — secondary-sanctions exposure for non-US correspondent banks supporting designated entities was already established. They sharply change the *enforcement-attention* surface: OFAC named **35 entities and individuals** ([Treasury press release SB-0477](https://home.treasury.gov/news/press-releases/sb0477)) and explicitly flagged Hong Kong and the UAE as preferred shell-company jurisdictions for the Zarringhalam network. EDD posture on UAE/HK-routed flows in shipping, oil-adjacent commodities, and dual-use trade should be tightened now, before designating-authority follow-on actions extend to financial-rail intermediaries.
+**Key judgment:** The April 28, 2026 designations and the June 6, 2025 Zarringhalam disclosure are distinct events. The April notice gives a dated screening update. The 2025 disclosure illustrates an older case for comparison, but it does not establish that the April action newly targeted the same network or changed a bank's legal or enforcement exposure.
 
 ## Facts (from sources)
 
-- **Fact:** On May 1, 2026, OFAC designated 35 entities and individuals overseeing Iran's "shadow banking" architecture under the Iranian Financial Sanctions Regulations and related authorities ([Treasury SB-0477](https://home.treasury.gov/news/press-releases/sb0477); secondary reporting: [Reuters/Investing.com](https://www.investing.com/news/economy-news/us-treasury-sanctions-35-entities-in-iran-shadow-banking-crackdown-93CH-4642672), [Arab News](https://www.arabnews.com/node/2640043/amp), [Business Standard](https://www.business-standard.com/world-news/us-sanctions-iran-s-35-shadow-banking-architecture-under-op-economic-fury-126042900075_1.html)).
-- **Fact:** The action builds on a January 15, 2026 OFAC shadow-banking action targeting "rahbar" networks of Bank Melli and Shahr Bank (referenced in SB-0477).
-- **Fact:** OFAC's press release explicitly identifies the **Zarringhalam brothers' front-company network** in **Hong Kong and the UAE** as a primary mechanism for cover-company transactions on behalf of Iranian entities (SB-0477).
-- **Fact:** The press release frames Hong Kong and the UAE as jurisdictions chosen because cover companies are "easy to establish and subject to less scrutiny and oversight" (SB-0477).
+- **April 28, 2026:** OFAC designated 35 entities and individuals tied to Iran's shadow-banking architecture under Operation Economic Fury ([Treasury SB-0477](https://home.treasury.gov/news/press-releases/sb0477); [OFAC action notice](https://ofac.treasury.gov/recent-actions/20260428)).
+- **January 15, 2026:** SB-0477 says the April action builds on this earlier action targeting the rahbar networks of Bank Melli and Shahr Bank.
+- **June 6, 2025:** Treasury described Zarringhalam-linked front companies in Hong Kong and the UAE in a separate release ([Treasury SB-0159](https://home.treasury.gov/news/press-releases/sb0159)). This establishes what Treasury reported in 2025, not an April 2026 finding about that network or a judgment about either jurisdiction.
 
 ## Assessments
 
-- **Assessment (Moderate confidence):** The dominant short-horizon transmission risk for an EU correspondent bank is *not* direct exposure to the named 35 entities — those will be screened immediately — but **adjacency risk** through cover-company patterns that look procedurally clean but resemble the Zarringhalam typology.
-- **Assessment (Moderate confidence):** EU and UK regulators are likely to update typology-based supervisory expectations in the next 1–2 quarters in response to OFAC's typology disclosure, even without new designations of their own.
-- **Assessment (Low–Moderate confidence):** Correspondent-banking partners in HK and the UAE will tighten internal KYC documentation requests independently and visibly, increasing operational friction even on legitimate flows.
+- The designation notice and historical case supply different kinds of evidence. A dated list update can support a check of specifically named parties. The older case can inform questions for a reviewer without treating location alone as a finding.
+- Whether EU and UK supervisors would publish follow-up guidance within one to two quarters was an unverified historical hypothesis.
+- Whether correspondent banks would tighten their documentation requests was likewise unverified; the releases do not report those banks' actions.
 
 ## Assumptions
 
-- The May 1, 2026 OFAC action stands and is not narrowed by general license or court action within the 90-day horizon.
-- The bank's existing EDD framework can identify the *typology* (multiple shell entities sharing UBOs, payment patterns inconsistent with stated business) given heightened attention; it is not a system-build problem.
-- No other major shock (regional escalation, new designation regime change) inside the 90 days.
+- The illustrative bank and 90-day planning horizon are hypothetical and anchored to the May 2026 example, not a current risk horizon.
+- Any actual disposition would need current records, bank-specific information and qualified human review.
 
-## Actor incentives and leverage
+## Scenarios (illustrative, not ranked)
 
-- **OFAC and the US Treasury:** want signaling effect at minimum collateral cost → designations of intermediary jurisdictions are likely before broad sectoral action.
-- **HK / UAE financial regulators:** want to avoid being publicly framed as enforcement gaps → likely to lean into supervisory communications quickly.
-- **Iranian rahbar networks:** want continuity of access → will rotate through new shell structures, which raises false-negative risk for static screening.
-- **The bank:** wants to avoid an avoidable enforcement event much more than it wants the marginal revenue of a flagged corridor → favours over-cautious posture in the 90-day window.
-
-## Scenarios (90 days)
-
-1. **Typology absorption (most likely).** OFAC publishes follow-on FAQs; EU/UK regulators issue typology guidance; correspondent partners tighten EDD voluntarily. **Indicators:** OFAC FAQ updates citing SB-0477; EBA/FCA/SAMA-equivalent typology bulletins; HK SFC or UAE Central Bank circulars.
-2. **Intermediary-bank designation.** OFAC names a specific correspondent or payment intermediary tied to the typology. **Indicators:** further OFAC press releases under the same operation; secondary-reporting of named banks in HK/UAE.
-3. **Allied alignment.** EU or UK adds aligned designations or sectoral measures on the same network. **Indicators:** EU consolidated list updates; UK OFSI notices; coordinated public statement.
-4. **Quiet status quo (least likely).** No follow-on action, no aligned moves. **Indicators:** absence of OFAC follow-up within 60 days; absence of EU/UK alignment.
+1. **Additional guidance.** OFAC or another regulator issues a relevant notice. **Indicator:** a dated official publication.
+2. **Intermediary named.** An official follow-up identifies a specific intermediary. **Indicator:** corresponding designation and list record.
+3. **Separate allied action.** EU or UK authorities publish their own measure. **Indicator:** an official list or legal notice naming the actor.
+4. **No public follow-up located.** The reviewed records contain no relevant update in the historical window. **Indicator:** a dated search log; lack of a result is not proof of absence.
 
 ## Options and trade-offs
 
-| Option | Pros | Cons | Provenance |
+| Option | Benefit | Limit | Provenance |
 |---|---|---|---|
-| Hold current EDD posture; rely on screening update for the 35 named SDNs | Lowest cost | Misses adjacency typology; weak in scenarios 1–3 | [inference] |
-| Escalate EDD on UAE/HK/TR shell-company patterns matching the OFAC typology, time-boxed 90 days, with executive review | Proportionate; defensible | Operational overhead; correspondent-partner friction | [analyst-judgment] |
-| Reduce or pause new onboarding from highest-risk corridors pending re-scoring | Strongest defence | Customer impact; partial revenue loss | [analyst-judgment] |
+| Record the April list action separately from the June 2025 example | Keeps evidence auditable | Does not assess portfolio impact | [inference] |
+| Ask the reviewer for a current list snapshot and counterparty records | Tests relevance to a specific exposure | Requires authorized records and review | [analyst-judgment] |
+| Defer a policy change until separately sourced evidence establishes the need | Avoids relying on geography or historical analogy alone | Leaves the operational question open | [analyst-judgment] |
 
 ## Watch-next indicators
 
@@ -69,21 +60,22 @@ Confidence: Moderate.
 
 ## Confidence and key unknowns
 
-- Confidence: **Moderate.** The factual base (the action itself, named jurisdictions, named typology) is firmly source-backed; the assessments about regulator and correspondent-partner response are reasoned, not directly observed.
+- Confidence: **Moderate.** The dates and provenance are supported by official historical releases. Actual regulator response, bank behavior and current legal obligations are not established by this sample.
 - Key unknowns: timing and scope of EU/UK aligned action; whether any HK/UAE-resident financial intermediary is named in follow-on designations; whether OFAC publishes additional FAQ guidance interpreting "rahbar"-style typologies for non-US banks.
 
 ## What would change the judgment
 
-- A **named correspondent or payment intermediary** in a follow-on OFAC action (collapses planning into Option 3 territory, scenario 2 → primary).
-- An **EU or UK aligned designation** covering the same network (scenario 3 → primary; raises EU bank's direct legal exposure as well).
-- A **public general license** narrowing the scope materially (lowers the urgency, returns to baseline EDD).
+- A dated official notice identifying a previously unverified connection.
+- Primary evidence of a regulator's or bank's actual response.
+- Verified, current authority applicable to a specific case; this memo does not perform that check.
 
 ## Sources
 
-Retrieved on 2026-05-08:
+The original example is dated 2026-05-08. This corrected source list separates the two releases; these are historical records, not live-list checks:
 
 - [U.S. Department of the Treasury — Press Release SB-0477: Economic Fury Targets Iran Shadow Banking Facilitators](https://home.treasury.gov/news/press-releases/sb0477) — primary
-- [U.S. Department of the Treasury OFAC — Recent Actions / Sanctions List Updates](https://ofac.treasury.gov/recent-actions/sanctions-list-updates) — primary index
+- [OFAC — April 28, 2026 official action notice](https://ofac.treasury.gov/recent-actions/20260428) — primary
+- [U.S. Treasury — Press Release SB-0159 (June 6, 2025)](https://home.treasury.gov/news/press-releases/sb0159) — primary; historical comparison only
 - [Investing.com / Reuters — US Treasury sanctions 35 entities in Iran shadow banking crackdown](https://www.investing.com/news/economy-news/us-treasury-sanctions-35-entities-in-iran-shadow-banking-crackdown-93CH-4642672) — secondary, factual
 - [Arab News — US Treasury warns UAE, Hong Kong banks over Iran-linked money flows](https://www.arabnews.com/node/2640043/amp) — secondary, regulator-facing context
 - [Business Standard — US sanctions Iran's 35 'shadow banking' architecture under Op Economic Fury](https://www.business-standard.com/world-news/us-sanctions-iran-s-35-shadow-banking-architecture-under-op-economic-fury-126042900075_1.html) — secondary, factual
@@ -92,4 +84,4 @@ Listing a source is not an endorsement and does not guarantee accuracy or timeli
 
 ## Limitations
 
-This memo is illustrative of the `live-source-backed` evidence mode. It is not legal, sanctions, AML, or compliance advice. Any operational decision requires qualified counsel, current designation lookups, and bank-specific risk-appetite review. Sources retrieved on 2026-05-08 may have been updated, narrowed, or supplemented since.
+This memo is illustrative of the `live-source-backed` evidence mode. It is not legal, sanctions, AML, or compliance advice. Any operational decision requires qualified counsel, current designation lookups, and bank-specific risk-appetite review. The public record may have been updated, narrowed, or supplemented since the original example.

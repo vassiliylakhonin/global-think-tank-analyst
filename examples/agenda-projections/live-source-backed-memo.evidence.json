@@ -1,94 +1,95 @@
 {
-  "topic": "May 2026 OFAC Operation Economic Fury Iran shadow-banking designations",
+  "topic": "April 28, 2026 OFAC Iran shadow-banking designations and separate June 6, 2025 Zarringhalam disclosure",
   "evidence_mode": "live_source_backed",
   "retrieved_at": "2026-05-08T00:00:00Z",
-  "jurisdiction": "US (OFAC); secondary regulatory implications EU, UK, HK, UAE",
+  "jurisdiction": "U.S. (OFAC); EU, UK, Hong Kong and UAE appear only as historical context or unverified scenarios",
   "claims": [
     {
-      "claim": "On May 1, 2026, OFAC designated 35 entities and individuals tied to Iran's shadow-banking architecture under Operation Economic Fury.",
+      "claim": "On April 28, 2026, OFAC designated 35 entities and individuals tied to Iran's shadow-banking architecture under Operation Economic Fury.",
       "support_status": "supported",
       "sources": [
         {
           "name": "U.S. Department of the Treasury — Press Release SB-0477: Economic Fury Targets Iran Shadow Banking Facilitators",
           "url": "https://home.treasury.gov/news/press-releases/sb0477",
           "source_type": "official",
-          "freshness": "current",
+          "freshness": "stale",
           "supports": [
+            "Action date: 2026-04-28",
             "Number of designated entities and individuals (35)",
             "Operation name (Economic Fury)",
             "Target description (Iran shadow-banking architecture)"
           ],
           "limits": [
-            "Press release; the operative legal action is the corresponding SDN list update",
+            "Historical press release; see the separately cited date-specific official action notice.",
             "Designations and general licenses can be amended; verify against current OFAC list before operational use"
           ]
         },
         {
-          "name": "Investing.com / Reuters — US Treasury sanctions 35 entities in Iran shadow banking crackdown",
-          "url": "https://www.investing.com/news/economy-news/us-treasury-sanctions-35-entities-in-iran-shadow-banking-crackdown-93CH-4642672",
-          "source_type": "media",
-          "freshness": "current",
-          "supports": ["Number of designated entities (35)", "Action characterization"],
-          "limits": ["Secondary reporting; cite the Treasury press release as the primary source for any operational decision"]
+          "name": "OFAC — April 28, 2026 action notice",
+          "url": "https://ofac.treasury.gov/recent-actions/20260428",
+          "source_type": "official",
+          "freshness": "stale",
+          "supports": [
+            "Action date: 2026-04-28",
+            "Official notice of SDN list updates"
+          ],
+          "limits": [
+            "Historical notice, not a current list lookup."
+          ]
         }
       ]
     },
     {
-      "claim": "OFAC explicitly identifies the Zarringhalam network's front companies in Hong Kong and the UAE as a primary mechanism for cover-company transactions on behalf of Iranian entities.",
+      "claim": "In a separate release dated June 6, 2025, Treasury described Zarringhalam-linked front companies in Hong Kong and the UAE.",
       "support_status": "supported",
       "sources": [
         {
-          "name": "U.S. Department of the Treasury — Press Release SB-0477",
-          "url": "https://home.treasury.gov/news/press-releases/sb0477",
+          "name": "U.S. Treasury — Press Release SB-0159 (June 6, 2025)",
+          "url": "https://home.treasury.gov/news/press-releases/sb0159",
           "source_type": "official",
-          "freshness": "current",
+          "freshness": "stale",
           "supports": [
-            "Naming of the Zarringhalam network",
-            "Naming of Hong Kong and the UAE as preferred shell-company jurisdictions",
-            "Stated rationale that these jurisdictions are 'easy to establish and subject to less scrutiny'"
+            "Historical characterization of Zarringhalam-linked front companies in Hong Kong and the UAE"
           ],
           "limits": [
-            "Characterization is from the Treasury press release; jurisdictions named have their own enforcement frameworks"
+            "Not an April 2026 designation detail, a current list lookup, or a claim about either jurisdiction generally."
           ]
-        },
-        {
-          "name": "Arab News — US Treasury warns UAE, Hong Kong banks over Iran-linked money flows",
-          "url": "https://www.arabnews.com/node/2640043/amp",
-          "source_type": "media",
-          "freshness": "current",
-          "supports": ["Regulatory-attention framing toward UAE and HK banks"],
-          "limits": ["Secondary reporting; framing reflects journalistic interpretation"]
         }
       ]
     },
     {
-      "claim": "The May 2026 action builds on a January 15, 2026 OFAC shadow-banking action targeting 'rahbar' networks of Bank Melli and Shahr Bank.",
+      "claim": "The April 28, 2026 action builds on a January 15, 2026 OFAC shadow-banking action targeting 'rahbar' networks of Bank Melli and Shahr Bank.",
       "support_status": "supported",
       "sources": [
         {
           "name": "U.S. Department of the Treasury — Press Release SB-0477 (references the prior January 15, 2026 action)",
           "url": "https://home.treasury.gov/news/press-releases/sb0477",
           "source_type": "official",
-          "freshness": "current",
-          "supports": ["Existence and date of prior January 15 action", "Targets of prior action (Bank Melli, Shahr Bank rahbar networks)"],
-          "limits": ["Primary text of the January 15 action requires separate retrieval"]
+          "freshness": "stale",
+          "supports": [
+            "Existence and date of prior January 15 action",
+            "Targets of prior action (Bank Melli, Shahr Bank rahbar networks)"
+          ],
+          "limits": [
+            "Primary text of the January 15 action requires separate retrieval"
+          ]
         }
       ]
     },
     {
-      "claim": "EU and UK regulators are likely to update typology-based supervisory expectations in response to OFAC's typology disclosure within 1–2 quarters.",
+      "claim": "EU or UK supervisors would publish related guidance within one to two quarters of the April action (unverified historical hypothesis).",
       "support_status": "unsupported",
       "sources": []
     },
     {
-      "claim": "Correspondent-banking partners in HK and the UAE will tighten internal KYC documentation requests independently and visibly, increasing operational friction even on legitimate flows.",
+      "claim": "Correspondent banks would tighten KYC documentation requests (unverified historical hypothesis).",
       "support_status": "unsupported",
       "sources": []
     }
   ],
   "unsupported_claims": [
-    "EU and UK regulators are likely to update typology-based supervisory expectations within 1–2 quarters (assessment, not source-backed)",
-    "Correspondent-bank partners will tighten EDD independently and visibly (assessment, not source-backed)"
+    "EU or UK supervisors would publish related guidance within one to two quarters of the April action (unverified historical hypothesis).",
+    "Correspondent banks would tighten KYC documentation requests (unverified historical hypothesis)."
   ],
   "source_plan": [
     "OFAC press releases under Operation Economic Fury",

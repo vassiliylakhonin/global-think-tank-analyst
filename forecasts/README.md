@@ -9,6 +9,14 @@ memos. Do not add invented ones. Synthetic examples live only in
 
 Format and terms: [`docs/estimative-language.md`](../docs/estimative-language.md).
 
+## Source correction for historical entry `f-0004`
+
+The original memo conflated April 2026 Treasury release SB-0477 with the
+June 6, 2025 Zarringhalam disclosure in SB-0159. The
+[corrected example](../examples/live-source-backed-memo.md) separates the two.
+The logged claim and resolution rule remain unchanged for audit; this note
+does not resolve the forecast or endorse its original premise.
+
 ## What counts as a loggable forecast
 
 - A claim about a future event or state, with a specific resolution date.
