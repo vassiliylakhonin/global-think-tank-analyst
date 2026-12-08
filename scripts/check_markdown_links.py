@@ -71,17 +71,21 @@ def site_link_status(url: str) -> tuple[int | None, str | None]:
         return None, str(error)
 
 
-def check_own_site_links(urls: dict[str, list[str]]) -> tuple[list[str], list[str]]:
+def check_own_site_links(urls: dict[str, list[str]]) -> tuple[list[str], list[str], int]:
     gone: list[str] = []
     unchecked: list[str] = []
+    verified = 0
     for url in sorted(urls):
         status, error = site_link_status(url)
         locations = ", ".join(urls[url])
         if status in GONE_STATUSES:
             gone.append(f"{url} -> HTTP {status} ({locations})")
-        elif status is None:
-            unchecked.append(f"{url} -> not checked: {error}")
-    return gone, unchecked
+        elif status is not None and 200 <= status < 300:
+            verified += 1
+        else:
+            reason = f"HTTP {status}" if status is not None else error
+            unchecked.append(f"{url} -> not checked: {reason} ({locations})")
+    return gone, unchecked, verified
 
 
 def main() -> int:
@@ -120,7 +124,7 @@ def main() -> int:
         print("skipped: own-site link check (SKIP_SITE_LINK_CHECK=1)")
         return 0
 
-    gone, unchecked = check_own_site_links(site_links)
+    gone, unchecked, verified = check_own_site_links(site_links)
     for item in unchecked:
         print(f"warning: {item}")
     if gone:
@@ -128,7 +132,7 @@ def main() -> int:
         print("\n".join(f"  {item}" for item in gone))
         return 1
 
-    print(f"ok: {len(site_links)} own-site link(s) resolve")
+    print(f"Own-site links: {verified} verified, {len(unchecked)} not verified")
     return 0
 
 

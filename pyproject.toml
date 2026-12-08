@@ -24,7 +24,7 @@ dependencies = [
 gtta = "gtta.cli:app"
 
 [project.optional-dependencies]
-docs = ["mkdocs-material"]
+docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.2"]
 eval = ["promptfoo"]
 ui = ["streamlit>=1.30.0", "requests>=2.31.0"]
 langchain = ["langchain-core>=0.1.0"]
