@@ -2,7 +2,7 @@
 
 This doc walks through an actual end-to-end run with real CLI output. It uses the [`live-source-backed-memo`](../../examples/live-source-backed-memo.md) example and its [JSON projection](../../examples/agenda-projections/live-source-backed-memo.brief.json) and [evidence pack](../../examples/agenda-projections/live-source-backed-memo.evidence.json).
 
-The numbers below are real outputs from `agenda-intelligence` (PyPI package version installed on 2026-05-08). They are not sample placeholders.
+The numbers below are real outputs from `agenda-intelligence` (PyPI package version installed on 2026-05-08). They are historical outputs on the original, superseded inputs, not results for the corrected files linked above. The examples below show commands you can run on the corrected inputs, but the resulting scores may differ. A source audit found that the original packet conflated Treasury releases SB-0477 and SB-0159. That source-attribution mistake passed the structural score.
 
 ## Setup
 
@@ -76,11 +76,11 @@ actionability: 14/15 - watch-next indicators and scenarios are decision-useful
 clarity: 15/15 - concise and readable
 ```
 
-**This is the integration working as intended, not a regression.**
+**The score responded to declared gaps, but did not identify the source-attribution error.**
 
-The score drops from 95 to 83 because the evidence pack is **honest** about what is and is not source-backed. Three claims (the OFAC action itself, named jurisdictions, prior January 15 action) are supported. Two claims (regulator response timing, correspondent-partner behavior) are explicitly marked **unsupported** — they are *assessments* in the memo, not facts. The pack also lists three `required_but_missing_sources` (live SDN lookup, prior press release, EU/UK consolidated lists).
+The score drops from 95 to 83 because the original evidence pack declared unsupported assessments and missing sources. The original output counted three claims as supported. The source audit found that one of those three had the wrong release attribution. Two claims (regulator response timing, correspondent-partner behavior) are explicitly marked **unsupported** — they are *assessments* in the memo, not facts. The pack also lists three `required_but_missing_sources` (live SDN lookup, prior press release, EU/UK consolidated lists).
 
-A composition that hides the unsupported assessments would score higher and would **violate this skill's evidence rules**. The lower-but-honest score is the desired outcome.
+A composition that hides the unsupported assessments would score higher and would **violate this skill's evidence rules**. A lower score on declared gaps is useful, but not a substitute for checking the underlying sources.
 
 ## Step 5 — MCP transport (optional)
 
