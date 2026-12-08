@@ -28,7 +28,7 @@ No maturity coordinate or usefulness claim is advanced.
 - Latest prerelease: [`v1.8.0rc1`](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.8.0rc1),
   now superseded by stable `v1.8.0`. Its tagged release workflow and the
   independent installed-wheel burn-in passed before promotion.
-- Package version on `main`: `1.8.0`. It adds the
+- Package version for the next release on `main`: `1.9.0`. It adds the
   strict-by-default `gtta.review-bundle@1.0` orchestration interface and its
   Agenda-independent integrity checker over the released Agenda Intelligence
   verification bridge.

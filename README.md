@@ -119,7 +119,7 @@ The skill guides reasoning. The toolkit checks artifacts. Human reviewers own co
 Requires **Python 3.10+**. This README describes the current GitHub checkout, not every command in the published wheel.
 
 - **Stable PyPI v1.8.0:** [release documentation](https://pypi.org/project/global-think-tank-analyst/1.8.0/) covers the memo scaffold, contract/artifact checks, review bundles, and MCP. Install it with `python -m pip install 'global-think-tank-analyst[mcp,verification]==1.8.0'`.
-- **Current GitHub checkout:** the commands under “Local capture and strict declarations” and the checked-capacity walkthrough require the source version. In particular, PyPI v1.8.0 does not include `decision-check`, `quantity-check`, or `source-applicability`. The distribution metadata still reports 1.8.0 in a source build; use the Git commit to identify the source revision.
+- **Current GitHub checkout:** the commands under “Local capture and strict declarations” and the checked-capacity walkthrough require the source version. In particular, PyPI v1.8.0 does not include `decision-check`, `quantity-check`, or `source-applicability`. This checkout prepares 1.9.0; check PyPI for the latest published version and use the Git commit to identify a source build.
 
 Clone the repository and install the toolkit in an isolated environment:
 
