@@ -1107,10 +1107,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#unreleased_1" class="md-nav__link">
+  <a href="#190" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        1.9.0
       
     </span>
   </a>
@@ -1268,8 +1268,16 @@
 
 <h1 id="changelog">Changelog</h1>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="190">1.9.0</h2>
 <ul>
-<li>Freshness note 2026-12-05: <code>signals/README.md</code> now states that the newest signal is dated 2026-06-21, none has been re-verified, and the archive is a set of historical style examples. No signal content was changed or re-dated.</li>
+<li>Correct the public worked example and its projections to distinguish the April 28, 2026 OFAC action from the June 6, 2025 Treasury disclosure. Historical scores are not recalculated; add a regression check for attribution.</li>
+<li>Require setuptools 77.0.3 or later for the package's SPDX license metadata.</li>
+<li>
+<p>Expose deterministic source applicability, exact mass comparisons and declared decision checks. These checks do not establish factual or legal validity.</p>
+</li>
+<li>
+<p>Freshness note 2026-12-05: <code>signals/README.md</code> now states that the newest signal is dated 2026-06-21, none has been re-verified, and the archive is a set of historical style examples. No signal content was changed or re-dated.</p>
+</li>
 <li>Add <code>gtta decision-check</code> for inclusive-minimum rules using supplied observations or BLS archive cells.
   Add an offline BLS replay gate and a separate live HTTPS probe in CI.</li>
 <li>Add <code>gtta source-applicability</code> for caller-declared effective dates, document status,
@@ -1306,10 +1314,9 @@
   and typed reversal conditions; separate MemoArtifact v2, preserving v1 receipts.</li>
 <li>Bound optional Agenda compatibility below 1.25 after reproducing golden-case
   failures on unchanged main; 1.9 and 1.24 integration tests pass.</li>
-<li>No new factuality, calibration or analytical-quality claim. No daemon.</li>
-</ul>
-<h2 id="unreleased_1">Unreleased</h2>
-<ul>
+<li>
+<p>No new factuality, calibration or analytical-quality claim. No daemon.</p>
+</li>
 <li>
 <p>Log the first six real forecasts in <code>forecasts/log.csv</code>, bootstrapped from
   existing live-source-backed memos (this repo and central-asia-caspian
