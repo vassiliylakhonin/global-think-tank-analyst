@@ -28,11 +28,18 @@ def rail_share():
 
 def rail_memo():
     memo = payload()
-    memo["evidence_mode"] = "live-source-backed"
+    # A frozen structural test, not a live source-verification or retrieval run.
+    memo["evidence_mode"] = "illustrative source packet"
     claim = memo["claims"][0]
     del claim["evidence_as_of"]
     del claim["valid_for_days"]
-    claim.update(text="Cross-border share of reported freight trains.", provenance="primary")
+    # SRC-01: https://en.ndrc.gov.cn/netcoo/goingout/202204/t20220421_1323569.html
+    # SRC-02: https://en.ndrc.gov.cn/netcoo/goingout/202112/t20211224_1309173.html
+    claim.update(
+        text="Cross-border share of freight trains reported by NDRC on April 21, 2022.",
+        provenance="primary",
+        source_refs=["SRC-01", "SRC-02"],
+    )
     claim["share"] = rail_share()
     return memo
 
