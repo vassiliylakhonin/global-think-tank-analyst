@@ -21,3 +21,7 @@ The paired harness in `agent-eval/` can prepare and deterministically score 12
 same-task baseline/skill cases as Markdown memos or strict `MemoArtifact` JSON.
 Its output is structural evidence only, not a factual or practitioner
 benchmark.
+
+## Frozen runs and new experiments
+
+[Recorded runs](agent-eval/runs/) hold the original requests, responses and scores. The replay checks recorded hashes, so do not overwrite or move these files when rerunning the harness. Use a separate output directory for exploration and the [harness guide](agent-eval/README.md) when intentionally recording a new run. Keep [skill-improvement baselines](skill-improvement/README.md) separate from experimental output.
