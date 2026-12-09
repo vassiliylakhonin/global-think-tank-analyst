@@ -80,14 +80,14 @@ def _check_submitted(answer: SourceDecision, computed: dict) -> dict:
     }
 
 
-def _render_decision_memo(computed: dict, applicability: dict) -> dict:
+def _render_decision_memo(computed: dict) -> dict:
     comparison = computed["comparison"]
     if comparison is None:
         reasons = ", ".join(reason.replace("_", " ") for reason in computed["review_reasons"])
         summary = f"Review required for {reasons}."
         conflicts = [
             f"{source['source_id']} → {source['related_source_id']}"
-            for source in applicability["sources"]
+            for source in computed.get("source_applicability", {}).get("sources", [])
             if any(code in SUPERSESSION_CONFLICTS for code in source["reasons"])
         ]
         if conflicts:
@@ -116,8 +116,8 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
         "schema_version": "gtta.decision-check-result@1.0",
         **computed,
         "source_applicability": applicability,
-        "decision_memo": _render_decision_memo(computed, applicability),
     }
+    report["decision_memo"] = _render_decision_memo(report)
     if decision is not None:
         answer = SourceDecision.model_validate_json(decision) if isinstance(decision, str) else SourceDecision.model_validate(decision)
         report["decision_check"] = _check_submitted(answer, computed)
