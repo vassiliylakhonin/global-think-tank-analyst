@@ -1,0 +1,3 @@
+SHA-256 of primary PDF files downloaded to verify excerpts (not redistributed here):
+435b83326d544f72f5cbad21b3ca834371011af420c422efc3b4dfd69e2b5221  AIIB appraisal PDF
+3391c0f987b47a9c02dda70328625951a07e325d5a7fa128118ea0c7da4d4fe4  Kazakhstan design note PDF

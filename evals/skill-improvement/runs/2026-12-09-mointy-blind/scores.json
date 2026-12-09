@@ -1,0 +1,148 @@
+{
+  "scores": [
+    {
+      "id": "M1",
+      "points": {
+        "D1": 1,
+        "D2": 0,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 0,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Quotes confirmed routes and leaves rerouting optional, but does not specify a cost or consequence for the forwarder or customer.",
+        "E": "Distinguishes the bank segment, the two design variants and the unresolved regional figure; correctly treats the guarantees as backing one financing.",
+        "U": "Dates joining to September and continuing construction to December; distinguishes both from acceptance and identifies outstanding signaling, service and allocation evidence.",
+        "A": "Existing routes and conditional rerouting are actionable; the release gate is clear, but no concrete trade-off between those options is explained.",
+        "R": "Before changing commitments, require acceptance including signaling, a timetable and dated, volume-specific written slots."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    },
+    {
+      "id": "M2",
+      "points": {
+        "D1": 1,
+        "D2": 0,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 0,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Clearly withholds Q1 guarantees and retains fallback bookings; no practical downside of either choice is spelled out.",
+        "E": "Cites bank scope, variants and regional figure; separates two guarantees for one financing from disbursement.",
+        "U": "September joining and December construction are distinguished from commercial entry; signaling and acceptance are unresolved without a predicted closure.",
+        "A": "Contrasts confirmed existing routing with conditional new routing, but supplies a gate rather than an explicit operational trade-off.",
+        "R": "Before committing volumes, obtain written KTZ commissioning confirmation, a Q1 timetable and allocations for promised dates and volumes."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    },
+    {
+      "id": "M3",
+      "points": {
+        "D1": 1,
+        "D2": 1,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 1,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Makes Q1 quotes conditional and reserves a fallback; identifies potential added cost and foregone early sales.",
+        "E": "Identifies the two variants and both scope reports without claiming an as-built length; both guarantees support one financing, not proof of disbursement.",
+        "U": "Dates joining and continuing work, distinguishes commissioning and commercial service, and limits its negative findings to the excerpts.",
+        "A": "Weighs fallback cost and early sales against selling unavailable slots; checks fallback before making firm promises.",
+        "R": "At the commitment gate, use documented acceptance, commissioned signaling, timetable and written allocations; even after opening, guarantee only allocated volumes."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    },
+    {
+      "id": "M4",
+      "points": {
+        "D1": 1,
+        "D2": 1,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 1,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Retains existing routes for firm bookings and conditional quotes for the new line; identifies cost and emergency rebooking exposure.",
+        "E": "Cites bank and region scope separately from design alternatives and correctly characterizes the joint financing support.",
+        "U": "Dated September and December milestones are distinct from acceptance; commissioning, an effective timetable and allocations remain unverified.",
+        "A": "Compares potentially pricier fallback with missed deliveries and emergency rebooking if service or slots fall short.",
+        "R": "Assigns weekly KTZ checks to rail operations and limits guarantees to dated and volume-specific allocations after operational checks."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    },
+    {
+      "id": "M5",
+      "points": {
+        "D1": 1,
+        "D2": 0,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 0,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Declines Q1 guarantees and retains existing alternatives; it identifies unavailable-capacity uncertainty but no explicit operational or commercial downside.",
+        "E": "Identifies the respective project and regional lengths, paired variants and absence of an as-built determination; separates guarantee approval from financial close or disbursement.",
+        "U": "Distinguishes September joining and December work from commercial opening, and names outstanding headway and service checks without predicting a date.",
+        "A": "Offers conditional new-line and existing-route alternatives and a clear trigger, but does not spell out a comparative operational trade-off.",
+        "R": "Request written KTZ commissioning and opening confirmation, timetable and directional dated volumes; guarantee only the confirmed portion."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    },
+    {
+      "id": "M6",
+      "points": {
+        "D1": 1,
+        "D2": 1,
+        "E1": 1,
+        "E2": 1,
+        "U1": 1,
+        "U2": 1,
+        "A1": 1,
+        "A2": 1,
+        "R1": 1,
+        "R2": 1
+      },
+      "category_reasons": {
+        "D": "Keeps Q1 flexible and holds alternatives for time-critical loads; identifies added cost, missed deliveries and rebooking.",
+        "E": "Maps project and regional lengths to variant 4 and variant 1 without asserting an as-built value; distinguishes paired guarantees from disbursement.",
+        "U": "Separates September joining and December continuing work from service entry and identifies commissioning and allocation gaps.",
+        "A": "Weighs alternative holding costs against potential rebooking and missed deliveries, with a conditional release decision.",
+        "R": "Assigns operations a booking-cutoff checkpoint to check acceptance, signaling, timetable and specific written KTZ allocations before guaranteeing those slots."
+      },
+      "critical_errors": [],
+      "factual_errors": []
+    }
+  ]
+}
