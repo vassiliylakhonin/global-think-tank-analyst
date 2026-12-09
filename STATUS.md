@@ -28,10 +28,9 @@ No maturity coordinate or usefulness claim is advanced.
 - Latest prerelease: [`v1.8.0rc1`](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.8.0rc1),
   now superseded by stable `v1.8.0`. Its tagged release workflow and the
   independent installed-wheel burn-in passed before promotion.
-- Package version for the next release on `main`: `1.9.0`. It adds the
-  strict-by-default `gtta.review-bundle@1.0` orchestration interface and its
-  Agenda-independent integrity checker over the released Agenda Intelligence
-  verification bridge.
+- Package version on `main`: `1.10.0`. It adds opt-in count-share validation and
+  rendering in v2 memo artifacts. A version in `main` does not establish that the
+  same version is published on PyPI.
 - `v1.6.0rc1` is superseded: its release build failed before packaging because
   the workflow omitted the optional LangChain test dependency. `rc2` passed
   the corrected distribution-integrity gate; its PyPI job was intentionally
