@@ -1,0 +1,17 @@
+[
+  {
+    "pair": 1,
+    "baseline": "M5",
+    "candidate": "M3"
+  },
+  {
+    "pair": 2,
+    "baseline": "M1",
+    "candidate": "M6"
+  },
+  {
+    "pair": 3,
+    "baseline": "M2",
+    "candidate": "M4"
+  }
+]
