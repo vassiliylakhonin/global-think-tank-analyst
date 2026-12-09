@@ -150,3 +150,38 @@ its meaning, or adding a new required invariant requires `gtta.memo@2.0`.
 
 The old models in `gtta.schemas` remain compatibility types but are no longer
 the canonical memo interface.
+
+## Optional count shares (v2 only)
+
+For a declared percentage of a counted population, add `share` to its
+`gtta.memo@2.0` claim. For a concrete example, [NDRC's April 21 release](https://en.ndrc.gov.cn/netcoo/goingout/202204/t20220421_1323569.html)
+reports 427 cross-border freight trains out of 2,023 freight trains through
+April 3 in the first four months since [the December 3 launch](https://en.ndrc.gov.cn/netcoo/goingout/202112/t20211224_1309173.html).
+That is 21.1% of **train count**, not of cargo tonnes or capacity.
+
+```json
+{
+  "subset": "cross-border freight trains",
+  "numerator": {
+    "count": 427, "unit": "freight trains", "population": "China–Laos Railway",
+    "period_start": "2021-12-03", "period_end": "2022-04-03"
+  },
+  "denominator": {
+    "count": 2023, "unit": "freight trains", "population": "China–Laos Railway",
+    "period_start": "2021-12-03", "period_end": "2022-04-03"
+  },
+  "percent": "21.1"
+}
+```
+
+`unit`, `population` and the period must agree on both operands. The numerator
+must represent a subset of the denominator; name that subset explicitly. Use
+integer counts and a decimal string for the percentage (zero to four decimal
+places, rounding half up). The rendered claim ledger keeps both counts, scope
+and dates next to the percentage.
+
+This opt-in check reconciles the **declared** inputs, not the source, subset
+membership, or arbitrary prose. Keep the claim's source references; verify
+its underlying facts separately. Absolute counts need no `share` and v1 is
+unchanged. Growth rates, index changes and unlike-unit ratios are not shares
+of counted events and are outside this check.
