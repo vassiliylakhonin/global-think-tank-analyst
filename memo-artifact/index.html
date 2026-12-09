@@ -790,6 +790,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#optional-count-shares-v2-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional count shares (v2 only)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1302,6 +1313,35 @@ stable. Additive optional fields may be introduced. Removing a field, changing
 its meaning, or adding a new required invariant requires <code>gtta.memo@2.0</code>.</p>
 <p>The old models in <code>gtta.schemas</code> remain compatibility types but are no longer
 the canonical memo interface.</p>
+<h2 id="optional-count-shares-v2-only">Optional count shares (v2 only)</h2>
+<p>For a declared percentage of a counted population, add <code>share</code> to its
+<code>gtta.memo@2.0</code> claim. For a concrete example, <a href="https://en.ndrc.gov.cn/netcoo/goingout/202204/t20220421_1323569.html">NDRC's April 21 release</a>
+reports 427 cross-border freight trains out of 2,023 freight trains through
+April 3 in the first four months since <a href="https://en.ndrc.gov.cn/netcoo/goingout/202112/t20211224_1309173.html">the December 3 launch</a>.
+That is 21.1% of <strong>train count</strong>, not of cargo tonnes or capacity.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"subset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cross-border freight trains"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"numerator"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">427</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"freight trains"</span><span class="p">,</span><span class="w"> </span><span class="nt">"population"</span><span class="p">:</span><span class="w"> </span><span class="s2">"China–Laos Railway"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"period_start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-12-03"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period_end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-04-03"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"denominator"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2023</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"freight trains"</span><span class="p">,</span><span class="w"> </span><span class="nt">"population"</span><span class="p">:</span><span class="w"> </span><span class="s2">"China–Laos Railway"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"period_start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-12-03"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period_end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-04-03"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"percent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"21.1"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>unit</code>, <code>population</code> and the period must agree on both operands. The numerator
+must represent a subset of the denominator; name that subset explicitly. Use
+integer counts and a decimal string for the percentage (zero to four decimal
+places, rounding half up). The rendered claim ledger keeps both counts, scope
+and dates next to the percentage.</p>
+<p>This opt-in check reconciles the <strong>declared</strong> inputs, not the source, subset
+membership, or arbitrary prose. Keep the claim's source references; verify
+its underlying facts separately. Absolute counts need no <code>share</code> and v1 is
+unchanged. Growth rates, index changes and unlike-unit ratios are not shares
+of counted events and are outside this check.</p>
 
 
 
