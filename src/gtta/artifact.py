@@ -18,11 +18,13 @@ from pydantic import (
     Field,
     ValidationError,
     field_validator,
+    model_serializer,
     model_validator,
 )
 
 
 from .contract_v2 import ReversalCondition
+from .memo_share import MemoShare
 
 
 ARTIFACT_SCHEMA_VERSION = "gtta.memo@1.0"
@@ -332,6 +334,15 @@ class MemoArtifact(_ArtifactModel):
 
 
 class MemoClaimV2(MemoClaim):
+    share: MemoShare | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_share(self, handler):
+        data = handler(self)
+        if self.share is None:
+            data.pop("share", None)
+        return data
+
     evidence_as_of: date | None = None
     valid_for_days: int | None = Field(default=None, ge=1, le=36500, strict=True)
 
@@ -609,6 +620,14 @@ def render_memo_artifact(artifact: MemoArtifact) -> str:
                     + "."
                 )
             lines.append(f"- `{claim.claim_id}` {tags} {claim.text}{suffix}")
+            if isinstance(claim, MemoClaimV2) and claim.share is not None:
+                share = claim.share
+                d = share.denominator
+                lines.append(
+                    f"  - Reported share: {share.percent}% "
+                    f"({share.numerator.count:,} {share.subset} / {d.count:,} total {d.unit}); "
+                    f"population: {d.population}; period: {d.period_start} to {d.period_end}."
+                )
 
     if artifact.options:
         lines.extend(["", "## Options", ""])
