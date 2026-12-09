@@ -138,3 +138,43 @@ def test_cli_exposes_receipt_blocks_wrong_decision_and_attaches_memo(tmp_path):
     assert json.loads(attached.stdout)["decision_memo"]["decision"] == "HOLD"
     conflict = runner.invoke(app, ["decision-check", "-", "--memo", str(response), "--decision", str(response)], input=request)
     assert conflict.exit_code == 2
+
+
+@pytest.mark.parametrize("conflict, expected, reason", [
+    ("fork-future", "PROCEED", None),
+    ("fork-active", "REVIEW", "competing_supersession"),
+    ("equal-effective-date", "PROCEED", None),
+    ("reverse-effective-date", "REVIEW", "supersession_effective_date_conflict"),
+])
+def test_decision_resolves_only_unambiguous_replacement_metadata(conflict, expected, reason):
+    payload = packet()
+    register = payload["applicability"]
+    register["action_on"] = "2037-04-03"
+    original, revision = register["sources"]
+    if conflict.startswith("fork"):
+        register["sources"].append({
+            **revision, "source_id": "C",
+            "effective_on": "2037-04-04" if conflict == "fork-future" else "2037-04-03",
+        })
+    elif conflict == "equal-effective-date":
+        original["effective_on"] = revision["effective_on"]
+    elif conflict == "reverse-effective-date":
+        revision["effective_on"] = "2037-03-31"
+
+    # C has no extracted numeric observation. Its existence still matters.
+    result = CliRunner().invoke(app, ["decision-check", "-"], input=json.dumps(payload))
+    assert result.exit_code == 0
+    report = json.loads(result.stdout)
+    assert report["decision"] == expected
+    if reason is None:
+        assert report["basis_source_ids"] == ["B"]
+        assert "meets the minimum" in report["decision_memo"]["memo"]
+    else:
+        assert report["comparison"] is None
+        assert report["basis_source_ids"] == []
+        assert reason in report["review_reasons"]
+        explanation = report["decision_memo"]["memo"]
+        assert "Review required" in explanation
+        assert "B → A" in explanation
+        if conflict == "fork-active":
+            assert "C → A" in explanation

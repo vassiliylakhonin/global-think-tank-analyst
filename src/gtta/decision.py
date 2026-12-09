@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from .applicability import SourceApplicabilityInput, SourceDecision, assess_source_applicability
+from .applicability import SUPERSESSION_CONFLICTS, SourceApplicabilityInput, SourceDecision, assess_source_applicability
 from .quantity import Label, ScalarInput, compare_minimum
 
 
@@ -85,6 +85,13 @@ def _render_decision_memo(computed: dict) -> dict:
     if comparison is None:
         reasons = ", ".join(reason.replace("_", " ") for reason in computed["review_reasons"])
         summary = f"Review required for {reasons}."
+        conflicts = [
+            f"{source['source_id']} → {source['related_source_id']}"
+            for source in computed.get("source_applicability", {}).get("sources", [])
+            if any(code in SUPERSESSION_CONFLICTS for code in source["reasons"])
+        ]
+        if conflicts:
+            summary += " Check replacement links (successor → predecessor): " + ", ".join(sorted(conflicts)) + "."
     else:
         if "observed_kg" in comparison:
             observed, minimum, unit = comparison["observed_kg"], comparison["minimum_kg"], "kg"
@@ -109,8 +116,8 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
         "schema_version": "gtta.decision-check-result@1.0",
         **computed,
         "source_applicability": applicability,
-        "decision_memo": _render_decision_memo(computed),
     }
+    report["decision_memo"] = _render_decision_memo(report)
     if decision is not None:
         answer = SourceDecision.model_validate_json(decision) if isinstance(decision, str) else SourceDecision.model_validate(decision)
         report["decision_check"] = _check_submitted(answer, computed)

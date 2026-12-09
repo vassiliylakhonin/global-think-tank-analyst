@@ -23,6 +23,8 @@ This is an illustrative source packet with fictional notices and a fictional jur
 
 An excluded draft, future document, or out-of-jurisdiction document can be classified even when its other fields are missing. A potentially applicable document lacking required metadata sets `review_required` and reports the missing fields by source ID. An unresolved declared replacement also requires review. An empty applicable pool requires review.
 
+Two currently applicable notices claiming to replace the same predecessor are not a precedence rule. The checker returns `competing_supersession` and names the predecessor on each competing source row. A claimed replacement effective before its predecessor returns `supersession_effective_date_conflict` for human reconciliation, not a statement that retroactivity is invalid. Equal effective dates are allowed with one explicit replacement. A future or draft alternative does not create a conflict unless the caller later supplies an applicable final notice.
+
 ## Before and after generation
 
 ```sh
@@ -36,4 +38,4 @@ When an applicable notice supplies a capacity for a minimum-mass decision, pass 
 
 The optional decision file needs `decision` (`PROCEED`, `HOLD`, or `REVIEW`) and `basis_source_ids` (an array of source IDs). A decisive answer needs at least one applicable source. A `REVIEW` can have an empty basis. The check rejects unknown or excluded IDs, duplicates, or a decisive answer while review is required. A failed basis check returns exit code 1 with a JSON report. Malformed input returns exit code 2, and a successfully assessed packet without `--decision` returns 0 even if review is required.
 
-The report applies only the metadata supplied to it. Publishing dates, document expiry, partial amendments, exceptions, and overlapping jurisdictions require caller analysis and are outside the date/status/jurisdiction test. The result does not verify source content or establish legal clearance.
+The report applies only the metadata supplied to it. The operation date (`action_on`) and the effective date (`effective_on`) are not the date the document was issued, published, or retrieved. For a historical replay, filter the supplied register to sources known at the evidence cutoff before running the checker. Publishing dates, document expiry, partial amendments, exceptions, and overlapping jurisdictions are not tested. The result does not verify source content or establish legal clearance.
