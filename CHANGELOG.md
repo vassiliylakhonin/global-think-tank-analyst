@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.10.0
+
+- Add opt-in validation of count shares in v2 memo claims. The checker compares unit, population and reporting period, and reconciles the declared percentage with its numerator and denominator. The rendered ledger preserves this context. Existing v1 and v2 claims without a share are unchanged. This does not validate source facts or interpret free-text figures.
+
 ## 1.9.0
 
 - Correct the public worked example and its projections to distinguish the April 28, 2026 OFAC action from the June 6, 2025 Treasury disclosure. Historical scores are not recalculated; add a regression check for attribution.
