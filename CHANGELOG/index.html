@@ -1107,6 +1107,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#1100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#190" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1268,6 +1279,10 @@
 
 <h1 id="changelog">Changelog</h1>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="1100">1.10.0</h2>
+<ul>
+<li>Add opt-in validation of count shares in v2 memo claims. The checker compares unit, population and reporting period, and reconciles the declared percentage with its numerator and denominator. The rendered ledger preserves this context. Existing v1 and v2 claims without a share are unchanged. This does not validate source facts or interpret free-text figures.</li>
+</ul>
 <h2 id="190">1.9.0</h2>
 <ul>
 <li>Correct the public worked example and its projections to distinguish the April 28, 2026 OFAC action from the June 6, 2025 Treasury disclosure. Historical scores are not recalculated; add a regression check for attribution.</li>
