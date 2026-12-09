@@ -21,6 +21,7 @@ def _calendar_date(value: object) -> date:
 
 CalendarDate = Annotated[date, BeforeValidator(_calendar_date)]
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+SUPERSESSION_CONFLICTS = ("competing_supersession", "supersession_effective_date_conflict")
 
 
 class SourceDocument(BaseModel):
@@ -100,9 +101,21 @@ def _apply_replacements(sources: list[SourceDocument], assessments: dict) -> Non
             row.update(status="review", reasons=["unresolved_supersession"], related_source_id=source.supersedes)
         elif earlier.jurisdiction != source.jurisdiction:
             row.update(status="review", reasons=["supersession_jurisdiction_mismatch"], related_source_id=source.supersedes)
+        elif earlier.effective_on is not None and source.effective_on < earlier.effective_on:
+            row.update(
+                status="review",
+                reasons=["supersession_effective_date_conflict"],
+                related_source_id=earlier.source_id,
+            )
         else:
             replacements.setdefault(earlier.source_id, []).append(source.source_id)
     for source_id, successor_ids in replacements.items():
+        if len(successor_ids) > 1:
+            for successor_id in successor_ids:
+                assessments[successor_id].update(
+                    status="review", reasons=["competing_supersession"], related_source_id=source_id
+                )
+            continue
         row = assessments[source_id]
         if row["status"] == "applicable":
             row.update(status="excluded", reasons=["superseded"], superseded_by=successor_ids)
@@ -140,8 +153,10 @@ def assess_source_applicability(payload: str | dict, *, decision: str | dict | N
         reasons.append("missing_action_date")
     if packet.jurisdiction is None:
         reasons.append("missing_action_jurisdiction")
-    if unresolved:
+    unresolved_codes = {code for source_id in unresolved for code in assessments[source_id]["reasons"]}
+    if unresolved_codes.difference(SUPERSESSION_CONFLICTS):
         reasons.append("unresolved_source_metadata")
+    reasons.extend(code for code in SUPERSESSION_CONFLICTS if code in unresolved_codes)
     if not applicable:
         reasons.append("no_applicable_sources")
 

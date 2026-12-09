@@ -28,7 +28,7 @@ that accounting explicit:
 
 The artifact validator checks declarations and cross-references. It does not
 fetch sources, determine whether a source supports a claim, or establish
-factual truth. Agenda Intelligence MD owns the downstream evidence-packet seam.
+factual truth. Agenda Intelligence MD owns the downstream evidence-packet seam. The CLI and MCP artifact checks reject repeated JSON keys and section names that become duplicates after trimming. This prevents one draft section from silently replacing another.
 
 ## Minimal Mode B example
 

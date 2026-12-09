@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from gtta.artifact import (
     ARTIFACT_SCHEMA_VERSION,
     MemoArtifact,
@@ -178,3 +180,41 @@ def test_cli_artifact_check_and_render(tmp_path):
     assert rendered.exit_code == 0, rendered.output
     assert "Reversible pilot decision" in rendered.output
     assert "[basis: c2]" in rendered.output
+
+
+@pytest.mark.parametrize("case, expected", [
+    ("distinct", True),
+    ("normalized-collision", False),
+    ("literal-collision", False),
+])
+def test_memo_checks_never_silently_discard_duplicate_actor_section(tmp_path, case, expected):
+    import asyncio
+    from typer.testing import CliRunner
+
+    from gtta.cli import app
+    from gtta.mcp_server import check_memo_artifact as mcp_check
+
+    base = valid_mode_b()
+    first = base["sections"]["actors"]
+    competing = {"text": "The operator instead favors a staged review over speed.", "claim_ids": ["c1"]}
+    if case == "distinct":
+        packet = json.dumps(base | {"sections": {" actors ": first, "counterview": competing}})
+    elif case == "normalized-collision":
+        packet = json.dumps(base | {"sections": {"actors": first, " actors ": competing}})
+    else:
+        packet = json.dumps(base).replace(
+            json.dumps(base["sections"]), '{"actors":' + json.dumps(first) + ',"actors":' + json.dumps(competing) + '}'
+        )
+        assert packet.count('"actors"') == 2
+    path = tmp_path / "memo.json"
+    path.write_text(packet, encoding="utf-8")
+    cli = CliRunner().invoke(app, ["check-artifact", str(path), "--json"])
+    cli_report = json.loads(cli.output)
+    mcp_report = asyncio.run(mcp_check(packet))
+    assert cli_report == mcp_report
+    assert cli_report["passed"] is expected
+    assert cli.exit_code == (0 if expected else 1)
+    if expected:
+        assert list(cli_report["artifact"]["sections"]) == ["actors", "counterview"]
+    else:
+        assert "duplicate" in cli_report["findings"][0]["message"]

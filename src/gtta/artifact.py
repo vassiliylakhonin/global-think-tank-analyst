@@ -183,14 +183,20 @@ class MemoArtifact(_ArtifactModel):
     change_conditions: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
 
-    @field_validator("sections")
+    @field_validator("sections", mode="before")
     @classmethod
-    def _normalize_sections(
-        cls, sections: dict[str, NarrativeBlock]
-    ) -> dict[str, NarrativeBlock]:
-        normalized = {key.strip(): value for key, value in sections.items()}
-        if any(not key for key in normalized):
-            raise ValueError("section keys must not be empty")
+    def _normalize_sections(cls, sections: Any) -> Any:
+        if not isinstance(sections, Mapping):
+            return sections
+        normalized: dict[Any, Any] = {}
+        for key, value in sections.items():
+            if isinstance(key, str):
+                key = key.strip()
+                if not key:
+                    raise ValueError("section keys must not be empty")
+            if key in normalized:
+                raise ValueError(f"duplicate section key after trimming: {key!r}")
+            normalized[key] = value
         return normalized
 
     @field_validator("key_unknowns", "change_conditions", "limitations")
@@ -390,6 +396,15 @@ class ArtifactReport:
         }
 
 
+def _unambiguous_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    parsed: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in parsed:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        parsed[key] = value
+    return parsed
+
+
 def check_memo_artifact(
     payload: str | bytes | Mapping[str, Any], *, strict: bool = False
 ) -> ArtifactReport:
@@ -397,8 +412,8 @@ def check_memo_artifact(
     raw: Any = payload
     if isinstance(payload, (str, bytes)):
         try:
-            raw = json.loads(payload)
-        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raw = json.loads(payload, object_pairs_hook=_unambiguous_object)
+        except ValueError as exc:
             return ArtifactReport(
                 artifact=None,
                 findings=(ArtifactFinding("ARTIFACT001", "$", f"Invalid JSON: {exc}"),),
