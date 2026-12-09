@@ -189,10 +189,11 @@ def test_cli_artifact_check_and_render(tmp_path):
 ])
 def test_memo_checks_never_silently_discard_duplicate_actor_section(tmp_path, case, expected):
     import asyncio
+    from importlib.util import find_spec
+
     from typer.testing import CliRunner
 
     from gtta.cli import app
-    from gtta.mcp_server import check_memo_artifact as mcp_check
 
     base = valid_mode_b()
     first = base["sections"]["actors"]
@@ -210,8 +211,10 @@ def test_memo_checks_never_silently_discard_duplicate_actor_section(tmp_path, ca
     path.write_text(packet, encoding="utf-8")
     cli = CliRunner().invoke(app, ["check-artifact", str(path), "--json"])
     cli_report = json.loads(cli.output)
-    mcp_report = asyncio.run(mcp_check(packet))
-    assert cli_report == mcp_report
+    if find_spec("mcp") is not None:
+        from gtta.mcp_server import check_memo_artifact as mcp_check
+
+        assert cli_report == asyncio.run(mcp_check(packet))
     assert cli_report["passed"] is expected
     assert cli.exit_code == (0 if expected else 1)
     if expected:

@@ -173,4 +173,8 @@ def test_decision_resolves_only_unambiguous_replacement_metadata(conflict, expec
         assert report["comparison"] is None
         assert report["basis_source_ids"] == []
         assert reason in report["review_reasons"]
-        assert "Review required" in report["decision_memo"]["memo"]
+        explanation = report["decision_memo"]["memo"]
+        assert "Review required" in explanation
+        assert "B → A" in explanation
+        if conflict == "fork-active":
+            assert "C → A" in explanation
