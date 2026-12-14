@@ -1,0 +1,35 @@
+{
+  "schema_version": "gtta.decision-check@1.0",
+  "applicability": {
+    "action_on": "2027-01-10",
+    "jurisdiction": "KZ",
+    "sources": [
+      {
+        "source_id": "PAIR-AB",
+        "status": "final",
+        "jurisdiction": "KZ",
+        "effective_on": "2027-01-10"
+      }
+    ]
+  },
+  "measure": "scalar",
+  "observations": [
+    {
+      "period": "equipment-trial",
+      "unit": "comparable quotes",
+      "source_id": "PAIR-AB",
+      "value": 1
+    }
+  ],
+  "minimum": {
+    "period": "equipment-trial",
+    "unit": "comparable quotes",
+    "value": 2
+  },
+  "follow_up": {
+    "owner": "Procurement lead",
+    "proceed": "Submit the two quotes to a human reviewer for selection.",
+    "hold": "Withhold selection and request a revised quote for Almaty warehouse 17 with all extras stated.",
+    "review": "Resolve the evidence gap before counting comparable quotes."
+  }
+}

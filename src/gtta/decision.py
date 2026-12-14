@@ -4,10 +4,40 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
-from .applicability import SUPERSESSION_CONFLICTS, SourceApplicabilityInput, SourceDecision, assess_source_applicability
+from .applicability import (
+    SUPERSESSION_CONFLICTS,
+    SourceApplicabilityInput,
+    SourceDecision,
+    assess_source_applicability,
+)
 from .quantity import Label, ScalarInput, compare_minimum
+
+
+class FollowUp(BaseModel):
+    """Caller-owned responsibilities and actions for each possible outcome."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    owner: Label
+    proceed: Label
+    hold: Label
+    review: Label
+
+
+class SubmittedDecision(SourceDecision):
+    # A successful check must never silently discard an unverified action.
+    model_config = ConfigDict(extra="forbid")
+
+    memo: Label | None = None
+
+    @field_validator("memo")
+    @classmethod
+    def require_text_if_present(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("omit memo or supply nonblank text")
+        return value
 
 
 class DecisionInput(BaseModel):
@@ -18,6 +48,7 @@ class DecisionInput(BaseModel):
     measure: Literal["mass", "scalar"]
     observations: list[ScalarInput]
     minimum: ScalarInput
+    follow_up: FollowUp | None = None
 
     @model_validator(mode="after")
     def validate_measurement_sources(self):
@@ -80,7 +111,7 @@ def _check_submitted(answer: SourceDecision, computed: dict) -> dict:
     }
 
 
-def _render_decision_memo(computed: dict) -> dict:
+def _render_decision_memo(computed: dict, plan: FollowUp | None = None) -> dict:
     comparison = computed["comparison"]
     if comparison is None:
         reasons = ", ".join(reason.replace("_", " ") for reason in computed["review_reasons"])
@@ -102,7 +133,22 @@ def _render_decision_memo(computed: dict) -> dict:
             f"The observed value of {observed} {unit} {relationship} the minimum of {minimum} {unit} "
             f"for the declared period ({comparison['period']})."
         )
-    return {"decision": computed["decision"], "basis_source_ids": computed["basis_source_ids"], "memo": summary}
+    code = computed["decision"]
+    receipt = {"decision": code, "basis_source_ids": computed["basis_source_ids"], "memo": summary}
+    if plan is not None:
+        # The same normalized threshold that determined the result defines
+        # its reversal. A missing observation is never a zero measurement.
+        if comparison is None:
+            change_if = "Resolve and rerun: " + ", ".join(computed["review_reasons"])
+        else:
+            operator = "<" if code == "PROCEED" else ">="
+            change_if = f"observed {operator} {minimum} {unit} ({comparison['period']})"
+        receipt["follow_up"] = {
+            "owner": plan.owner,
+            "action": {"HOLD": plan.hold, "PROCEED": plan.proceed, "REVIEW": plan.review}[code],
+            "change_if": change_if,
+        }
+    return receipt
 
 
 def check_decision(payload: str | dict, *, decision: str | dict | None = None, memo: str | dict | None = None) -> dict:
@@ -117,11 +163,23 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
         **computed,
         "source_applicability": applicability,
     }
-    report["decision_memo"] = _render_decision_memo(report)
+    report["decision_memo"] = _render_decision_memo(report, packet.follow_up)
+    draft = None
     if decision is not None:
-        answer = SourceDecision.model_validate_json(decision) if isinstance(decision, str) else SourceDecision.model_validate(decision)
+        answer = (
+            SubmittedDecision.model_validate_json(decision)
+            if isinstance(decision, str)
+            else SubmittedDecision.model_validate(decision)
+        )
         report["decision_check"] = _check_submitted(answer, computed)
-    if memo is not None:
-        explanation = MemoExplanation.model_validate_json(memo) if isinstance(memo, str) else MemoExplanation.model_validate(memo)
-        report["model_explanation"] = {"text": explanation.memo, "review_required": True}
+        # Legacy receipts include prose. Keep it outside the computed memo
+        # and the code/basis check, just like a separately submitted draft.
+        draft = answer.memo
+    elif memo is not None:
+        explanation = (
+            MemoExplanation.model_validate_json(memo) if isinstance(memo, str) else MemoExplanation.model_validate(memo)
+        )
+        draft = explanation.memo
+    if draft is not None:
+        report["model_explanation"] = {"text": draft, "review_required": True}
     return report
