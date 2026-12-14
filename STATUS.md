@@ -24,13 +24,11 @@ No maturity coordinate or usefulness claim is advanced.
 
 ## Release state
 
-- Latest stable release: [`v1.8.0`](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.8.0), superseding `v1.8.0rc1`.
+- Check [GitHub releases](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/latest) and [PyPI](https://pypi.org/project/global-think-tank-analyst/) separately for the latest published versions.
 - Latest prerelease: [`v1.8.0rc1`](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.8.0rc1),
   now superseded by stable `v1.8.0`. Its tagged release workflow and the
   independent installed-wheel burn-in passed before promotion.
-- Package version on `main`: `1.10.0`. It adds opt-in count-share validation and
-  rendering in v2 memo artifacts. A version in `main` does not establish that the
-  same version is published on PyPI.
+- Source version `1.11.0` adds an optional decision follow-up plan and stricter submitted answer validation. See the [changelog](CHANGELOG.md) for compatibility details.
 - `v1.6.0rc1` is superseded: its release build failed before packaging because
   the workflow omitted the optional LangChain test dependency. `rc2` passed
   the corrected distribution-integrity gate; its PyPI job was intentionally
