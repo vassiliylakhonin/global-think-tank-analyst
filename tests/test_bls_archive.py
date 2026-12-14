@@ -101,3 +101,19 @@ def test_release_after_cutoff_is_not_fetched(monkeypatch):
 def test_official_archive_url_required():
     with pytest.raises(ValueError, match="canonical BLS"):
         bls_archive.check_bls_decision(packet(releases=["https://example.org/news.release/archives/cpi_09112024.htm"]))
+
+
+def test_saved_bls_receipt_round_trip(tmp_path):
+    (tmp_path / "cpi_09112024.htm").write_text(HTML)
+    original = bls_archive.check_bls_decision(packet(), archive_dir=tmp_path)["decision_memo"]
+    assert original["decision"] == "PROCEED"
+    result = bls_archive.check_bls_decision(packet(), archive_dir=tmp_path, decision=original)
+    submitted = tmp_path / "receipt.json"
+    submitted.write_text(json.dumps(original))
+    args = ["decision-check", "-", "--bls-html-dir", str(tmp_path), "--decision", str(submitted)]
+    cli = CliRunner().invoke(app, args, input=json.dumps(packet()))
+    assert cli.exit_code == 0
+    assert json.loads(cli.stdout) == result
+    assert result["decision_check"]["passed"]
+    assert result["decision_memo"] == original
+    assert result["model_explanation"] == {"text": original["memo"], "review_required": True}

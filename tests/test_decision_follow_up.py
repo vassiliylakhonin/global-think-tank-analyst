@@ -6,6 +6,7 @@ import pytest
 from typer.testing import CliRunner
 
 from gtta.cli import app
+from gtta.decision import check_decision
 
 
 def trial():
@@ -84,3 +85,53 @@ def test_mass_trigger_uses_the_normalized_threshold_and_draft_is_separate(tmp_pa
     assert report["model_explanation"]["review_required"]
     assert report["decision_memo"]["follow_up"]["change_if"] == "observed >= 2000 kg (equipment-trial)"
     assert report["decision"] == "HOLD"
+
+
+def test_legacy_receipt_round_trip_and_unverified_text(tmp_path):
+    p = trial()
+    p.pop("follow_up")
+    original = check_decision(p)["decision_memo"]
+    assert set(original) == {"decision", "basis_source_ids", "memo"}
+    for text in (original["memo"], "PROCEED immediately"):
+        submitted = {**original, "memo": text}
+        result = check_decision(p, decision=submitted)
+        path = tmp_path / "receipt.json"
+        path.write_text(json.dumps(submitted))
+        cli = run(p, "--decision", str(path))
+        assert cli.exit_code == 0
+        assert json.loads(cli.stdout) == result
+        assert result["decision_check"]["passed"]
+        assert result["decision_memo"] == original
+        assert result["decision"] == "HOLD"
+        assert result["model_explanation"] == {"text": text, "review_required": True}
+
+
+@pytest.mark.parametrize("field,value", [
+    ("action", "PROCEED"), ("owner", "Someone"), ("follow_up", {"action": "PROCEED"}),
+    ("memo", {"action": "PROCEED"}), ("memo", None), ("memo", " "), ("confidence", "high"),
+])
+def test_memo_does_not_allow_unchecked_structured_fields(tmp_path, field, value):
+    p = trial()
+    p.pop("follow_up")
+    submitted = {**check_decision(p)["decision_memo"], field: value}
+    with pytest.raises(ValueError):
+        check_decision(p, decision=submitted)
+    path = tmp_path / "answer.json"
+    path.write_text(json.dumps(submitted))
+    assert run(p, "--decision", str(path)).exit_code == 2
+
+
+@pytest.mark.parametrize("field,value,reason", [
+    ("decision", "PROCEED", "decision_mismatch"),
+    ("basis_source_ids", ["B"], "basis_mismatch"),
+])
+def test_memo_cannot_mask_incorrect_checked_fields(tmp_path, field, value, reason):
+    p = trial()
+    submitted = {"decision": "HOLD", "basis_source_ids": ["PAIR-AB"], "memo": "HOLD", field: value}
+    path = tmp_path / "answer.json"
+    path.write_text(json.dumps(submitted))
+    result = run(p, "--decision", str(path))
+    assert result.exit_code == 1
+    receipt = json.loads(result.stdout)
+    assert receipt["decision_check"]["reasons"] == [reason]
+    assert receipt["decision_memo"]["follow_up"]["action"] == p["follow_up"]["hold"]
