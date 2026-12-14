@@ -1107,6 +1107,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#1110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.11.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1100" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1279,9 +1290,11 @@
 
 <h1 id="changelog">Changelog</h1>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="1110">1.11.0</h2>
 <ul>
 <li>Accept the optional text of a legacy <code>decision_memo</code> in <code>decision-check --decision</code> for observation and BLS inputs. Keep it as an unverified draft. Only the code and exact source basis determine the check. Additional fields that older versions silently ignored now return exit 2.</li>
 <li>An optional <code>follow_up</code> plan on observation packets adds the review owner, selected action and condition for reconsideration to the computed memo.</li>
+<li>Route ambiguous source replacements to review. Reject repeated JSON keys and section names that collide after trimming in CLI and MCP artifact checks.</li>
 </ul>
 <h2 id="1100">1.10.0</h2>
 <ul>
