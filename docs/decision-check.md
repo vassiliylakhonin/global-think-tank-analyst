@@ -71,3 +71,36 @@ gtta decision-check packet.json --memo draft-explanation.json
 ```
 
 For a prose draft, give the model the computed `decision`, `basis_source_ids`, `comparison` and `review_reasons`. Request a JSON object with a single `memo` string. `--memo` stores that string as `model_explanation` with `review_required` set, while `decision_memo` carries the calculated explanation. For a complete existing answer, `--decision` checks `decision` and the exact set of `basis_source_ids`. Its scope is the declared fields. A disagreement returns exit code 1 and a JSON receipt. Malformed inputs return 2. Pass `-` in place of `packet.json` to read standard input.
+
+## Hand a decision to a reviewer
+
+Illustrative source packet for a fictional equipment shipment from China.
+Run `gtta decision-check examples/decisions/warehouse-trial.json`. The analyst's
+record `PAIR-AB` counts one offer covering Almaty warehouse 17 with known
+extras. A second offer ends at warehouse 22 and omits the extra charges.
+The declared minimum is two comparable quotes. HOLD means withhold selection.
+The procurement lead requests a correction. A second qualifying offer changes
+the result to PROCEED for human selection only. No booking is authorized.
+
+The optional `follow_up` object on an observation packet requires nonblank
+`owner`, `hold`, `proceed` and `review` strings. The owner supplies these
+actions and must check their suitability. The receipt selects one action
+by the computed code and derives `change_if` from the same inclusive
+minimum, unit and period. REVIEW lists the blocking reasons to resolve
+before recalculating. Omitting the object preserves the old receipt.
+The caller is responsible for extracting and verifying the count. Prices,
+route scope, signatures and the meaning of prose remain outside this check.
+
+Submit only `decision` and `basis_source_ids` through `--decision`. Unexpected
+fields now return exit 2, including unverified action text that older versions
+silently ignored. Use `--memo` separately for an unverified draft.
+
+### Regression replay
+
+Run `python -m pytest -q tests/test_decision_follow_up.py`. The controls
+separate the decision code, source set, chosen action, owner and reversal
+condition. They check a missing value, an incompatible period, equality,
+both sides of the threshold and a conflicting proposed action.
+An action and its wording earn no separate scores. The legacy receipt and
+the new receipt compute the same decisions on the common inputs. This
+exercise tests software behavior only. It measures no model or analyst lift.

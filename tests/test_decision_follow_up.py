@@ -59,3 +59,28 @@ def test_owner_cannot_be_blank():
     p = trial()
     p["follow_up"]["owner"] = " "
     assert run(p).exit_code == 2
+
+
+@pytest.mark.parametrize("value,code", [(1, "HOLD"), (2, "PROCEED"), (3, "PROCEED"), (None, "REVIEW")])
+def test_actions_never_change_the_existing_calculation(value, code):
+    p = trial()
+    p["observations"][0]["value"] = value
+    current = json.loads(run(p).stdout)
+    p.pop("follow_up")
+    legacy = json.loads(run(p).stdout)
+    assert legacy["decision"] == code
+    current["decision_memo"].pop("follow_up")
+    assert current == legacy
+
+
+def test_mass_trigger_uses_the_normalized_threshold_and_draft_is_separate(tmp_path):
+    p = trial()
+    p["measure"] = "mass"
+    p["observations"][0].update(unit="kg", value="1999.99")
+    p["minimum"].update(unit="t", value=2)
+    draft = tmp_path / "draft.json"
+    draft.write_text(json.dumps({"memo": "PROCEED immediately"}))
+    report = json.loads(run(p, "--memo", str(draft)).stdout)
+    assert report["model_explanation"]["review_required"]
+    assert report["decision_memo"]["follow_up"]["change_if"] == "observed >= 2000 kg (equipment-trial)"
+    assert report["decision"] == "HOLD"

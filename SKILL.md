@@ -81,6 +81,12 @@ exercise. Fictional inputs do not require live verification. For effective
 dates, compare the date of the action to the date the rule takes effect. A
 notice issued before the action can still take effect afterward.
 
+**Decision handoff.** For a go/no-go question, state the next action, the
+review owner (or that nobody has been assigned), the specific source basis
+and the observation that would change the decision. Distinguish a missed
+threshold from a comparison that cannot be made. Respect the requested
+output schema and use only fields it allows.
+
 ## Profile assumptions
 
 When no calibration is provided, the skill assumes:
