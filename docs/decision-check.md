@@ -70,7 +70,26 @@ gtta decision-check packet.json --decision model-decision.json
 gtta decision-check packet.json --memo draft-explanation.json
 ```
 
-For a prose draft, give the model the computed `decision`, `basis_source_ids`, `comparison` and `review_reasons`. Request a JSON object with a single `memo` string. `--memo` stores that string as `model_explanation` with `review_required` set, while `decision_memo` carries the calculated explanation. For a complete existing answer, `--decision` checks `decision` and the exact set of `basis_source_ids`. Its scope is the declared fields. A disagreement returns exit code 1 and a JSON receipt. Malformed inputs return 2. Pass `-` in place of `packet.json` to read standard input.
+Use `--decision` for an existing answer. It requires a decision code and the
+exact set of source IDs. It also accepts the nonblank `memo` string from a
+legacy `decision_memo` object, including receipts from the BLS archive path.
+
+```json
+{"decision": "HOLD", "basis_source_ids": ["PAIR-AB"], "memo": "Request a corrected quote."}
+```
+
+The checker compares only `decision` and `basis_source_ids`. Submitted prose
+appears separately in `model_explanation` with `review_required: true`,
+even if the text contradicts the code. The calculated `decision_memo` and
+any follow-up action always come from the input packet and the calculation.
+A passing check says nothing about the accuracy of submitted prose.
+
+For a draft alone, pass an object containing just `memo` via `--memo`.
+Choose one of the two options per invocation. A code or basis mismatch
+returns exit 1 and a JSON receipt. Malformed inputs and additional fields
+such as `action`, `owner`, or `follow_up` in the submitted answer return
+exit 2. When rechecking a receipt with a follow-up plan, submit only the
+code, source IDs and optional memo. Use `-` for the input packet on stdin.
 
 ## Hand a decision to a reviewer
 
@@ -90,10 +109,6 @@ minimum, unit and period. REVIEW lists the blocking reasons to resolve
 before recalculating. Omitting the object preserves the old receipt.
 The caller is responsible for extracting and verifying the count. Prices,
 route scope, signatures and the meaning of prose remain outside this check.
-
-Submit only `decision` and `basis_source_ids` through `--decision`. Unexpected
-fields now return exit 2, including unverified action text that older versions
-silently ignored. Use `--memo` separately for an unverified draft.
 
 ### Regression replay
 

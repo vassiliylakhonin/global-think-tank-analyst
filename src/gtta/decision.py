@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from .applicability import (
     SUPERSESSION_CONFLICTS,
@@ -29,6 +29,15 @@ class FollowUp(BaseModel):
 class SubmittedDecision(SourceDecision):
     # A successful check must never silently discard an unverified action.
     model_config = ConfigDict(extra="forbid")
+
+    memo: Label | None = None
+
+    @field_validator("memo")
+    @classmethod
+    def require_text_if_present(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("omit memo or supply nonblank text")
+        return value
 
 
 class DecisionInput(BaseModel):
@@ -155,6 +164,7 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
         "source_applicability": applicability,
     }
     report["decision_memo"] = _render_decision_memo(report, packet.follow_up)
+    draft = None
     if decision is not None:
         answer = (
             SubmittedDecision.model_validate_json(decision)
@@ -162,7 +172,14 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
             else SubmittedDecision.model_validate(decision)
         )
         report["decision_check"] = _check_submitted(answer, computed)
-    if memo is not None:
-        explanation = MemoExplanation.model_validate_json(memo) if isinstance(memo, str) else MemoExplanation.model_validate(memo)
-        report["model_explanation"] = {"text": explanation.memo, "review_required": True}
+        # Legacy receipts include prose. Keep it outside the computed memo
+        # and the code/basis check, just like a separately submitted draft.
+        draft = answer.memo
+    elif memo is not None:
+        explanation = (
+            MemoExplanation.model_validate_json(memo) if isinstance(memo, str) else MemoExplanation.model_validate(memo)
+        )
+        draft = explanation.memo
+    if draft is not None:
+        report["model_explanation"] = {"text": draft, "review_required": True}
     return report

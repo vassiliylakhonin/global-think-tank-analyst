@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Accept the optional text of a legacy `decision_memo` in `decision-check --decision` for observation and BLS inputs. Keep it as an unverified draft. Only the code and exact source basis determine the check. Additional fields that older versions silently ignored now return exit 2.
+- An optional `follow_up` plan on observation packets adds the review owner, selected action and condition for reconsideration to the computed memo.
+
 ## 1.10.0
 
 - Add opt-in validation of count shares in v2 memo claims. The checker compares unit, population and reporting period, and reconciles the declared percentage with its numerator and denominator. The rendered ledger preserves this context. Existing v1 and v2 claims without a share are unchanged. This does not validate source facts or interpret free-text figures.
