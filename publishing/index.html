@@ -1187,14 +1187,14 @@ pending-publisher form under the account's Publishing settings.</p>
 different repository, workflow filename, or environment.</p>
 <h2 id="release-flow">Release flow</h2>
 <ol>
-<li>Keep <code>pyproject.toml</code> and <code>gtta.__version__</code> aligned.</li>
+<li>Keep <code>pyproject.toml</code> and <code>gtta.__version__</code> aligned. Check the GitHub tag and the PyPI version independently.</li>
 <li>Run tests, repository checks, distribution metadata checks, and the
    installed-wheel smoke test.</li>
 <li>Create an annotated version tag and a GitHub release.</li>
 <li>Let the release event start <code>publish-pypi.yml</code>, or manually dispatch the
-   workflow for an existing tag:</li>
+   workflow for an explicit existing tag whose distributions are not already on PyPI:</li>
 </ol>
-<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>publish-pypi.yml<span class="w"> </span>-f<span class="w"> </span><span class="nv">tag</span><span class="o">=</span>v1.8.0
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>publish-pypi.yml<span class="w"> </span>-f<span class="w"> </span><span class="nv">tag</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RELEASE_TAG</span><span class="s2">"</span>
 </code></pre></div>
 <ol>
 <li>Verify the workflow attestation and the release through the PyPI JSON API
@@ -1206,6 +1206,12 @@ prerelease stops after the verified build; publishing that prerelease to PyPI
 requires an explicit manual dispatch. Stable GitHub releases publish
 automatically. Published PyPI files and versions are immutable; never rebuild
 an already published version.</p>
+<p>If the verified build succeeds but PyPI reports <code>invalid-publisher</code>, the
+built wheel is not the blocker. A project owner should compare the configured
+publisher against the identity above and <a href="https://docs.pypi.org/trusted-publishers/troubleshooting/#token-minting">PyPI's troubleshooting
+guide</a>
+before retrying. A GitHub release asset is not a PyPI release; confirm the
+specific version on PyPI before announcing it there.</p>
 <p>The build job intentionally installs only the test and MCP extras. Importing
 <code>gtta.agent</code> is part of that minimal offline gate; the experimental LangChain
 and LangGraph stack is loaded only when an <code>AnalystAgent</code> is constructed.</p>
