@@ -6,9 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to build and publish"
+        description: "Explicit existing release tag to build and publish"
         required: true
-        default: "v1.8.0"
         type: string
 
 permissions:

@@ -119,7 +119,11 @@ The skill guides reasoning. The toolkit checks artifacts. Human reviewers own co
 Requires **Python 3.10+**. This README describes the current GitHub checkout, not every command in the published wheel.
 
 - Check [PyPI](https://pypi.org/project/global-think-tank-analyst/) for published versions. Install the latest stable toolkit with `python -m pip install 'global-think-tank-analyst[mcp,verification]'`.
-- The [1.8.0 release](https://pypi.org/project/global-think-tank-analyst/1.8.0/) predates the decision commands. Count-share checks require 1.10.0 or later. The optional [decision follow-up plan](docs/decision-check.md) requires 1.11.0 or later. In 1.11.0, `decision-check --decision` accepts only `decision`, `basis_source_ids` and optional unverified `memo` text.
+- The [1.8.0 release](https://pypi.org/project/global-think-tank-analyst/1.8.0/) predates the decision commands. Count-share checks require 1.10.0 or later. The optional [decision follow-up plan](docs/decision-check.md) requires 1.11.0 or later. In 1.11.0, `decision-check --decision` accepts only `decision`, `basis_source_ids` and optional unverified `memo` text. If PyPI does not yet list 1.11.0, install the wheel attached to the [GitHub v1.11.0 release](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.11.0) in your virtual environment:
+
+```bash
+python -m pip install 'global-think-tank-analyst[mcp,verification] @ https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/download/v1.11.0/global_think_tank_analyst-1.11.0-py3-none-any.whl'
+```
 
 Clone the repository and install the toolkit in an isolated environment:
 
