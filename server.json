@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vassiliylakhonin/global-think-tank-analyst",
+  "title": "Global Think Tank Analyst",
+  "description": "Local MCP toolkit for strategic-risk memos, contract checks and review bundles.",
+  "repository": {
+    "url": "https://github.com/vassiliylakhonin/global-think-tank-analyst",
+    "source": "github"
+  },
+  "version": "1.11.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "global-think-tank-analyst",
+      "version": "1.11.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp>=2.0,<3",
+          "isRequired": true
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}

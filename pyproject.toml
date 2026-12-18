@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "global-think-tank-analyst"
-version = "1.11.0"
+version = "1.11.1"
 description = "Experimental strategic-risk reasoning framework for AI agents with versioned memo contracts, CLI, and MCP."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,6 +22,7 @@ dependencies = [
 
 [project.scripts]
 gtta = "gtta.cli:app"
+global-think-tank-analyst = "gtta.cli:app"
 
 [project.optional-dependencies]
 docs = ["mkdocs==1.6.1", "mkdocs-material==9.8.2"]

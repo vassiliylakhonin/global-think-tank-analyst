@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.vassiliylakhonin/global-think-tank-analyst -->
+
 # Global Think Tank Analyst
 
 **Draft decision memos for policy and geopolitical risk. Make the evidence, alternatives, and uncertainty easy to review.**
