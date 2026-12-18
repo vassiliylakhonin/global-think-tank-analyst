@@ -2,7 +2,7 @@
 
 **Draft decision memos for policy and geopolitical risk. Make the evidence, alternatives, and uncertainty easy to review.**
 
-[**Try the skill**](#start-with-the-skill) · [**Read a source-backed memo**](examples/live-source-backed-memo.md) · [**Run a reproducible example**](examples/cookbooks/checked-capacity/README.md)
+[**Try the skill**](#start-with-the-skill) · [**Read a source-backed memo**](examples/live-source-backed-memo.md) · [**Run a reproducible example**](examples/cookbooks/checked-capacity/README.md) · [**Install the Python toolkit**](#use-the-toolkit)
 
 Give the agent a decision, an audience, and a time horizon. The skill asks it to compare options, separate evidence from assumptions, and say what would change its recommendation. The Python CLI and MCP toolkit help check the resulting memo; they do not verify its factual claims.
 
@@ -118,12 +118,14 @@ The skill guides reasoning. The toolkit checks artifacts. Human reviewers own co
 
 Requires **Python 3.10+**. This README describes the current GitHub checkout, not every command in the published wheel.
 
-- Check [PyPI](https://pypi.org/project/global-think-tank-analyst/) for published versions. Install the latest stable toolkit with `python -m pip install 'global-think-tank-analyst[mcp,verification]'`.
-- The [1.8.0 release](https://pypi.org/project/global-think-tank-analyst/1.8.0/) predates the decision commands. Count-share checks require 1.10.0 or later. The optional [decision follow-up plan](docs/decision-check.md) requires 1.11.0 or later. In 1.11.0, `decision-check --decision` accepts only `decision`, `basis_source_ids` and optional unverified `memo` text. If PyPI does not yet list 1.11.0, install the wheel attached to the [GitHub v1.11.0 release](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.11.0) in your virtual environment:
+Install the published toolkit from [PyPI](https://pypi.org/project/global-think-tank-analyst/):
 
 ```bash
-python -m pip install 'global-think-tank-analyst[mcp,verification] @ https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/download/v1.11.0/global_think_tank_analyst-1.11.0-py3-none-any.whl'
+python -m pip install 'global-think-tank-analyst[mcp,verification]'
+gtta new --mode B --topic "Market-entry regulatory exposure"
 ```
+
+The command prints a starting contract; it does not complete the analysis. The [published 1.11.0 release](https://pypi.org/project/global-think-tank-analyst/1.11.0/) includes the optional [decision follow-up plan](docs/decision-check.md); `decision-check --decision` accepts only `decision`, `basis_source_ids`, and optional unverified `memo` text. Count-share checks require at least 1.10.0. See the [GitHub release](https://github.com/vassiliylakhonin/global-think-tank-analyst/releases/tag/v1.11.0) for release notes and the wheel.
 
 Clone the repository and install the toolkit in an isolated environment:
 
