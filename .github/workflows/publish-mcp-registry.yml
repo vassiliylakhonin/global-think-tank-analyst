@@ -1,0 +1,137 @@
+name: Publish package to Official MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version already published to PyPI
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Verify public package and stdio install
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+      - run: python -m pip install 'mcp>=2.0,<3'
+      - name: Test the exact published version over stdio
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          timeout 90s python - <<'PY'
+          import asyncio, json, os, pathlib, re, urllib.request
+          from mcp import ClientSession, StdioServerParameters
+          from mcp.client.stdio import stdio_client
+
+          manifest = json.loads(pathlib.Path("server.json").read_text())
+          pkg, = manifest["packages"]
+          assert pkg["registryType"] == "pypi" and pkg["transport"]["type"] == "stdio"
+          assert not manifest.get("remotes")
+          assert pkg["version"] == manifest["version"] == os.environ["VERSION"]
+          assert re.fullmatch(r"[a-z0-9-]+", pkg["identifier"])
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pkg["version"])
+          url = f'https://pypi.org/pypi/{pkg["identifier"]}/{pkg["version"]}/json'
+          with urllib.request.urlopen(url, timeout=20) as response:
+              release = json.load(response)
+          assert release["info"]["version"] == pkg["version"]
+          assert any(x["packagetype"] == "bdist_wheel" and not x["yanked"] for x in release["urls"])
+          assert f'mcp-name: {manifest["name"]}' in release["info"]["description"]
+
+          args = ["--python", "3.11"]
+          for item in pkg.get("runtimeArguments", []):
+              assert item["type"] == "named" and item["name"] == "--with"
+              args += [item["name"], item["value"]]
+          args += [f'{pkg["identifier"]}@{pkg["version"]}']
+          for item in pkg.get("packageArguments", []):
+              assert item["type"] == "positional"
+              args.append(item["value"])
+
+          async def smoke():
+              async with stdio_client(StdioServerParameters(command="uvx", args=args)) as (read, write):
+                  async with ClientSession(read, write) as session:
+                      await session.initialize()
+                      tools = await session.list_tools()
+                      assert tools.tools
+                      print("Verified tools:", ", ".join(tool.name for tool in tools.tools))
+
+          asyncio.run(smoke())
+          PY
+
+  publish:
+    name: Publish verified Registry metadata
+    if: github.ref == 'refs/heads/main'
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned publisher
+        env:
+          PUBLISHER_VERSION: v1.8.1
+          PUBLISHER_SHA256: a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --silent --show-error --location --max-time 60 \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" \
+            -o "$archive"
+          echo "${PUBLISHER_SHA256}  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Publish to the official registry
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish server.json
+      - name: Verify public listing
+        run: |
+          python - <<'PY'
+          import json, pathlib, time, urllib.parse, urllib.request
+          from urllib.error import HTTPError
+
+          manifest = json.loads(pathlib.Path("server.json").read_text())
+          name = urllib.parse.quote(manifest["name"], safe="")
+          url = f"https://registry.modelcontextprotocol.io/v0.1/servers/{name}/versions/latest"
+          for attempt in range(12):
+              try:
+                  with urllib.request.urlopen(url, timeout=10) as response:
+                      result = json.load(response)["server"]
+              except HTTPError as error:
+                  if error.code != 404:
+                      raise
+              else:
+                  if result.get("version") == manifest["version"]:
+                      assert result["name"] == manifest["name"]
+                      actual, = result["packages"]
+                      expected, = manifest["packages"]
+                      assert all(actual[k] == expected[k] for k in ("identifier", "version", "registryType", "transport"))
+                      print("Verified public listing:", url)
+                      break
+              time.sleep(5)
+          else:
+              raise SystemExit("The public listing did not converge")
+          PY
