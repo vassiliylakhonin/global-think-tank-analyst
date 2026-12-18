@@ -21,7 +21,8 @@ def test_landing_routes_to_site_docs_or_to_the_repository(tmp_path):
     landing = (tmp_path / "docs/index.md").read_text(encoding="utf-8")
     assert "(analysis-contract.md)" in landing
     assert "(#start-with-the-skill)" in landing
-    assert "(https://pypi.org/project/global-think-tank-analyst/1.8.0/)" in landing
+    assert "(https://pypi.org/project/global-think-tank-analyst/)" in landing
+    assert "(https://pypi.org/project/global-think-tank-analyst/1.11.0/)" in landing
     assert f"({build.REPO}/blob/main/examples/live-source-backed-memo.md)" in landing
     assert f"({build.REPO}/blob/main/examples/cookbooks/checked-capacity/README.md)" in landing
     assert f"({build.REPO}/tree/main/docs/integrations)" in landing
