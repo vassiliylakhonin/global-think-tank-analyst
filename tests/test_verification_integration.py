@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from importlib.metadata import requires
@@ -108,3 +109,26 @@ def test_supported_agenda_builds_the_complete_review_bundle(tmp_path: Path):
         "# GTTA Memo Repair Status: Complete"
     )
     assert check_review_bundle(result.output_dir).passed is True
+
+
+def test_cli_verify_refuses_missing_cataloged_source_file(tmp_path: Path):
+    """A citation in a catalog is not evidence if the local document is absent."""
+    pytest.importorskip("agenda_intelligence")
+    from typer.testing import CliRunner
+
+    from gtta.cli import app
+
+    work = tmp_path / "memo"
+    shutil.copytree(COOKBOOK, work)
+    catalog = load_source_catalog((work / "memo.sources.json").read_text(encoding="utf-8"))
+    source = next(record for record in catalog.sources if record.source_id == "shipping-record")
+    (work / source.path).unlink()
+    output = tmp_path / "verification.json"
+
+    result = CliRunner().invoke(
+        app, ["verify", str(work / "memo.json"), "--strict", "--format", "json", "--out", str(output)]
+    )
+
+    assert result.exit_code == 2, result.output
+    assert "Cannot load source 'shipping-record'" in result.output
+    assert not output.exists()
