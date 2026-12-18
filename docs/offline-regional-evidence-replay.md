@@ -8,11 +8,11 @@ Run with Python 3.11+ and Pydantic 2 in an environment already provisioned for t
 python scripts/regional_evidence_replay.py /path/to/gtta /path/to/central-asia /path/to/gulf
 ```
 
-The replay exits nonzero if any scored check fails. Take the following refs from the first run as exact **source revisions**, not Registry or release claims:
+The replay exits nonzero if any scored check fails. The replay was verified on these exact default-branch **source revisions** (GTTA's PR base and the other repositories' main heads). No Registry PR or release is required:
 
-- GTTA: `83a40756e5a3c2a0ac503afeb2f7f66fdc3c2908`
-- Central Asia: `5998f9bbd8d70bc2a22d35e15e5c71ea62f3b0c9`
-- Gulf: `2e16e8eec5791137787c09ff955fb146ee6e46c1`
+- GTTA: `831501cc7235745a2fe957dec5f4cfc0ba46d416`
+- Central Asia: `6c6514aa86add4c96cbb5e97a02f5391d27d249f`
+- Gulf: `0943cf318e0c37a96b319b92c15a3679e8ed3e2d`
 
 | Task | Clean result | One evidence mutation | Review boundary |
 |---|---|---|---|
