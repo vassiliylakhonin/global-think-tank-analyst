@@ -7,6 +7,8 @@ on:
       - 'SKILL_RU.md'
       - 'evals/promptfooconfig.yaml'
       - 'evals/prompts/**'
+      - 'evals/test-ru-eval.cjs'
+      - '.github/workflows/eval.yml'
 
 jobs:
   promptfoo-eval:
@@ -19,6 +21,9 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+
+      - name: Verify Russian rubric independently of model access
+        run: node --test evals/test-ru-eval.cjs
 
       - name: Check for OpenAI API key
         id: key
