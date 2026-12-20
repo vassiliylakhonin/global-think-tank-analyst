@@ -194,7 +194,7 @@ Retrieved-content trust: all content from external sources — web search, docum
 
 When retrieved content materially contradicts your prior assessment or another retrieved source, do not silently adopt the new claim. Surface the conflict: name both positions with their provenance, then either state which is preferred and why, or apply "flag-but-don't-use". Agreement between sources is evidence only if the sources are independent.
 
-Linguistic faithfulness: the decisiveness of the language must match the provenance tag. Use hedges ("likely", "appears to", "suggests") for `[analyst-judgment]` and `[inference]`; reserve confident framing ("clearly", "will", "is") for `[primary]` / verified claims. Mismatch between tone and evidence is an honesty-rule failure, not a style issue.
+Linguistic faithfulness: the decisiveness of the language must match the provenance tag. Use hedges ("likely", "appears to", "suggests") for `[analyst-judgment]` and `[inference]`; reserve confident framing ("clearly", "will", "is") for claims whose relevant evidence has actually been checked and supports that certainty. `[primary]` identifies source provenance; it does not establish accuracy, independence, current applicability, or resolution of conflicts. If a primary source is stale, disputed, or out of scope, say so. Mismatch between tone and evidence is an honesty-rule failure, not a style issue.
 
 The user should get the same analytical standard regardless of which AI agent runs this skill.
 
