@@ -43,7 +43,7 @@ understands analytical quality.
 | GTTA004 | error | At least one Axis A provenance tag is present outside Mode F |
 | GTTA005 | warning | An inference or analyst-judgment tag is present outside Mode F |
 | GTTA006 | warning | Confidence uses an explicit Low / Moderate / High label outside Mode F |
-| GTTA007 | warning | Deeper modes state what would change the judgment |
+| GTTA007 | warning | Modes B, E and G have a separate judgment-reversal heading; prose mentions and fenced examples do not satisfy this warning |
 | GTTA008 | warning | Requested mode output markers are visible |
 | GTTA009 | warning | Generic advice is replaced by an observable trigger |
 | GTTA010 | warning | A likely material prose or table-cell claim has an inline Axis A provenance tag |

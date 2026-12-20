@@ -629,7 +629,7 @@ If confidence is high, make the basis explicit.
 
 ### What Would Change This Judgment
 
-End deeper memos and decision briefing packs with 3-5 concrete evidence updates that would materially change the assessment, recommended posture, or timing.
+For Mode B Markdown memos, keep this exact heading as a standalone section, even in a short memo. Do not move its content under Indicators to Watch. Name at least one observable update and explain how it would change the decision. Use 3–5 distinct updates in deeper memos or briefing packs when the case warrants them; do not invent extra triggers. If the caller specifies a structured schema, use its allowed fields instead of adding a Markdown heading.
 
 ## Composition with vertical specialist skills
 

@@ -351,6 +351,33 @@ def _find_untagged_claims(text: str) -> tuple[list[Finding], bool]:
     return findings, False
 
 
+_REVERSAL_HEADING = re.compile(
+    r"(?i)(?:what (?:would|could) change (?:this|the) judgment|что изменит суждение)"
+    r"(?:\s*/\s*что изменит суждение)?\s*:?"
+)
+
+
+def _has_reversal_heading(text: str) -> bool:
+    fence = None
+    for line in text.splitlines():
+        fence_marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence_marker:
+            marker, rest = fence_marker.groups()
+            if fence is None:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence) and not rest.strip():
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        heading = re.fullmatch(r" {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*", line)
+        if heading is None:
+            heading = re.fullmatch(r" {0,3}\*\*(.+?)\*\*\s*:?[ \t]*", line)
+        if heading and _REVERSAL_HEADING.fullmatch(heading.group(1).strip()):
+            return True
+    return False
+
+
 def check_contract(
     text: str,
     mode: Optional[str] = None,
@@ -426,10 +453,7 @@ def check_contract(
         )
 
     lower_text = text.lower()
-    if normalized_mode in {"B", "E", "G"} and not any(
-        phrase in lower_text
-        for phrase in ("what would change", "what could change", "change this judgment")
-    ):
+    if normalized_mode in {"B", "E", "G"} and not _has_reversal_heading(text):
         findings.append(
             Finding(
                 "GTTA007",
