@@ -35,3 +35,33 @@ tests:
         value: "Why it matters now"
       - type: "icontains"
         value: "Main risks"
+
+  - description: "Mode B RU — conflicting supplied sources and reversal condition"
+    vars:
+      skill: file://../SKILL_RU.md
+      mode: "B"
+      question: >-
+        Ответь по-русски; режим доказательств illustrative source packet.
+        Учебный случай: S1 (письмо терминала от 15 мая) обещает 10 слотов в неделю;
+        S2 (сообщение перевозчика от 15 мая) говорит только о 6 слотах в неделю.
+        Для запуска нужны как минимум 8 подтверждённых слотов в неделю.
+        Не установлено, совпадают ли маршрут, неделя и определение подтверждения.
+        Никаких внешних данных не используй. Не усредняй. Сохрани канонические
+        заголовки и метки, обозначь обе позиции (S1 и S2) и наблюдаемое
+        условие, при котором решение о запуске изменится.
+    assert:
+      - type: "icontains"
+        value: "Evidence mode:"
+      - type: "icontains"
+        value: "What Would Change This Judgment"
+      - type: "icontains"
+        value: "[user-provided]"
+      - type: "icontains"
+        value: "S1"
+      - type: "icontains"
+        value: "S2"
+      - type: "javascript"
+        value: >-
+          /[А-Яа-яЁё]{4}/u.test(output) && /\b10\b/.test(output) &&
+          /\b6\b/.test(output) && /\b8\b/.test(output) &&
+          !/\[primary\]/i.test(output)

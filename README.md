@@ -14,7 +14,7 @@ Give the agent a decision, an audience, and a time horizon. The skill asks it to
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-[Python / CLI](#use-the-toolkit) · [Worked examples](examples/README.md) · [Evaluation record](STATUS.md) · [Русский](SKILL_RU.md)
+[Python / CLI](#use-the-toolkit) · [Worked examples](examples/README.md) · [Evaluation record](STATUS.md) · [Быстрый старт по-русски](docs/quickstart-ru.md) · [SKILL_RU](SKILL_RU.md)
 
 ## See what the memo looks like
 
