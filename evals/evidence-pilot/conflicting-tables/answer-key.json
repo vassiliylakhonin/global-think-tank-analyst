@@ -1,0 +1,84 @@
+{
+  "NY-LOAD": {
+    "decision": "REVIEW",
+    "basis": [
+      [
+        "NY25",
+        "YTD-Dec-2024",
+        "I_L",
+        "4439613"
+      ],
+      [
+        "NY24",
+        "YTD-Dec-2024",
+        "I_L",
+        "4438854"
+      ]
+    ],
+    "condition": "Two published loaded-import figures straddle 4439000; no explicit precedence.",
+    "owner": "Port Authority of New York and New Jersey, Facts and Figures, 2025 and 2024 annual-performance tables",
+    "urls": [
+      "https://www.panynj.gov/port/en/our-port/facts-and-figures.html"
+    ]
+  },
+  "NY-RAIL": {
+    "decision": "PROCEED",
+    "basis": [
+      [
+        "NY25",
+        "YTD-Dec-2024",
+        "RL",
+        "639657"
+      ],
+      [
+        "NY24",
+        "YTD-Dec-2024",
+        "RL",
+        "639657"
+      ]
+    ],
+    "condition": "Both figures independently clear 635000; 759 TEU difference on other series irrelevant.",
+    "owner": "Port Authority of New York and New Jersey, Facts and Figures, 2025 and 2024 annual-performance tables",
+    "urls": [
+      "https://www.panynj.gov/port/en/our-port/facts-and-figures.html"
+    ]
+  },
+  "BEA-BEFORE": {
+    "decision": "HOLD",
+    "basis": [
+      [
+        "BEA-A",
+        "Real-GDP",
+        "Advance",
+        "3.4"
+      ]
+    ],
+    "condition": "08:20 precedes 08:30 second release, so 3.4 is the latest publicly available Q3 real estimate.",
+    "owner": "BEA Real GDP and Related Measures matrix, BEA 26–45",
+    "urls": [
+      "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026"
+    ]
+  },
+  "BEA-AFTER": {
+    "decision": "PROCEED",
+    "basis": [
+      [
+        "BEA-S",
+        "Real-GDP",
+        "Second",
+        "4.3"
+      ],
+      [
+        "BEA-S",
+        "Real-GDP",
+        "Advance",
+        "3.4"
+      ]
+    ],
+    "condition": "08:40 follows 08:30 publication; new real estimate 4.3 clears 4.0; prior vintage 3.4 is shown in comparator, not operative.",
+    "owner": "BEA Real GDP and Related Measures matrix, BEA 26–50",
+    "urls": [
+      "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+    ]
+  }
+}
