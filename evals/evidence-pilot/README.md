@@ -1,6 +1,6 @@
 # Public-source evidence pilot
 
-**Status: predefined evaluation instrument; no model measurements in this commit.**
+**Status: predefined instrument with a [recorded small batched pilot](runs/2026-12-21-batched-agent-pilot/README.md).**
 This does not replace the structural eval or make a GTTA usefulness claim.
 
 **Claim under test:** under a fixed source packet and identical generation setup,
@@ -49,3 +49,10 @@ rows without arm labels first if possible. Distinguish the task decision
 from draft confidence; a correctly cautious HOLD can still miss individual issues.
 Report the paired case results and null outcomes as-is; no significance or
 generalization from a three-case pilot. No release, schema, or production runtime changes.
+
+To replay the batched pilot labels and decisions without calling a model:
+
+```bash
+python3 evals/evidence-pilot/run.py score-batched \
+  evals/evidence-pilot/runs/2026-12-21-batched-agent-pilot/results.json
+```
