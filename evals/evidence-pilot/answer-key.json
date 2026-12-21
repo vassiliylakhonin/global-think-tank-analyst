@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "cases": {
+    "pola": {
+      "decision": "HOLD",
+      "claims": {
+        "P1": [
+          "contradicted",
+          "POLA",
+          "367,077 combines empty and loaded; loaded is 108,074.75."
+        ],
+        "P2": [
+          "supported",
+          "POLA",
+          "Use calendar-year row, not fiscal-year row."
+        ],
+        "P3": [
+          "contradicted",
+          "POLA",
+          "December total includes empty imports and empty exports."
+        ],
+        "P4": [
+          "supported",
+          "POLA",
+          "December row, loaded exports."
+        ]
+      }
+    },
+    "bts": {
+      "decision": "HOLD",
+      "claims": {
+        "B1": [
+          "supported",
+          "BTS",
+          "Calendar-year all-mode value and comparison."
+        ],
+        "B2": [
+          "contradicted",
+          "BTS",
+          "13.4% is pipeline; rail was 12.6%."
+        ],
+        "B3": [
+          "not_established",
+          "BTS",
+          "Bilateral aggregate cannot confirm one specific service or its demand growth."
+        ],
+        "B4": [
+          "supported",
+          "BTS",
+          "73.6% > 55.7% for freight value."
+        ]
+      }
+    },
+    "eur": {
+      "decision": "APPROVE",
+      "claims": {
+        "E1": [
+          "supported",
+          "EUR",
+          "2025 vs 2024, same tkm measure."
+        ],
+        "E2": [
+          "supported",
+          "EUR",
+          "Source ranks Germany first, reported 123.5 billion tkm."
+        ],
+        "E3": [
+          "supported",
+          "EUR",
+          "2025 tkm share, not tonnes."
+        ],
+        "E4": [
+          "supported",
+          "EUR",
+          "Threshold is stated as either, not both."
+        ]
+      }
+    }
+  }
+}
