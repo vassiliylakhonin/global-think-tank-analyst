@@ -54,6 +54,55 @@ def test_missing_observation_retains_its_source_and_accepts_review():
     assert result["decision_check"]["passed"]
 
 
+@pytest.mark.parametrize("case", ["dated", "undated", "missing", "competing", "partial"])
+def test_cli_preserves_observation_scope_and_review_context(case):
+    payload = packet()
+    register = payload["applicability"]
+    first, revision = register["sources"]
+    register["sources"].append({**first, "source_id": "LIMIT"})
+    payload["minimum"]["source_id"] = "LIMIT"
+    if case == "undated":
+        del first["effective_on"]
+    elif case == "missing":
+        payload["observations"][0]["value"] = None
+    elif case in ("competing", "partial"):
+        revision.pop("supersedes")
+        revision["effective_on"] = "2037-04-02"
+        if case == "partial":
+            payload["observations"][0]["value"] = None
+
+    run = CliRunner().invoke(app, ["decision-check", "-"], input=json.dumps(payload))
+    assert run.exit_code == 0, run.output
+    report = json.loads(run.stdout)
+    memo = report["decision_memo"]["memo"]
+    assert "ALPHA" in memo and "2037-04-02" in memo
+    assert report["source_applicability"]["action_on"] == "2037-04-02"
+    if case == "dated":
+        assert report["decision"] == "HOLD"
+        assert report["basis_source_ids"] == ["A", "LIMIT"]
+        assert "A (effective 2037-04-01)" in memo and "LIMIT (effective 2037-04-01)" in memo
+        assert "4 points" in memo and "month" in memo and "2037-04-03" not in memo
+        return
+
+    assert report["decision"] == "REVIEW"
+    assert report["comparison"] is None
+    assert "meets the minimum" not in memo and "falls below" not in memo
+    if case in ("competing", "partial"):
+        assert report["basis_source_ids"] == []
+        assert "A (effective 2037-04-01)" in memo and "B (effective 2037-04-02)" in memo
+        assert "6 points" in memo and "month" in memo
+        assert ("4 points" if case == "competing" else "missing value (points)") in memo
+        assert [(row["source_id"], row["value"]) for row in report["review_observations"]] == [
+            ("A", "4" if case == "competing" else None), ("B", "6"),
+        ]
+    elif case == "undated":
+        assert "A (effective date missing)" in memo
+        assert report["source_applicability"]["sources"][0]["effective_on"] is None
+    else:
+        assert "observed missing value" in memo and "A (effective 2037-04-01)" in memo
+        assert "0 points" not in memo and "6 points" not in memo
+
+
 @pytest.mark.parametrize("change,expected", [
     ("uncertain register", "unresolved_source_metadata"),
     ("no eligible observation", "no_applicable_observation"),
@@ -93,6 +142,32 @@ def test_valid_distinct_minimum_source_is_part_of_the_exact_basis():
     assert result["decision_check"]["passed"]
 
 
+def test_cli_keeps_competing_observations_when_another_source_is_undated():
+    payload = packet()
+    sources = payload["applicability"]["sources"]
+    sources[1] = {**sources[0], "source_id": "B"}
+    sources.append({**sources[0], "source_id": "C", "effective_on": None})
+    payload["observations"].append({**payload["observations"][0], "source_id": "C", "value": 99})
+    run = CliRunner().invoke(app, ["decision-check", "-"], input=json.dumps(payload))
+    assert run.exit_code == 0, run.output
+    report = json.loads(run.stdout)
+    assert report["decision"] == "REVIEW" and report["basis_source_ids"] == []
+    assert report["comparison"] is None
+    assert report["review_reasons"] == ["unresolved_source_metadata", "multiple_applicable_observations"]
+    assert [row["source_id"] for row in report["review_observations"]] == ["A", "B"]
+    memo = report["decision_memo"]["memo"]
+    assert "C (effective date missing)" in memo and "99 points" not in memo
+
+
+def test_inapplicable_minimum_is_kept_in_audit_only():
+    payload = packet()
+    payload["minimum"]["source_id"] = "B"
+    report = check_decision(payload)
+    assert report["minimum_source_id"] == "B"
+    assert report["basis_source_ids"] == ["A"]
+    assert "2037-04-03" not in report["decision_memo"]["memo"]
+
+
 def test_unknown_measurement_source_is_malformed():
     payload = packet()
     payload["observations"][0]["source_id"] = "BOGUS"
@@ -116,7 +191,8 @@ def test_memo_only_response_cannot_override_the_result_or_basis():
     result = check_decision(payload, memo={"memo": inaccurate})
     assert result["decision_memo"] == {
         "decision": "HOLD", "basis_source_ids": ["A"],
-        "memo": "The observed value of 4 points falls below the minimum of 5 points for the declared period (month).",
+        "memo": "The observed value of 4 points falls below the minimum of 5 points for the declared period (month). "
+                "Action in ALPHA on 2037-04-02. Observation from A (effective 2037-04-01).",
     }
     assert result["model_explanation"] == {"text": inaccurate, "review_required": True}
     for field, value in (("decision", "PROCEED"), ("basis_source_ids", ["B"])):

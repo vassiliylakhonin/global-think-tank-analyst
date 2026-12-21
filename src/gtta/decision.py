@@ -75,15 +75,18 @@ class MemoExplanation(BaseModel):
 
 def _compute(packet: DecisionInput, applicability: dict) -> dict:
     result = {"decision": "REVIEW", "basis_source_ids": [], "comparison": None, "review_reasons": []}
-    if applicability["review_required"]:
-        return {**result, "review_reasons": applicability["review_reasons"]}
-
     available_ids = set(applicability["applicable_source_ids"])
     candidates = [observation for observation in packet.observations if observation.source_id in available_ids]
+    if len(candidates) > 1:
+        return {
+            **result,
+            "review_reasons": [*applicability["review_reasons"], "multiple_applicable_observations"],
+            "review_observations": [item.model_dump(mode="json") for item in candidates],
+        }
+    if applicability["review_required"]:
+        return {**result, "review_reasons": applicability["review_reasons"]}
     if not candidates:
         return {**result, "review_reasons": ["no_applicable_observation"]}
-    if len(candidates) > 1:
-        return {**result, "review_reasons": ["multiple_applicable_observations"]}
 
     observed = candidates[0]
     basis = [observed.source_id]
@@ -111,6 +114,33 @@ def _check_submitted(answer: SourceDecision, computed: dict) -> dict:
     }
 
 
+def _source_context(computed: dict) -> str:
+    register = computed["source_applicability"]
+    dates = {row["source_id"]: row["effective_on"] for row in register["sources"]}
+
+    def reference(source_id: str) -> str:
+        effective = dates[source_id]
+        return f"{source_id} (effective {effective})" if effective else f"{source_id} (effective date missing)"
+
+    jurisdiction = register["jurisdiction"] or "an unspecified jurisdiction"
+    action_on = register["action_on"] or "an unspecified date"
+    parts = [f"Action in {jurisdiction} on {action_on}."]
+    if register["unresolved_source_ids"]:
+        parts.append("Check source metadata for " + ", ".join(map(reference, register["unresolved_source_ids"])) + ".")
+    for item in computed.get("review_observations", []):
+        unit = item["unit"] or "unit missing"
+        period = item["period"] or "period missing"
+        value = f"{item['value']} {unit}" if item["value"] is not None else f"missing value ({unit})"
+        parts.append(f"Candidate from {reference(item['source_id'])} has {value} ({period}).")
+    basis = computed["basis_source_ids"]
+    if basis:
+        parts.append(f"Observation from {reference(basis[0])}.")
+        minimum = computed["minimum_source_id"]
+        if minimum in basis:
+            parts.append(f"Minimum from {reference(minimum)}.")
+    return " ".join(parts)
+
+
 def _render_decision_memo(computed: dict, plan: FollowUp | None = None) -> dict:
     comparison = computed["comparison"]
     if comparison is None:
@@ -133,6 +163,7 @@ def _render_decision_memo(computed: dict, plan: FollowUp | None = None) -> dict:
             f"The observed value of {observed} {unit} {relationship} the minimum of {minimum} {unit} "
             f"for the declared period ({comparison['period']})."
         )
+    summary += " " + _source_context(computed)
     code = computed["decision"]
     receipt = {"decision": code, "basis_source_ids": computed["basis_source_ids"], "memo": summary}
     if plan is not None:
@@ -161,6 +192,7 @@ def check_decision(payload: str | dict, *, decision: str | dict | None = None, m
     report = {
         "schema_version": "gtta.decision-check-result@1.0",
         **computed,
+        "minimum_source_id": packet.minimum.source_id,
         "source_applicability": applicability,
     }
     report["decision_memo"] = _render_decision_memo(report, packet.follow_up)

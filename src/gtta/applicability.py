@@ -146,6 +146,8 @@ def assess_source_applicability(payload: str | dict, *, decision: str | dict | N
     )
     assessments = {source.source_id: _assess_document(source, packet) for source in packet.sources}
     _apply_replacements(packet.sources, assessments)
+    for source in packet.sources:
+        assessments[source.source_id]["effective_on"] = source.effective_on.isoformat() if source.effective_on else None
     applicable = [source_id for source_id, row in assessments.items() if row["status"] == "applicable"]
     unresolved = [source_id for source_id, row in assessments.items() if row["status"] == "review"]
     reasons = []
@@ -162,6 +164,8 @@ def assess_source_applicability(payload: str | dict, *, decision: str | dict | N
 
     report = {
         "schema_version": "gtta.source-applicability-result@1.0",
+        "action_on": packet.action_on.isoformat() if packet.action_on else None,
+        "jurisdiction": packet.jurisdiction,
         "applicable_source_ids": applicable,
         "review_required": bool(reasons),
         "review_reasons": reasons,
