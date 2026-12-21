@@ -149,6 +149,24 @@ def self_test(dataset, key):
     return {"cases": len(validate(dataset, key)), "claims": sum(len(c["claims"]) for c in dataset["cases"]),
             "status": "scorer controls passed (not model results)"}
 
+def score_batched(pair, key):
+    """Replay saved JSON-normalized answers from one session per arm."""
+    if not isinstance(pair, dict) or set(pair) != {"plain", "gtta"}:
+        raise ValueError("expected plain and gtta arm outputs")
+    mapping, outputs = {}, []
+    for arm, rows in pair.items():
+        if not isinstance(rows, list) or len(rows) != len(key["cases"]) or any(not isinstance(r, dict) for r in rows):
+            raise ValueError("one response per case per arm required")
+        ids = [r.get("id") for r in rows]
+        if any(not isinstance(i, str) for i in ids) or set(ids) != key["cases"].keys():
+            raise ValueError("invalid case IDs in batched arm")
+        for row in rows:
+            case = row["id"]
+            sid = f"{arm}-{case}"
+            mapping[sid] = {"arm": arm, "case": case}
+            outputs.append({"id": sid, "answer": {"decision": row.get("decision"), "claims": row.get("claims")}})
+    return score(mapping, outputs, key)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -160,6 +178,8 @@ def main():
     sc = sub.add_parser("score")
     sc.add_argument("run", type=Path)
     sc.add_argument("outputs", type=Path)
+    batched = sub.add_parser("score-batched")
+    batched.add_argument("results", type=Path)
     args = parser.parse_args()
     dataset, key = load(HERE / "cases.json"), load(HERE / "answer-key.json")
     validate(dataset, key)
@@ -167,6 +187,9 @@ def main():
         print(json.dumps(self_test(dataset, key), indent=2))
     elif args.command == "prepare":
         prepare(dataset, key, args.skill.read_text(encoding="utf-8"), args.seed, args.destination)
+    elif args.command == "score-batched":
+        result = score_batched(load(args.results)["outputs_json_normalized"], key)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         manifest = load(args.run / "manifest.json")
         for path, field in ((HERE / "cases.json", "cases_sha256"), (HERE / "answer-key.json", "key_sha256"),
