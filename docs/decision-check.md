@@ -28,6 +28,15 @@ The example yields `HOLD` with `FIELD-A` as its exact basis. Use `scalar` for qu
 
 `PROCEED` means the selected observation meets the minimum, including equality. `HOLD` means it falls below it. `REVIEW` means the comparison has an input gap or ambiguity. Examples include unresolved applicability, zero or multiple applicable observations, a missing value, a mismatch of units or periods, or an inapplicable source for the minimum. When an applicable observation records a missing value, its ID remains the basis for `REVIEW`. A replacement conflict requires review even if only one competing notice has an extracted observation. The memo names the successor-to-predecessor links to reconcile instead of selecting one of them.
 
+The receipt keeps the operation date and jurisdiction in `source_applicability`
+and each source's effective date in its row. The field `minimum_source_id`
+identifies the declared threshold source, or is null for a caller-supplied
+minimum. An effective date says nothing about when a document was published.
+When several applicable observations remain,
+`review_observations` preserves their individual values, units, periods and
+source IDs. The memo lists them for reconciliation. None is selected as the
+basis of a comparison.
+
 The observation-packet result covers the supplied rule and caller-declared records. Source authenticity, extraction, and any additional conditions belong in the surrounding analysis workflow. [Source applicability](source-applicability.md) · [Exact mass comparison](quantity-check.md).
 
 ## Read a BLS release

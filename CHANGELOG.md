@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep jurisdiction, action date and effective dates in source applicability results. Decision memos identify the sources under review and retain competing observations separately from the selected basis.
+
 ## 1.11.0
 
 - Accept the optional text of a legacy `decision_memo` in `decision-check --decision` for observation and BLS inputs. Keep it as an unverified draft. Only the code and exact source basis determine the check. Additional fields that older versions silently ignored now return exit 2.
