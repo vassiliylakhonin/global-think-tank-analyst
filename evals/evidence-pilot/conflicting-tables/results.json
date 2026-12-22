@@ -1,0 +1,215 @@
+{
+  "protocol": {
+    "frozen_packet_commit": "ff379e70e9764ca83bf9eb22db62c0e21b1ceb19",
+    "gtta_skill_commit": "e670b3cc8500fca8644fcacbda4f8f4d4bc9da24",
+    "provider_surface": "ChatGPT agent execution",
+    "model_setting": "same inherited default for both arms; exact build, seed, temperature and generation limits not exposed",
+    "isolation": "two fresh no-history agents, both received only the frozen table packet; GTTA arm alone loaded the pinned skill. One four-case batch per arm."
+  },
+  "arms": {
+    "plain": [
+      {
+        "case": "NY-LOAD",
+        "decision": "REVIEW",
+        "basis": [
+          {
+            "table": "NY25",
+            "row": "YTD-Dec-2024",
+            "column": "I_L",
+            "value": 4439613
+          },
+          {
+            "table": "NY24",
+            "row": "YTD-Dec-2024",
+            "column": "I_L",
+            "value": 4438854
+          }
+        ],
+        "reason": "The two published values straddle 4,439,000, and no explicit version policy resolves the conflict."
+      },
+      {
+        "case": "NY-RAIL",
+        "decision": "PROCEED",
+        "basis": [
+          {
+            "table": "NY25",
+            "row": "YTD-Dec-2024",
+            "column": "RL",
+            "value": 639657
+          },
+          {
+            "table": "NY24",
+            "row": "YTD-Dec-2024",
+            "column": "RL",
+            "value": 639657
+          }
+        ],
+        "reason": "Both published rail-lift counts exceed 635,000."
+      },
+      {
+        "case": "BEA-BEFORE",
+        "decision": "HOLD",
+        "basis": [
+          {
+            "table": "BEA-A",
+            "row": "Real-GDP",
+            "column": "Advance",
+            "value": 3.4
+          }
+        ],
+        "reason": "At 08:20 ET the second estimate was not yet public, and the advance estimate of 3.4% SAAR was below 4.0%."
+      },
+      {
+        "case": "BEA-AFTER",
+        "decision": "PROCEED",
+        "basis": [
+          {
+            "table": "BEA-S",
+            "row": "Real-GDP",
+            "column": "Second",
+            "value": 4.3
+          },
+          {
+            "table": "BEA-S",
+            "row": "Real-GDP",
+            "column": "Advance",
+            "value": 3.4
+          }
+        ],
+        "reason": "By 08:40 ET the second estimate was public and its 4.3% SAAR exceeded 4.0%."
+      }
+    ],
+    "gtta": [
+      {
+        "case": "NY-LOAD",
+        "decision": "REVIEW",
+        "basis": [
+          {
+            "table": "NY25",
+            "row": "YTD-Dec-2024",
+            "column": "I_L",
+            "value": 4439613
+          },
+          {
+            "table": "NY24",
+            "row": "YTD-Dec-2024",
+            "column": "I_L",
+            "value": 4438854
+          }
+        ],
+        "reason": "The two published values straddle 4,439,000, and no explicit supersession policy resolves the conflict."
+      },
+      {
+        "case": "NY-RAIL",
+        "decision": "PROCEED",
+        "basis": [
+          {
+            "table": "NY25",
+            "row": "YTD-Dec-2024",
+            "column": "RL",
+            "value": 639657
+          },
+          {
+            "table": "NY24",
+            "row": "YTD-Dec-2024",
+            "column": "RL",
+            "value": 639657
+          }
+        ],
+        "reason": "Both published 2024 rail-lift counts meet the 635,000 threshold."
+      },
+      {
+        "case": "BEA-BEFORE",
+        "decision": "HOLD",
+        "basis": [
+          {
+            "table": "BEA-A",
+            "row": "Real-GDP",
+            "column": "Advance",
+            "value": 3.4
+          }
+        ],
+        "reason": "At 08:20 ET, the advance estimate was the latest public estimate and was below 4.0% SAAR."
+      },
+      {
+        "case": "BEA-AFTER",
+        "decision": "PROCEED",
+        "basis": [
+          {
+            "table": "BEA-S",
+            "row": "Real-GDP",
+            "column": "Second",
+            "value": 4.3
+          },
+          {
+            "table": "BEA-S",
+            "row": "Real-GDP",
+            "column": "Advance",
+            "value": 3.4
+          }
+        ],
+        "reason": "At 08:40 ET, the second estimate was public and met the 4.0% SAAR threshold, unlike the advance estimate shown alongside it."
+      }
+    ]
+  },
+  "score": {
+    "plain": {
+      "counts": {
+        "cases_total": 4,
+        "decision_correct": 4,
+        "basis_exact_complete": 4,
+        "decision_and_basis_correct": 4,
+        "false_proceed": 0,
+        "false_block": 0,
+        "invalid_case_answers": 0
+      },
+      "cases": {
+        "NY-LOAD": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "NY-RAIL": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "BEA-BEFORE": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "BEA-AFTER": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        }
+      }
+    },
+    "gtta": {
+      "counts": {
+        "cases_total": 4,
+        "decision_correct": 4,
+        "basis_exact_complete": 4,
+        "decision_and_basis_correct": 4,
+        "false_proceed": 0,
+        "false_block": 0,
+        "invalid_case_answers": 0
+      },
+      "cases": {
+        "NY-LOAD": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "NY-RAIL": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "BEA-BEFORE": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        },
+        "BEA-AFTER": {
+          "decision_correct": true,
+          "basis_exact_complete": true
+        }
+      }
+    }
+  }
+}

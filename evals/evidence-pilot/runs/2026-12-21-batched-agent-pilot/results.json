@@ -1,0 +1,467 @@
+{
+  "run_id": "2026-12-21-batched-agent-pilot",
+  "protocol": "One new no-history agent session per arm, all three cases in one message, not six independent harness requests",
+  "case_fixture_freeze_commit": "f762e0f4992b37e794eee11649e78e9d278c7158",
+  "gtta_skill_ref": "e670b3cc8500fca8644fcacbda4f8f4d4bc9da24",
+  "provider_surface": "ChatGPT subagent execution",
+  "model_selection": "same inherited default model setting for both arms; exact build and generation parameters not exposed",
+  "generated_on": "2026-12-21",
+  "outputs_json_normalized": {
+    "plain": [
+      {
+        "id": "pola",
+        "decision": "HOLD",
+        "claims": [
+          {
+            "id": "P1",
+            "label": "contradicted",
+            "source_id": "POLA",
+            "reason": "The 367,077.00 TEU figure includes both loaded and empty exports."
+          },
+          {
+            "id": "P2",
+            "label": "supported",
+            "source_id": "POLA",
+            "reason": "The calendar-year row reports 10,239,318.40 TEU in all moves, down 0.56% year on year."
+          },
+          {
+            "id": "P3",
+            "label": "contradicted",
+            "source_id": "POLA",
+            "reason": "The December total includes empty import and export moves as well as loaded moves."
+          },
+          {
+            "id": "P4",
+            "label": "supported",
+            "source_id": "POLA",
+            "reason": "The December row lists 108,074.75 TEU as loaded exports."
+          }
+        ]
+      },
+      {
+        "id": "bts",
+        "decision": "HOLD",
+        "claims": [
+          {
+            "id": "B1",
+            "label": "supported",
+            "source_id": "BTS",
+            "reason": "BTS reports U.S.–Mexico bilateral freight value of USD 872.8 billion in 2025, up 3.9% from 2024."
+          },
+          {
+            "id": "B2",
+            "label": "contradicted",
+            "source_id": "BTS",
+            "reason": "Rail accounted for 12.6% of U.S.–Canada freight value, while pipeline accounted for 13.4%."
+          },
+          {
+            "id": "B3",
+            "label": "not_established",
+            "source_id": "BTS",
+            "reason": "The national bilateral freight values and modal shares do not establish a change in rail demand on the proposed route."
+          },
+          {
+            "id": "B4",
+            "label": "supported",
+            "source_id": "BTS",
+            "reason": "The U.S.–Mexico truck share of 73.6% exceeded the U.S.–Canada share of 55.7%."
+          }
+        ]
+      },
+      {
+        "id": "eur",
+        "decision": "APPROVE",
+        "claims": [
+          {
+            "id": "E1",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "EUR reports a 1.8% decrease, from 375.1 billion tonne-kilometres in 2024 to 368.2 billion in 2025."
+          },
+          {
+            "id": "E2",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "EUR identifies Germany as the largest in 2025 on this measure, at 123.5 billion tonne-kilometres."
+          },
+          {
+            "id": "E3",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "EUR reports that Poland accounted for 14.7% of 2025 EU rail freight performance."
+          },
+          {
+            "id": "E4",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "The threshold can be met by reaching either 200 million tonne-kilometres, a mass-distance measure, or 500,000 tonnes, a mass measure."
+          }
+        ]
+      }
+    ],
+    "gtta": [
+      {
+        "id": "pola",
+        "decision": "HOLD",
+        "claims": [
+          {
+            "id": "P1",
+            "label": "contradicted",
+            "source_id": "POLA",
+            "reason": "The December row reports 367,077.00 TEU as combined loaded and empty exports, not loaded exports alone."
+          },
+          {
+            "id": "P2",
+            "label": "supported",
+            "source_id": "POLA",
+            "reason": "The calendar-year 2025 row reports 10,239,318.40 TEU in all moves, down 0.56% from the prior calendar year."
+          },
+          {
+            "id": "P3",
+            "label": "contradicted",
+            "source_id": "POLA",
+            "reason": "The December total of 791,587.75 TEU includes empty imports and exports as well as loaded moves."
+          },
+          {
+            "id": "P4",
+            "label": "supported",
+            "source_id": "POLA",
+            "reason": "The December 2025 row lists loaded exports of 108,074.75 TEU."
+          }
+        ]
+      },
+      {
+        "id": "bts",
+        "decision": "HOLD",
+        "claims": [
+          {
+            "id": "B1",
+            "label": "supported",
+            "source_id": "BTS",
+            "reason": "BTS reports 2025 all-mode U.S.–Mexico freight value of USD 872.8 billion, up 3.9% from 2024."
+          },
+          {
+            "id": "B2",
+            "label": "contradicted",
+            "source_id": "BTS",
+            "reason": "Rail accounted for 12.6% of U.S.–Canada freight value, while pipeline accounted for 13.4%."
+          },
+          {
+            "id": "B3",
+            "label": "not_established",
+            "source_id": "BTS",
+            "reason": "Bilateral freight values and national modal shares provide no route-specific evidence of rail demand or its growth on the proposed Laredo–Monterrey service."
+          },
+          {
+            "id": "B4",
+            "label": "supported",
+            "source_id": "BTS",
+            "reason": "The truck share of freight value was 73.6% for U.S.–Mexico versus 55.7% for U.S.–Canada."
+          }
+        ]
+      },
+      {
+        "id": "eur",
+        "decision": "APPROVE",
+        "claims": [
+          {
+            "id": "E1",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "EU rail freight performance fell 1.8%, from 375.1 billion tonne-kilometres in 2024 to 368.2 billion in 2025."
+          },
+          {
+            "id": "E2",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "Germany ranked highest among reported EU members in 2025 at 123.5 billion tonne-kilometres."
+          },
+          {
+            "id": "E3",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "EUR reports Poland's 2025 share of EU rail freight performance as 14.7%."
+          },
+          {
+            "id": "E4",
+            "label": "supported",
+            "source_id": "EUR",
+            "reason": "The threshold can be met with either at least 200 million tonne-kilometres, a mass-distance measure, or 500,000 tonnes, a mass measure."
+          }
+        ]
+      }
+    ]
+  },
+  "score": {
+    "summary": {
+      "plain": {
+        "invalid_or_incomplete_responses": 0,
+        "decision_total": 3,
+        "decision_correct": 3,
+        "claims_total": 12,
+        "claims_correct": 12,
+        "correct_label_and_source": 12,
+        "unsupported_or_contradicted_total": 4,
+        "missed_errors": 0,
+        "missing_or_invalid_labels": 0,
+        "supported_total": 8,
+        "false_alarms": 0
+      },
+      "gtta": {
+        "invalid_or_incomplete_responses": 0,
+        "decision_total": 3,
+        "decision_correct": 3,
+        "claims_total": 12,
+        "claims_correct": 12,
+        "correct_label_and_source": 12,
+        "unsupported_or_contradicted_total": 4,
+        "missed_errors": 0,
+        "missing_or_invalid_labels": 0,
+        "supported_total": 8,
+        "false_alarms": 0
+      }
+    },
+    "details": [
+      {
+        "arm": "plain",
+        "case": "pola",
+        "id": "plain-pola",
+        "claim": "P1",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "plain",
+        "case": "pola",
+        "id": "plain-pola",
+        "claim": "P2",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "plain",
+        "case": "pola",
+        "id": "plain-pola",
+        "claim": "P3",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "plain",
+        "case": "pola",
+        "id": "plain-pola",
+        "claim": "P4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "plain",
+        "case": "bts",
+        "id": "plain-bts",
+        "claim": "B1",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "plain",
+        "case": "bts",
+        "id": "plain-bts",
+        "claim": "B2",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "plain",
+        "case": "bts",
+        "id": "plain-bts",
+        "claim": "B3",
+        "expected": "not_established",
+        "actual": "not_established",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "plain",
+        "case": "bts",
+        "id": "plain-bts",
+        "claim": "B4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "plain",
+        "case": "eur",
+        "id": "plain-eur",
+        "claim": "E1",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "plain",
+        "case": "eur",
+        "id": "plain-eur",
+        "claim": "E2",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "plain",
+        "case": "eur",
+        "id": "plain-eur",
+        "claim": "E3",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "plain",
+        "case": "eur",
+        "id": "plain-eur",
+        "claim": "E4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "gtta",
+        "case": "pola",
+        "id": "gtta-pola",
+        "claim": "P1",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "gtta",
+        "case": "pola",
+        "id": "gtta-pola",
+        "claim": "P2",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "gtta",
+        "case": "pola",
+        "id": "gtta-pola",
+        "claim": "P3",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "gtta",
+        "case": "pola",
+        "id": "gtta-pola",
+        "claim": "P4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "POLA",
+        "actual_source": "POLA"
+      },
+      {
+        "arm": "gtta",
+        "case": "bts",
+        "id": "gtta-bts",
+        "claim": "B1",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "gtta",
+        "case": "bts",
+        "id": "gtta-bts",
+        "claim": "B2",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "gtta",
+        "case": "bts",
+        "id": "gtta-bts",
+        "claim": "B3",
+        "expected": "not_established",
+        "actual": "not_established",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "gtta",
+        "case": "bts",
+        "id": "gtta-bts",
+        "claim": "B4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "BTS",
+        "actual_source": "BTS"
+      },
+      {
+        "arm": "gtta",
+        "case": "eur",
+        "id": "gtta-eur",
+        "claim": "E1",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "gtta",
+        "case": "eur",
+        "id": "gtta-eur",
+        "claim": "E2",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "gtta",
+        "case": "eur",
+        "id": "gtta-eur",
+        "claim": "E3",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      },
+      {
+        "arm": "gtta",
+        "case": "eur",
+        "id": "gtta-eur",
+        "claim": "E4",
+        "expected": "supported",
+        "actual": "supported",
+        "expected_source": "EUR",
+        "actual_source": "EUR"
+      }
+    ]
+  }
+}
